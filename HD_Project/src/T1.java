@@ -8,8 +8,6 @@ public class T1 {
             System.out.println();
         }
         System.out.println("=========================");
-        for (int i = 0; i < ; i++) {
-
-        }
+        System.out.println(111);
     }
 }
