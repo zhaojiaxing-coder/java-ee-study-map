@@ -5,12 +5,22 @@ public class Color {
     private int green;
     private int blue;
 
+    public Color() {
+        this(0,0,0);
+    }
+
+    public Color(int red, int green, int blue) {
+        this.red = red;
+        this.green = green;
+        this.blue = blue;
+    }
+
     public int getRed() {
         return red;
     }
 
     public void setRed(int red) {
-       this. red = ((red >= 0) && (red <= 255)) ? red : 0;//成员变量
+       this. red = ((red >= 0) && (red <= 255)) ? red : 0;//this. 成员变量
     }
 
     public int getGreen() {
