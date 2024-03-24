@@ -46,15 +46,6 @@ public class ColoredCircle extends Circle {
         this.centerColor = centerColor;
     }
 
-//    @Override
-//    public int relation(Circle c) {
-//       int r = super.relation(c);
-//       if (c instanceof ColoredCircle) {
-//           ColoredCircle cc = (ColoredCircle) c;
-//           if (r == 0 && this.centerColor.equals(cc.centerColor) && this.borderColor.equals(cc.borderColor)) {
-//               return 0;
-//           }else return 1;
-//       }else return -1;
     public String describeRelation(Circle c) {
         int relationCode = super.relation(c);
         if (c instanceof ColoredCircle) {
