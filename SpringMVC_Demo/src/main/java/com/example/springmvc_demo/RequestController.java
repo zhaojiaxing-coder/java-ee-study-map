@@ -5,6 +5,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.naming.NamingEnumeration;
+import java.util.Arrays;
+import java.util.List;
 
 @RequestMapping("/request")
 @RestController
@@ -53,5 +55,23 @@ public class RequestController {
     public String p7(@RequestParam(value = "name",required = false) String userName){
 //     添加required = false之后, 参数改为不必传
         return "收到请求: name: "+userName;
+    }
+    @RequestMapping("/r8")
+    public String p8( String [] name){
+//        数组传参   两种方式
+//        127.0.0.1:8080/request/r8?name=12,12,23,45,44
+//        127.0.0.1:8080/request/r8?name=12&name=12&name=23&name=45&name=44
+        return "收到请求: name: "+ Arrays.toString(name);
+    }
+    @RequestMapping("/r9")
+    public String p9( @RequestParam List<String> list){
+//        传递集合   要使⽤  @RequestParam 绑定参数关系
+//        访问方式与上述数组相同
+        return "接收参数, list:"+list;
+    }
+    @RequestMapping("/r10")
+    public String r10(Student student){
+//        接收json
+        return "接收参数, student: "+student;
     }
 }
