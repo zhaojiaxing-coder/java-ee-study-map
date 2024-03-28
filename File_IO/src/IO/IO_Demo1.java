@@ -2,7 +2,7 @@ package IO;
 
 import java.io.File;
 import java.io.IOException;
-import java.sql.SQLOutput;
+
 
 public class IO_Demo1 {
     public static void main(String[] args) throws IOException {
