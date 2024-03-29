@@ -32,7 +32,21 @@ public class Matrix {
 
     public Matrix mulitiply(Matrix m){
 //        计算两个矩阵的乘积
+        int rowsA = this.getRows();
+        int colsA = this.getCols();
+        int colsB = m.getCols();
 
+        Matrix result = new Matrix(rowsA,colsB);//创建对象
+        for (int i = 0; i < rowsA; i++) {
+            for (int j = 0; j < colsB; j++) {
+                double sum = 0;
+                    for (int k = 0; k < colsA; k++) {
+                        sum += this.getData(i, k) * m.getData(k, j);
+                    }
+                    result.setData(i, j, sum);
+                }
+            }
+        return result;
     }
 
 }
