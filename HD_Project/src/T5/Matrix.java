@@ -1,5 +1,7 @@
 package T5;
 
+import java.util.Arrays;
+
 public class Matrix {
     double data[][];
 
@@ -39,7 +41,7 @@ public class Matrix {
         Matrix result = new Matrix(rowsA,colsB);//创建对象
         for (int i = 0; i < rowsA; i++) {
             for (int j = 0; j < colsB; j++) {
-                double sum = 0;
+                    double sum = 0;
                     for (int k = 0; k < colsA; k++) {
                         sum += this.getData(i, k) * m.getData(k, j);
                     }
@@ -49,4 +51,12 @@ public class Matrix {
         return result;
     }
 
+    public void print (){
+        for (int i = 0; i < data.length; i++) {
+            for (int j = 0; j < data[0].length; j++) {
+                System.out.print(data[i][j]+" ");
+            }
+            System.out.println();
+        }
+    }
 }
