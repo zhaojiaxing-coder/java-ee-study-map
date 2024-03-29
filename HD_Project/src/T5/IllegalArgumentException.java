@@ -4,7 +4,7 @@ public class IllegalArgumentException extends Throwable{
 //    	矩阵行数或列数非法异常类
     private String message;
     public IllegalArgumentException(String message){
-        this.message = message;
+       super(message);
     }
     @Override
     public String toString() {
