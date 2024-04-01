@@ -21,5 +21,28 @@ public class IO_Demo13 {
 
         /* 有了要搜索的路径之后 就可以按照 递归 的方式来搜索
         *    知道了递归的起点,还需要知道要查询的文件名*/
+        scanDir(rootFile,fileName);
+    }
+    public static void scanDir(File rootFile,String fileName){
+        File[] files = rootFile.listFiles();
+        if (files == null){
+//            空目录 直接返回即可
+            return;
+        }
+//        2.便利上述 files,判定每一个 file 是目录还是文件
+        for (File f : files){
+            if (f.isFile()){
+//                普通文件,判定文件名是否是要搜索的文件
+                if (fileName.equals(f.getName())){
+                    System.out.println("找到了符合要求的文件! "+f.getAbsolutePath());
+                }
+            } else if (f.isDirectory()) {
+//                目录文件,需要进一步的递归
+                scanDir(f,fileName);
+            }else {
+//                这个else暂时不需要
+                ;
+            }
+        }
     }
 }
