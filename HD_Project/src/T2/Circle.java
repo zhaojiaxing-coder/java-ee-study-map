@@ -14,6 +14,15 @@ public class Circle {
         center=c;
         radius=r;
     }
+
+    public int getRadius() {
+        return radius;
+    }
+
+    public Point getCenter() {
+        return center;
+    }
+
     public double perimeter(){
 //        计算周长
         return 2*Math.PI*radius;
