@@ -1,6 +1,7 @@
 package com.example.springmvc_demo;
 
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.naming.NamingEnumeration;
 import java.util.Arrays;
@@ -79,6 +80,11 @@ public class RequestController {
         // 从路径中获取参数
         return "接收参数, articleId: " + articleId + ", name: " + name;
     }
-
+    @RequestMapping("/r13")
+    public String r13(@RequestPart ("file")MultipartFile file1){
+//        上传文件    @RequestPart 与 上文 @RequestParam 类似 重命名
+        String originalFilename = file1.getOriginalFilename();
+        return "收到文件: 文件名称: "+ originalFilename;
+    }
 
 }
