@@ -15,7 +15,6 @@ public class JSONTest {
 //        对象转字符串
         String s = objectMapper.writeValueAsString(student);
         System.out.println(s);
-
     }
 
 

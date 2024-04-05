@@ -1,9 +1,6 @@
 package com.example.springmvc_demo;
 
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.naming.NamingEnumeration;
 import java.util.Arrays;
@@ -77,4 +74,11 @@ public class RequestController {
 //        jsons 是一种特殊的字符串 可以表示对象的字符串
         return "接收参数, student: "+student;
     }
+    @RequestMapping("/article/{articleId}/{name}")
+    public String r11(@PathVariable("articleId") Integer articleId, @PathVariable("name") String name) {
+        // 从路径中获取参数
+        return "接收参数, articleId: " + articleId + ", name: " + name;
+    }
+
+
 }
