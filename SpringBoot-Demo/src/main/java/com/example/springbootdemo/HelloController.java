@@ -6,6 +6,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class HelloController {
     @RequestMapping("/sayHi")
     public String hello(){
-        return "Hello, SpringBoot!111 ";
+        return "Hello, SpringBoot! ";
     }
 }

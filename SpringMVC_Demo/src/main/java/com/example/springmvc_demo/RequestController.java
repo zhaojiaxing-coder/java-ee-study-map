@@ -1,5 +1,6 @@
 package com.example.springmvc_demo;
 
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,6 +18,7 @@ public class RequestController {
 //    当其修饰类时,访问方法为:类路径 + 方法路径   例: /request/hello
 
 //    Http状态码:
+//    200为成功
 //   4**  客户端错误，请求包含语法错误或无法完成请求    400为语法错误
 //   5**  服务器错误，服务器在处理请求的过程中发生了错误
     public String say(){
@@ -70,8 +72,9 @@ public class RequestController {
         return "接收参数, list:"+list;
     }
     @RequestMapping("/r10")
-    public String r10(Student student){
+    public String r10(@RequestBody Student student){
 //        接收json
+//        jsons 是一种特殊的字符串 可以表示对象的字符串
         return "接收参数, student: "+student;
     }
 }
