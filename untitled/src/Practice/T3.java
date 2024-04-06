@@ -1,0 +1,13 @@
+package Practice;
+
+public class T3 {
+    /*
+     * 题目：有五个学生，每个学生有3门课的成绩，从键盘输入以上数据（包括学生
+     * 号，姓名，三门课成绩），计算出平均成绩，把原有的数据和计算出的平均分数
+     * 存放在磁盘文件 "stud "中。
+     */
+    public static void main(String[] args) {
+        
+
+    }
+}

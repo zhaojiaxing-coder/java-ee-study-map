@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.io.InputStream;
 public class IO_Demo7 {
     public static void main(String[] args) throws IOException {
-//        InputStream inputStream = null;
+//        InputStream inputStream1 = null;
 //        try{
 //            //创建对象就是打开文件的过程
 //            inputStream = new FileInputStream("./test2.txt");
@@ -29,7 +29,7 @@ public class IO_Demo7 {
 //                一次读 1024(可以为其他) 个字节
                 byte [] buffer = new byte[1024];
                 int n = inputStream.read(buffer);
-                if (n == -1){
+                if (n == -1) {
                     break;
                 }
                 for (int i = 0; i < n; i++) {
