@@ -16,7 +16,4 @@ public class Main {
         }
         return b - 1;//第(N+2)数值为前n次的和
     }
-
-
-
 }
