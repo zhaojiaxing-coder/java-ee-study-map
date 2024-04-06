@@ -1,11 +1,9 @@
 package Demo;
 
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
 
 public class T1 {
     public static void main(String[] args) {
@@ -33,11 +31,23 @@ public class T1 {
         }
 
         writeStudentsToFile(students, "students.txt");
+
+//        读取下来 打印在控制台上
+        String path = "./students.txt";
+        // 使用 try-with-resources 语句自动管理资源
+        try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
+            String line; // 在循环外声明 line 变量
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line); // 在控制台打印每一行
+            }
+        } catch (IOException e) {
+            e.printStackTrace(); // 处理可能的 IOException
+        }
         scanner.close();  // 关闭scanner对象以释放资源
     }
 
     public static void writeStudentsToFile(List<Student> students, String filename) {
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(filename))) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(filename,true))) {
             for (Student student : students) {
                 bw.write(student.toString());
                 bw.newLine();
