@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.naming.NamingEnumeration;
+import java.io.File;
 import java.util.Arrays;
 import java.util.List;
 
