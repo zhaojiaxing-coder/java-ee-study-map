@@ -43,6 +43,7 @@ public class T1 {
         } catch (IOException e) {
             e.printStackTrace(); // 处理可能的 IOException
         }
+
         scanner.close();  // 关闭scanner对象以释放资源
     }
 
