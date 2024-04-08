@@ -4,6 +4,9 @@ import java.util.Scanner;
 
 public class Demo1 {
     public static void main(String[] args) {
+
+//        string类创建的对象 不可更改
+
 //        字符串常量池
         String s1 = ("111");
         String s2 = "111";
@@ -31,6 +34,5 @@ public class Demo1 {
         }
         System.out.println(s + "中,大写字母有" + n1 + "个, 小写字母有" + n4 + "个" +
                 ", 数字有" + n3 + "个, 其他字符有" + n2 + "个");
-
     }
 }
