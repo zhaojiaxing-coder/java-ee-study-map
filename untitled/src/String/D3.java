@@ -10,5 +10,7 @@ public class D3 {
         String s = scanner.next();
         String replace = s.replace("tmd", "***");
         System.out.println(replace);
+//        我好想逃 却逃不掉
+
     }
 }
