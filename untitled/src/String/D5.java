@@ -15,6 +15,6 @@ public class D5 {
 
         // 输出反转后的字符串
         System.out.println("反转后的字符串为: " + reversedString);
-
+        System.out.println("不想手写代码!!!    ");
     }
 }
