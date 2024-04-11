@@ -30,4 +30,5 @@ public class Node {
 //        把data转换成字符串
         return String.valueOf(data);
     }
+
 }
