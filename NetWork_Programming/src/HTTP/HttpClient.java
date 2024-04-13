@@ -51,7 +51,6 @@ public class HttpClient {
         byte[] buffer = new byte[1024 * 1024];
         int n = inputStream.read(buffer);
         return new String(buffer, 0, n, "utf-8");
-
     }
     public static void main(String[] args) throws IOException {
         HttpClient httpClient = new HttpClient("42.192.83.143", 8080);
