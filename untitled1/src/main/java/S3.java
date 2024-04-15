@@ -10,6 +10,6 @@ public class S3 extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         resp.setContentType("text/html; charset=utf8");
         System.out.println("你好 servlet111");
-        resp.getWriter().write("你好 servlet111");
+        resp.getWriter().write("你好 servlet111"+resp);
     }
 }
