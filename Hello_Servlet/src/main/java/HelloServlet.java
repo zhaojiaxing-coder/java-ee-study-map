@@ -17,6 +17,8 @@ public class HelloServlet extends HttpServlet {
 //        这个打印是显示在 tomcat 的控制台上 (服务端)
         System.out.println("hello world!");
 
+
+
         resp.getWriter().write("hello world!");//这个部分会被浏览器显示在页面上
     }
 }
