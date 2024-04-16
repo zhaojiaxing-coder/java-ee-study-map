@@ -1,5 +1,4 @@
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.sun.org.apache.regexp.internal.RE;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -32,7 +31,7 @@ public class JsonParameterServlet extends HttpServlet {
         System.out.println("password: "+request.password);
 
         Response response = new Response();
-        response.ok = true;
+        response.ok = true;//表明请求是否成功处理
 //        把响应对象转成json字符串
         String s = objectMapper.writeValueAsString(response);
         resp.setContentType("application/json; charset=utf8");
