@@ -19,7 +19,7 @@ class Response{
 @WebServlet("/json")
 public class JsonParameterServlet extends HttpServlet {
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 //        json 格式
 //          {
 //              username: "zhangsan",
