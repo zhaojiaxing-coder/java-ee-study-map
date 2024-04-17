@@ -63,6 +63,7 @@
             background-color: grey;
         }
     </style>
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 <body>
     <div class="container">
@@ -112,6 +113,25 @@
             for (let input of inputs) {
                 input.value = '';
             }
+            // 4.把用户填写的内容,发送到服务器,让服务器来保存
+            // $ 是一个jquery 提供的一个全局变量, ajax 就是 $ 的一个方法
+            // ajax 的参数就是一个 js 对象 可以有很多属性
+            let body = {
+                "from":from,
+                "to":to,
+                "message":msg
+            };
+            // 上述body就是一个json对象,还需要转化成json字符串
+            let jsonString = JSON.stringify(body);
+            $.ajax({
+                type: "post",
+                url: "message",
+                contentType:"application/json;charset=utf8",
+                data: jsonString,
+                success:function(body){
+                    // 这个回调函数就是收到响应之后要执行的代码了
+                }
+            });
         }
     </script>
 </body>
