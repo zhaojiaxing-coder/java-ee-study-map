@@ -10,6 +10,7 @@ public class RedirectServlet extends HttpServlet {//重定向
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         resp.setStatus(302);//重定向的状态码
+
         resp.sendRedirect("https://baidu.com");
     }
 }
