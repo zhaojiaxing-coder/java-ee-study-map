@@ -140,7 +140,7 @@ public class Message_Servlet extends HttpServlet {
         resultSet.close();
         statement.close();
         connection.close();
-//        6.返回 messageList
+//        7.返回 messageList
         return messageList;
     }
 }
