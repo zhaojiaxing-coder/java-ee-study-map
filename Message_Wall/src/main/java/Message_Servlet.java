@@ -35,7 +35,18 @@ public class Message_Servlet extends HttpServlet {
 
 //        返回响应
         resp.setStatus(200);
+        resp.setContentType("text/plain; charset=UTF-8");
         //resp.setContentType("application/json;charset=utf8");
         resp.getWriter().write(" 返回响应 OK! ");
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+//        通过这个方法来处理当前获取消息列表的 get请求 不需要解析参数,直接返回
+        resp.setStatus(200);
+        resp.setContentType("application/json; charset = utf8");
+//       对于 List 类型的数据,jackon可以直接将其变为 json数组
+        String respJson = objectMapper.writeValueAsString(messageList);
+        resp.getWriter().write(respJson);
     }
 }
