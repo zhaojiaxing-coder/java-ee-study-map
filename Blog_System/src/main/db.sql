@@ -14,3 +14,8 @@ create table user(
     username varchar(50) unique,
     password varchar(50)
 );
+insert into blog(1,'这是第一篇博客','# 从今天开始我要认真写博客',now(),1);
+insert into blog(1,'这是第二篇博客','# 从昨天开始我要认真写博客',now(),1);
+insert into blog(1,'这是第三篇博客','# 从前天开始我要认真写博客',now(),1);
+insert into user(1,'zhangan','123');
+insert into user(2,'zhangsan','123');
