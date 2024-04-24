@@ -1,25 +1,107 @@
 package model;
 
+import com.sun.org.apache.regexp.internal.RE;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 /* DAO (Data Access Object) 属于持久层
-* 持久层专门负责与数据源(数据库) 进行交互 包括数据的持久化操作(插入 更新 删除 查询)*/
+ * 持久层专门负责与数据源(数据库)进行交互，包括数据的持久化操作（插入、更新、删除、查询）*/
 public class BlogDAO {
-//    通过BlogDAO 来操作 blog表
 
-    public void insert(Blog blog){
-        //    新增操作(新增博客 在提交博客之后就会用到)
+    // 新增操作（在提交博客之后就会用到）
+    public void addBlog(Blog blog) {
+        Connection connection = null;
+        PreparedStatement statement = null;
+        try {
+            // 1.建立连接
+            connection = DBUtil.getConnection();
+            String sql = "INSERT INTO blog values (null, ?, ?,now(),?)";
+            statement = connection.prepareStatement(sql);
+            statement.setString(1, blog.getTitle());
+            statement.setString(2, blog.getContent());
+            statement.setInt(3, blog.getUserId());
+            statement.executeUpdate();//执行sql
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        } finally {
+            DBUtil.close(connection, statement, null);
+        }
     }
-    public List<Blog> showBlogs(){
-//       博客列表页  将所有的博客都展示出来
+
+    // 博客列表页，将所有的博客都展示出来
+    public List<Blog> showBlogs() {
+        List<Blog> blogList = new ArrayList<>();
+        Connection connection = null;
+        PreparedStatement statement = null;
+        ResultSet resultSet = null;
+        try {
+            connection = DBUtil.getConnection();
+            String sql = "SELECT * FROM blog";
+            statement = connection.prepareStatement(sql);
+            resultSet = statement.executeQuery();
+            while (resultSet.next()) {
+                Blog blog = new Blog();
+                blog.setBlogId(resultSet.getInt("blogId"));
+                blog.setTitle(resultSet.getString("title"));
+                blog.setContent(resultSet.getString("content"));
+                blog.setPostTime(resultSet.getTimestamp("postTime"));
+                blog.setUserId(resultSet.getInt("userId" ));
+                blogList.add(blog);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        } finally {
+            DBUtil.close(connection, statement, resultSet);
+        }
+        return blogList;
+    }
+
+    // 根据博客id搜索到相对应的博客
+    public Blog getBlog(int blogId) {
+        Connection connection = null;
+        PreparedStatement statement = null;
+        ResultSet resultSet = null;
+        try {
+            connection = DBUtil.getConnection();
+            String sql = "SELECT * FROM blogs WHERE id = ?";
+            statement = connection.prepareStatement(sql);
+            statement.setInt(1, blogId);
+            resultSet = statement.executeQuery();
+            if (resultSet.next()) {
+                return new Blog(
+                        resultSet.getInt("id"),
+                        resultSet.getString("title"),
+                        resultSet.getString("content"),
+                        resultSet.getInt("author_id")
+                );
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        } finally {
+            DBUtil.close(connection, statement, resultSet);
+        }
         return null;
     }
-    public Blog getBlog(int blogId){
-//        根据博客id 搜索到相对应的博客
-        return null;
-    }
-    public void deleteBlog (int blogId){
 
+    // 删除指定的博客
+    public void deleteBlog(int blogId) {
+        Connection connection = null;
+        PreparedStatement statement = null;
+        try {
+            connection = DBUtil.getConnection();
+            String sql = "DELETE FROM blogs WHERE id = ?";
+            statement = connection.prepareStatement(sql);
+            statement.setInt(1, blogId);
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        } finally {
+            DBUtil.close(connection, statement, null);
+        }
     }
 }
