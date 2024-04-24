@@ -8,6 +8,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+// 用于数据建立连接和断开连接
+
 /*
  * MVC 结构
  * M model: 操作数据的代码
@@ -31,7 +33,7 @@ public class DBUtil {
                     dataSource = new MysqlDataSource();
                     ((MysqlDataSource) dataSource).setUrl("jdbc:mysql://127.0.0.1:3306/java109_blog_system?characterEncoding=utf8&useSSL=false");
                     ((MysqlDataSource) dataSource).setUser("root");
-                    ((MysqlDataSource) dataSource).setPassword("2222");
+                    ((MysqlDataSource) dataSource).setPassword("123456");
                 }
             }
         }
