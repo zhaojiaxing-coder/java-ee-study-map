@@ -68,17 +68,18 @@ public class BlogDAO {
         ResultSet resultSet = null;
         try {
             connection = DBUtil.getConnection();
-            String sql = "SELECT * FROM blogs WHERE id = ?";
+            String sql = "SELECT * FROM blog WHERE blogId = ?";
             statement = connection.prepareStatement(sql);
             statement.setInt(1, blogId);
             resultSet = statement.executeQuery();
             if (resultSet.next()) {
-                return new Blog(
-                        resultSet.getInt("id"),
-                        resultSet.getString("title"),
-                        resultSet.getString("content"),
-                        resultSet.getInt("author_id")
-                );
+                Blog blog = new Blog();
+                blog.setBlogId(resultSet.getInt("blogId"));
+                blog.setTitle(resultSet.getString("title"));
+                blog.setContent(resultSet.getString("conmtent"));
+                blog.setPostTime(resultSet.getTimestamp("postTime"));
+                blog.setUserId(resultSet.getInt("userId"));
+                return blog;
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
