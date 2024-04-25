@@ -1,6 +1,5 @@
 package model;
 
-import com.sun.org.apache.regexp.internal.RE;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -62,27 +61,31 @@ public class BlogDAO {
     }
 
     // 根据博客id搜索到相对应的博客
+    // 3. 根据博客 id 查询指定的博客
     public Blog getBlog(int blogId) {
         Connection connection = null;
         PreparedStatement statement = null;
         ResultSet resultSet = null;
         try {
             connection = DBUtil.getConnection();
-            String sql = "SELECT * FROM blog WHERE blogId = ?";
+            String sql = "select * from blog where blogId = ?";
             statement = connection.prepareStatement(sql);
             statement.setInt(1, blogId);
             resultSet = statement.executeQuery();
+            // 由于此处是拿着 blogId 进行查询. blogId 作为主键, 是唯一的.
+            // 查询结果非 0 即 1 , 不需要使用 while 来进行遍历
             if (resultSet.next()) {
                 Blog blog = new Blog();
                 blog.setBlogId(resultSet.getInt("blogId"));
                 blog.setTitle(resultSet.getString("title"));
-                blog.setContent(resultSet.getString("conmtent"));
+                // 这个方法是期望在获取博客详情页的时候, 调用. 不需要进行截断, 应该要展示完整的数据内容
+                blog.setContent(resultSet.getString("content"));
                 blog.setPostTime(resultSet.getTimestamp("postTime"));
                 blog.setUserId(resultSet.getInt("userId"));
                 return blog;
             }
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+        } catch (SQLException throwables) {
+            throwables.printStackTrace();
         } finally {
             DBUtil.close(connection, statement, resultSet);
         }
@@ -90,17 +93,18 @@ public class BlogDAO {
     }
 
     // 删除指定的博客
-    public void deleteBlog(int blogId) {
+    // 4. 根据博客 id, 删除博客
+    public void delete(int blogId) {
         Connection connection = null;
         PreparedStatement statement = null;
         try {
             connection = DBUtil.getConnection();
-            String sql = "DELETE FROM blogs WHERE id = ?";
+            String sql = "delete from blog where blogId = ?";
             statement = connection.prepareStatement(sql);
             statement.setInt(1, blogId);
             statement.executeUpdate();
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+        } catch (SQLException throwables) {
+            throwables.printStackTrace();
         } finally {
             DBUtil.close(connection, statement, null);
         }
