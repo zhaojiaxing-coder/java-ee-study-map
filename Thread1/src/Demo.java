@@ -1,6 +1,6 @@
 public class Demo {
-//    有三个线程，分别只能打印A，B, C
-//    要求按顺序打印ABC，打印10次
+    //    有三个线程，分别只能打印A，B, C
+//        要求按顺序打印ABC，打印10次
     private static Object locker1 = new Object();
     private static Object locker2 = new Object();
     private static Object locker3 = new Object();
@@ -9,12 +9,12 @@ public class Demo {
         Thread t1 = new Thread(() -> {
             try {
                 for (int i = 0; i < 10; i++) {
-                    synchronized (locker1) {
-                        locker1.wait();
-                    }
                     System.out.print("A");
                     synchronized (locker2) {
-                        locker2.notify();
+                        locker2.notify();// 通知持有locker2的线程（即t2）可以继续执行
+                    }
+                    synchronized (locker1) {
+                        locker1.wait();// t1等待，直到其它线程调用locker1的notify()
                     }
                 }
             } catch (InterruptedException e) {
@@ -26,7 +26,7 @@ public class Demo {
             try {
                 for (int i = 0; i < 10; i++) {
                     synchronized (locker2) {
-                        locker2.wait();
+                        locker2.wait();//释放锁
                     }
                     System.out.print("B");
                     synchronized (locker3) {
@@ -56,12 +56,5 @@ public class Demo {
         t1.start();
         t2.start();
         t3.start();
-
-        Thread.sleep(1000);
-
-        // 从线程 t1 启动
-        synchronized (locker1) {
-            locker1.notify();
-        }
     }
 }
