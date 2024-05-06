@@ -5,10 +5,14 @@ class MyCircularQueue {
     public int[] elem;
     public int front;//队头
     public int rear;//队尾
+     public int userdSize;//队列中元素数量
 
 
     public MyCircularQueue(int k) {
-        elem = new int[k+1];
+        elem = new int[k];
+        front = 0;
+        userdSize = 0;
+        rear = 0;
     }
     
     public boolean enQueue(int value) {
@@ -19,6 +23,7 @@ class MyCircularQueue {
         elem[rear] = value;
         //循环队列中使用 (rear+1) % elem.length 来更新 rear 指针
         rear = (rear+1)%elem.length;
+        userdSize++;
         return true;
     }
     
@@ -28,6 +33,7 @@ class MyCircularQueue {
             return false;
         }
         front = (front+1)% elem.length;
+        userdSize--;
         return true;
     }
     
@@ -35,7 +41,6 @@ class MyCircularQueue {
         if (isEmpty()){
             return -1;
         }else return elem[front];
-
     }
     
     public int Rear() {
@@ -49,10 +54,10 @@ class MyCircularQueue {
     }
     
     public boolean isEmpty() {
-        return front == rear;
+        return userdSize == 0;
     }
     
     public boolean isFull() {
-        return (rear+1)% elem.length == front;
+        return userdSize == elem.length;
     }
 }
