@@ -1,0 +1,141 @@
+package MyList;
+
+
+import java.util.Arrays;
+
+public class MyArrayList implements IList{
+    private int[] elems;
+    private int usedSize = 0;
+    public final int DEFAULT_SIZE = 10;
+    public MyArrayList (){
+        elems = new int[DEFAULT_SIZE];
+    }
+    public MyArrayList(int capacity){
+        elems = new int[capacity];
+    }
+    @Override
+    public void add(int data) {
+//        尾插法
+
+        if (isFull()){
+//            顺序表已满 要扩容
+           elems = Arrays.copyOf(elems,elems.length*2);
+        }
+        this.elems[usedSize] = data;
+        usedSize++;
+    }
+
+    @Override
+    public void add(int pos, int data) {
+//             在指定位置新增元素
+
+//        首先检查下标是否合法
+        if (pos < 0 || pos > usedSize){
+            System.out.println("下标 不合法!");
+            return;
+        }
+        if (isFull()){
+//            顺序表已满 要扩容
+            elems =  Arrays.copyOf(elems,elems.length*2);
+        }
+        for (int i = usedSize-1; i >= pos; i--){
+            // 向后移动元素，为新元素腾出位置
+            elems[i+1] = elems[i];
+        }
+        elems[pos] = data;
+        usedSize++;
+    }
+
+    @Override
+    public boolean contains(int toFind) {
+//        判断是否包含某个元素
+        if (usedSize == 0){
+//            顺序表为空
+            return false;
+        }
+        for (int i = 0; i < usedSize; i++) {
+            if (elems[i] == toFind){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public int indexOf(int toFind) {
+        //        查找元素的对应位置
+        for (int i = 0; i < usedSize; i++) {
+            if (elems[i] == toFind){
+                return i;
+            }
+        }
+        return -1;//没找到
+    }
+
+    @Override
+    public int get(int pos) {
+        // 获取 pos 位置的元素
+       if (pos < 0 || pos >= usedSize){
+           return -1;//非法位置
+       }
+       int n = elems[pos];
+       return n;
+    }
+
+    @Override
+    public void set(int pos, int value) {
+// 给 pos 位置的元素设为 value
+        if (pos < 0 || pos >= usedSize){
+            System.out.println("非法位置!");
+            return ;//非法位置`
+        }
+        elems[pos] = value;
+    }
+
+    @Override
+    public void remove(int toRemove) {
+//    删除第一次出现的关键字key
+        if (usedSize == 0){
+            System.out.println("顺序表为空!");
+            return;
+        }
+        for (int i = 0; i < usedSize; i++) {
+            if (elems[i] == toRemove){
+//               找到了要删除的 key
+                for(int j = i; j < usedSize-1 ;j++){
+                    //从后往前覆盖
+                    elems[j] = elems[j+1];
+                }
+                usedSize--;
+                return;
+            }
+        }
+        System.out.println("元素未找到!");
+    }
+
+    @Override
+    public int size() {
+//        顺序表长度
+        return usedSize;
+    }
+
+    @Override
+    public void clear() {
+//       清空顺序表
+        usedSize = 0;
+    }
+
+    @Override
+    public void display() {
+//        展示顺序表中的元素
+        for (int i = 0; i < this.usedSize; i++) {
+            System.out.print(this.elems[i]+" ");
+        }
+        System.out.println();
+    }
+
+    @Override
+    public boolean isFull() {
+        return usedSize == elems.length;
+    }
+}
