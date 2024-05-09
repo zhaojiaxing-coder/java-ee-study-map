@@ -329,6 +329,39 @@ public class MySingleList implements IList {
         return false;
     }
 
+//    链表的回文结构
+    public boolean chkPalindrome(ListNode A) {
+        //    用快慢指针 先用慢指针找到链表的中心节点
+        // 反转链表的后半部分 看前后部分是否相同
 
+        if (A == null || A.next == null) return true;
+        ListNode fast = A;
+        ListNode slow = A;
+        while(fast.next != null && fast.next.next != null){
+            fast = fast.next.next;
+            slow = slow.next;
+        }
+        // 此时已经找到中间节点 开始翻转后半部分的链表
+        ListNode cur = slow.next;
+        ListNode pre = null;
+        while(cur != null){
+            ListNode temp = cur.next;
+            cur.next = pre;
+            pre = cur;
+            cur = temp;
+        }
+
+        // 翻转完成 开始比对前后部分
+        ListNode p1 = A;
+        ListNode p2 = pre;
+        while(p2 != null){
+            if(p1.val != p2.val){
+                return false;
+            }
+            p1 = p1.next;
+            p2= p2.next;
+        }
+        return true;
+    }
 }
 
