@@ -153,25 +153,23 @@ public class MySingleList implements IList {
 
 //    反转链表
     public ListNode reverseList(ListNode head) {
-        if (head == null || head.next == null) {
-            // 链表为空或者只有一个节点，直接返回
+        if (head == null) {
+            return null;
+        }
+        if (head.next == null) {
             return head;
         }
-        ListNode newNode = null;  // 新链表的头节点初始化为 null
-        while (head != null) {
-            // 记录下一个节点，因为当前节点链接将被修改
-            ListNode next = head.next;
-
-            // 将当前节点插入到新头节点后面(头插法)
-            head.next = newNode;    // 将当前节点的 next 指向新头节点
-            newNode = head;         // 更新新头节点为当前节点
-
-            // 移动到原始链表中的下一个节点
-            head = next;
+        // 先取出第二个节点,再将第一个节点的next域为 null,在头插法依次插入
+        ListNode cur = head.next;
+        head.next = null; // 将第一个节点的next设置为null，因为它将成为反转后链表的尾节点
+        // 头插法
+        while (cur != null) {
+            ListNode curNext = cur.next;  // 保存当前节点的下一个节点
+            cur.next = head;              // 将当前节点的next指向当前的头节点
+            head = cur;                   // 更新头节点为当前节点
+            cur = curNext;                // 移动cur到下一个待处理节点
         }
-
-        // 返回反转后的链表头节点
-        return newNode;
+        return head;
     }
 }
 
