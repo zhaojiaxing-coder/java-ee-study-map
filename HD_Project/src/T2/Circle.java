@@ -1,8 +1,8 @@
 package T2;
 
 public class Circle {
-    private int radius;
-    private Point center;
+    private int radius;//半径
+    private Point center;//圆心
 
     public Circle(){
         this(new Point(),0);
@@ -11,6 +11,9 @@ public class Circle {
         this(new Point(x,y),r);
     }
     public Circle(Point c, int r) {
+        if (c == null || r <= 0){
+            throw new InvalidException("参数无意义!");
+        }
         center=c;
         radius=r;
     }
