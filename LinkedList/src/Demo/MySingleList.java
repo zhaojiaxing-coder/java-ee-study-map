@@ -363,5 +363,49 @@ public class MySingleList implements IList {
         }
         return true;
     }
+
+//        相交链表
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        // 思路: 先求出两个链表长度 让长链表先走 K步(两个链表相差的距离)
+        //      然后再一起走  直到走到交点
+
+        int sizeA = size(headA);
+        int sizeB = size(headB);
+
+
+        // 多走k步
+        if(sizeA > sizeB){
+            headA = move(headA,(sizeA - sizeB));
+        }else{
+            headB = move(headB,(sizeB-sizeA));
+        }
+
+        // 同时遍历两个链表 直到找到交点
+        while(headA != null && headB != null){
+            if(headA == headB){
+                return headA;
+            }
+            headA = headA.next;
+            headB = headB.next;
+        }
+        return null;
+    }
+    // 方法: 让长的链表多走 K步
+    private ListNode move(ListNode head, int k){
+        while(k > 0){
+            head = head.next;
+            k--;
+        }
+        return head;
+    }
+    // 方法: 获取链表长度
+    private int size(ListNode head){
+        int count = 0;
+        while(head != null){
+            count++;
+            head = head.next;
+        }
+        return count;
+    }
 }
 
