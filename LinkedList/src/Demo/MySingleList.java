@@ -152,24 +152,183 @@ public class MySingleList implements IList {
     }
 
 //    反转链表
-    public ListNode reverseList(ListNode head) {
-        if (head == null) {
+    public ListNode reverseList() {
+        // 定义两个指针，pre初始化为null，用于存储反转后的链表
+        ListNode pre = null;
+        // cur初始化为head，表示当前处理的节点
+        ListNode cur = head;
+
+        // 循环直到cur为null，表示已经处理完所有节点
+        while(cur != null){
+            // temp临时存储cur的下一个节点，因为接下来要修改cur.next
+            ListNode temp = cur.next;
+
+            // 将cur的next指针指向pre，实现反转
+            cur.next = pre;
+
+            // pre和cur都前进一步
+            pre = cur; // pre移动到cur的位置
+            cur = temp; // cur移动到下一个待处理的节点
+        }
+
+        // 当cur为null时，pre就是新链表的头节点
+        return pre;
+    }
+
+//    链表的中心节点
+    public ListNode middleNode() {
+        // 定义快慢指针，都初始化为头节点head
+        ListNode fast = head;
+        ListNode slow = head;
+
+        // 循环条件，快指针fast及其next不为null
+        while (fast != null && fast.next != null) {
+            // 快指针fast每次向前移动两步
+            fast = fast.next.next;
+            // 慢指针slow每次向前移动一步
+            slow = slow.next;
+        }
+
+        // 当快指针到达链表末尾时，慢指针正好到达中间节点
+        return slow;
+    }
+
+//    链表中倒数 K 个节点
+    public ListNode FindKthToTail(ListNode pHead, int k) {
+        // 初始化快慢指针，均指向链表头节点
+        ListNode fast = pHead;
+        ListNode slow = pHead;
+        if(k <= 0 || pHead == null){
             return null;
         }
-        if (head.next == null) {
-            return head;
+
+        // 让快指针先向前移动k-1步
+        for (int i = 0; i < k-1; i++) {
+            fast = fast.next;
+            // 如果在移动过程中快指针遇到null，说明链表长度小于k
+            if (fast == null) {
+                return null;  // 因链表长度不足，返回null
+            }
         }
-        // 先取出第二个节点,再将第一个节点的next域为 null,在头插法依次插入
-        ListNode cur = head.next;
-        head.next = null; // 将第一个节点的next设置为null，因为它将成为反转后链表的尾节点
-        // 头插法
-        while (cur != null) {
-            ListNode curNext = cur.next;  // 保存当前节点的下一个节点
-            cur.next = head;              // 将当前节点的next指向当前的头节点
-            head = cur;                   // 更新头节点为当前节点
-            cur = curNext;                // 移动cur到下一个待处理节点
+
+        // 快指针继续向前移动直到链表末尾
+        while (fast.next != null) {
+            fast = fast.next;
+            slow = slow.next;
         }
-        return head;
+
+        // 当快指针到达链表末尾时，慢指针即位于倒数第k个节点
+        return slow;
     }
+
+//    合并两个有序链表
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode dummy = new ListNode(-1);//虚拟节点
+
+        // 创建一个指针cur，用来遍历并构建新的合并后的链表，初始指向虚拟节点
+        ListNode cur = dummy;
+
+        // 遍历链表直到其中一个为空
+        while(list1 != null && list2 != null){
+            if(list1.val > list2.val){
+                cur.next = list2;
+                list2 = list2.next;
+            }else{
+                cur.next = list1;
+                list1 = list1.next;
+            }
+            cur = cur.next;
+        }
+
+        // 如果其中一个链表先遍历完，将另一个链表的剩余部分连接到新链表的末尾
+        cur.next = (list1 == null) ? list2:list1;
+        return dummy.next; //返回虚拟节点的下一个节点
+    }
+
+//    删除链表的倒数第 N 个节点
+    public ListNode removeNthFromEnd(int n) {
+        // 思路 : 用双指针先找到第n个节点 然后再进行删除操作
+
+        // 创建一个虚拟节点，用于简化边界条件的处理
+        ListNode dummy = new ListNode(-1);
+        // 将虚拟节点的next指针指向链表的头节点
+        dummy.next = head;
+
+        // 初始化快慢双指针，起始位置均指向虚拟节点
+        ListNode fast = dummy;
+        ListNode slow = dummy;
+
+        // 让fast指针先向前移动n+1步，以便在后续循环中保持与slow指针之间的距离为n
+        for (int i = 0; i < n + 1; i++) {
+            fast = fast.next;
+        }
+
+        // 同时移动fast和slow指针，直到fast指针到达链表的末尾
+        // 此时slow指针正好位于要删除节点的前一个节点
+        while (fast != null) {
+            fast = fast.next;
+            slow = slow.next;
+        }
+
+        // 删除该节点，即将slow指针的next指向其下一个节点的next，跳过要删除的节点
+        slow.next = slow.next.next;
+
+        // 返回新链表的头节点，即虚拟节点的next
+        return dummy.next;
+    }
+
+//    链表分割
+    public ListNode partition(ListNode pHead, int x) {
+        // 定义两个虚拟头节点 区分 小于x, 大于等于x的节点
+        ListNode smalldummy = new ListNode(-1);
+        ListNode bigdummy = new ListNode(-1);
+
+        // 定义两个指针 分别指向对应的虚拟节点
+        ListNode p1 = smalldummy;
+        ListNode p2 = bigdummy;
+
+        // 遍历 将节点分配到两个链表当中
+        ListNode cur = pHead;
+        while(cur != null){
+            if(cur.val < x){
+                p1.next = cur;
+                p1 = p1.next;
+            }else{
+                p2.next = cur;
+                p2 = p2.next;
+            }
+            cur = cur.next;
+        }
+
+        // 遍历结束  开始合并
+        p2.next = null;
+        p1.next = bigdummy.next;
+        return smalldummy.next;
+    }
+
+//    判断是否为环形链表
+    public boolean hasCycle() {
+        // 使用快慢指针 如果两个指针相遇 说明有环
+
+        if(head == null){
+            return false;
+        }
+
+        // 定义快慢指针
+        ListNode fast = head;
+        ListNode slow = head;
+
+        while(fast.next != null && fast.next.next != null){
+            // 确保快指针不会空指针异常
+            fast = fast.next.next;
+            slow = slow.next;
+            if(fast == slow){
+                return true;
+            }
+        }
+        return false;
+    }
+
+
 }
 
