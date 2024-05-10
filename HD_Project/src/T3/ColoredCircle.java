@@ -4,8 +4,8 @@ import T2.Circle;
 import T2.Point;
 
 public class ColoredCircle extends Circle {
-    private Color borderColor;
-    private Color centerColor;
+    private Color borderColor;// 圆的边界颜色
+    private Color centerColor;// 圆的中心颜色
 
     public Color getBorderColor() {
         return borderColor;
