@@ -174,7 +174,6 @@ public class MySingleList implements IList {
         // 当cur为null时，pre就是新链表的头节点
         return pre;
     }
-
 //    链表的中心节点
     public ListNode middleNode() {
         // 定义快慢指针，都初始化为头节点head
