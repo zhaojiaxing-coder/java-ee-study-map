@@ -50,7 +50,7 @@ public class MyArrayList {
 
 //    实现顺序表节点循环右移k位
 //    例如: [1, 2, 3, 4, 5, 6]  右移 2 位  [5, 6, 1, 2, 3, 4].
-    public static int[] revolveRight(int[] arr, int k) {
+    public static int[] revolveRight1(int[] arr, int k) {
         int usedSize = arr.length;
         if (usedSize == 0 || k == 0) {
             return arr; // 数组为空 / k为0时不需要移动
@@ -74,7 +74,32 @@ public class MyArrayList {
         return a;// 返回新的数组
     }
 
-//    实现逆序
+    public static int[] revolveRight(int[] arr, int k) {
+        int usedSize = arr.length;
+        if (usedSize == 0 || k == 0) {
+            return arr;
+        }
+        if (k < 0) {
+            throw new IllegalArgumentException("无效参数: " + k);
+        }
+        k = k % usedSize; // 取余, 处理k大于数组长度的情况
+
+        // 重复k次将最后一个元素移动到数组的开始
+        for (int j = 0; j < k; j++) {
+            // 取最后一个元素
+            int tmp = arr[usedSize - 1];
+            // 将所有元素向后移动一位
+            for (int i = usedSize - 1; i > 0; i--) {
+                arr[i] = arr[i - 1];
+            }
+            // 将取出的最后一个元素放到数组的开始
+            arr[0] = tmp;
+        }
+        return arr;
+    }
+
+
+    //    实现逆序
     public void reserve(){
         int left = 0;
         int right = usedSize-1;

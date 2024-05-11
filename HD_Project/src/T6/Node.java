@@ -1,7 +1,7 @@
 package T6;
 
 public class Node {
-//    默认修饰符  private修饰符在LinkedList无法使用
+//    默认修饰符  private修饰符在 LinkedList无法使用
      Object data;
      Node next;
 
