@@ -174,6 +174,7 @@ public class MySingleList implements IList {
         // 当cur为null时，pre就是新链表的头节点
         return pre;
     }
+
 //    链表的中心节点
     public ListNode middleNode() {
         // 定义快慢指针，都初始化为头节点head
@@ -405,6 +406,37 @@ public class MySingleList implements IList {
             head = head.next;
         }
         return count;
+    }
+
+//    删除链表中重复的节点
+//    例如输入{1,2,3,3,4,4,5}时，对应的输出为 {1,2,5}
+    public ListNode deleteDuplication(ListNode pHead) {
+        if (pHead == null) {
+            return null;
+        }
+
+        ListNode dummy = new ListNode(-1); // 新链表的虚拟头节点
+        ListNode newTail = dummy;  // 新链表的尾部，用于添加新节点
+        ListNode cur = pHead;
+
+        while (cur != null) {
+            boolean isDuplicate = false;
+            // 检查当前节点是否有重复
+            while (cur.next != null && cur.val == cur.next.val) {
+                isDuplicate = true;
+                cur = cur.next;
+            }
+
+            // 如果当前节点不是重复节点，复制到新链表
+            if (!isDuplicate) {
+                newTail.next = new ListNode(cur.val); // 创建新节点并添加到新链表
+                newTail = newTail.next;
+            }
+            // 移动到下一个节点
+            cur = cur.next;
+        }
+
+        return dummy.next; // 返回新链表的头节点
     }
 }
 
