@@ -12,7 +12,7 @@ public class MySingleList implements IList {
             this.next = null;
         }
     }
-    public ListNode cur; // 头节点
+    public ListNode cur; // 临时头节点
 
     public void createList(){
         ListNode node1 = new ListNode(12);
