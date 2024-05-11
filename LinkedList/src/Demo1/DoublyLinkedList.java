@@ -36,12 +36,41 @@ public class DoublyLinkedList {
 
     //尾插法
     public void addLast(int data){
-
+        LinkedNode newNode = new LinkedNode(data);
+        if (head == null){
+            head = newNode;
+            last = newNode;
+        }else {
+            newNode.prior = last;
+            last.next = newNode;
+            last = last.next;
+        }
     }
 
     //任意位置插入,第一个数据节点为0号下标
     public void addIndex(int index,int data){
-
+        if (index < 0 || index > size()){
+            System.out.println("非法下标");
+        } else if (index == 0) {
+            addFirst(data);
+            return;
+        } else if (index == size()) {
+            addLast(data);
+            return;
+        }else {
+            LinkedNode node = new LinkedNode(data);
+            LinkedNode cur = head;
+            for (int i = 0; i < index-1; i++) {
+                cur = cur.next;
+            }
+            // 此时 cur 是插入位置的前一个节点
+            LinkedNode temp = cur.next;
+            LinkedNode temp1 = cur.prior;
+            cur.next = node;
+            node.next = temp;
+            node.prior = temp1;
+            cur.prior = node;
+        }
     }
 
 
