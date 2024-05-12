@@ -1,6 +1,5 @@
 package Demo1;
 
-import com.sun.istack.internal.localization.NullLocalizable;
 
 public class DoublyLinkedList {
 
