@@ -65,23 +65,67 @@ public class DoublyLinkedList {
             }
             // 此时 cur 是插入位置的前一个节点
             LinkedNode temp = cur.next;
-            LinkedNode temp1 = cur.prior;
-            cur.next = node;
             node.next = temp;
-            node.prior = temp1;
-            cur.prior = node;
+            node.prior = cur;
+            cur.next = node;
+            temp.prior = node;
         }
     }
 
 
     //删除第一次出现关键字为key的节点
     public void remove(int key){
+        LinkedNode cur = head;
+        while(cur != null){
+            if (cur.val == key){
+                if (cur.prior == null){
+//                    删除头节点
+                   head = cur.next;
+                   if (head != null){
+                       head.prior = null;
+                   }else {
+                       last = null;
+                   }
+                } else if (cur.next == null) {
+//                    删除尾节点
+                    cur.prior.next = null;
+                    last = cur.prior;
+                    break;
+                }else {
+                    LinkedNode temp = cur.prior;
+                    temp.next = cur.next;
+                    cur.next.prior = temp;
+                    break;
+                }
+            }
+            cur = cur.next;
+        }
 
     }
 
     //删除所有值为key的节点
     public void removeAllKey(int key){
-
+        LinkedNode cur = head;
+        while(cur != null){
+            if (cur.prior == null){
+//                删除头节点
+                head = cur.next;
+                if (head != null){
+                    head.prior = null;
+                }else {
+                    last = null;//链表为空
+                }
+            } else if (cur.next == null) {
+//                删除尾结点
+                last = cur.prior;
+                cur.prior.next = null;
+            }else {
+//                删除中间节点
+               cur.prior.next = cur.next;
+               cur.next.prior = cur.prior;
+            }
+            cur = cur.next;
+        }
     }
 
     //查找是否包含关键字key是否在链表当中
@@ -96,11 +140,11 @@ public class DoublyLinkedList {
         return false;
     }
 
-    //得到单链表的长度
+    //得到双向链表的长度
     public int size(){
         int count = 0;
         LinkedNode cur = head;
-        while(cur.next != null){
+        while(cur != null){
             count++;
             cur = cur.next;
         }
