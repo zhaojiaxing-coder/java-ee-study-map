@@ -1,11 +1,12 @@
 package T2;
 
 public class Point {
+//    表示坐标的 x,y
     private int x;
     private int y;
 
     public Point() {
-        this(0,0);//初始化为0
+        this(0,0); //初始化为0
     }
 
     public Point(int x, int y) {
@@ -29,6 +30,7 @@ public class Point {
         this.y = y;
     }
     public double distance(Point p){
+
         double sqrt = Math.sqrt(Math.pow(this.x - p.x, 2) + Math.pow(this.y - p.y, 2));
         return sqrt;
     }
