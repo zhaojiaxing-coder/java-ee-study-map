@@ -1,12 +1,10 @@
 package T6_2;
 
-public class Dog implements Pet{
-    private String name;
-    private int age;
+public class Dog extends PetImp {
+
 
     public Dog(String name, int age) {
-        this.name = name;
-        this.age = age;
+        super(name,age);
     }
 
     @Override

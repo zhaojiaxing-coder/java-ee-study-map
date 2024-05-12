@@ -2,13 +2,12 @@ package T6_2;
 
 import java.util.Objects;
 
-public class Cat implements Pet{
+public class Cat extends PetImp {
     private String name;
     private int age;
 
     public Cat(String name, int age) {
-        this.name = name;
-        this.age = age;
+        super(name, age);
     }
 
     @Override
