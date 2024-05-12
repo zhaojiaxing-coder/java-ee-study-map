@@ -43,7 +43,7 @@ public class LinkedList implements IList{
 
     @Override
     public Node search(Object data) {
-//        查找值为data的节点
+//        查找值为 data的节点
         Node cur = head;
         while(cur != null){
             if (cur.data.equals(data)){
@@ -118,5 +118,13 @@ public class LinkedList implements IList{
             }
         }
         return size;
+    }
+    public void  display(){
+        Node cur = head;
+        while(cur != null){
+            System.out.print(cur.data +" ");
+            cur = cur.next;
+        }
+        System.out.println();
     }
 }
