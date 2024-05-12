@@ -3,19 +3,20 @@ package T6_2;
 import java.util.Objects;
 
 public class Cat extends PetImp {
-    private String name;
-    private int age;
+
 
     public Cat(String name, int age) {
         super(name, age);
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Cat)) return false;
-        Cat cat = (Cat) o;
-        return age == cat.age && Objects.equals(name, cat.name);
+    public boolean equals(Object obj) {
+        if (obj instanceof Cat){
+            Cat cat = (Cat) obj;
+            boolean equals = name.equals(cat.getName()) && age == cat.getAge();
+            return equals;
+        }
+        return false;
     }
 
     @Override
