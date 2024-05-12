@@ -163,7 +163,14 @@ public class DoublyLinkedList {
 
 //    清空
     public void clear(){
+        LinkedNode cur = head;
+        while(cur != null){
+            cur.next = null;
+            cur.prior = null;
+            cur = cur.next;
+        }
         head = null;
+        last = null;
     }
 
 }
