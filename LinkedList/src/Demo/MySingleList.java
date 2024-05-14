@@ -438,5 +438,122 @@ public class MySingleList implements IList {
 
         return dummy.next; // 返回新链表的头节点
     }
+
+//    指定位置翻转
+    public ListNode reverseBetween (ListNode head, int m, int n) {
+        //  使用虚拟节点 处理头节点的情况
+        ListNode dummy = new ListNode(-1);
+        ListNode pre = dummy;
+        ListNode cur = head;
+        dummy.next = head;
+//        找到m位置
+        for (int i = 0; i < m; i++) {
+            pre = cur;
+            cur = cur.next;
+        }
+        return null;
+    }
+//    牛客 ONT10 牛群分割(类似于链表分割)
+    public ListNode cow_partition(ListNode head, int x) {
+        if (head == null) {
+            return null;
+        }
+
+        // 定义两个虚拟节点 用于区分两个链表
+        ListNode bigDummy = new ListNode(-1);
+        ListNode smallDummy = new ListNode(-1);
+
+        // 定义两个节点
+        ListNode p1 = smallDummy;
+        ListNode p2 = bigDummy;
+        ListNode cur = head;
+
+        // 开始遍历 将两个链表填充
+        while (cur != null) {
+            if (cur.val < x) {
+                p1.next = cur;
+                p1 = p1.next;
+            } else {
+                p2.next = cur;
+                p2 = p2.next;
+            }
+            cur = cur.next;
+        }
+
+        // 避免形成环
+        p2.next = null;
+
+        // 合并两个链表
+        p1.next = bigDummy.next;
+
+        return smallDummy.next;
+    }
+
+    //        一个递增链表 将重复元素删除
+    public ListNode removeDuplicates (ListNode head) {
+//        链表为空或只有一个节点
+        if (head == null || head.next == null){
+            return null;
+        }
+        ListNode cur = head;
+        while(cur != null && cur.next != null){
+            if (cur.val == cur.next.val){
+                cur.next = cur.next.next;
+            }else{
+                cur = cur.next;
+            }
+        }
+        return head;
+    }
+
+
+    public int gcdInCycle(ListNode head) {
+        if (head == null || head.next == null) {
+            return -1; // 如果链表为空或只有一个节点，直接返回-1
+        }
+
+        // 使用快慢指针判断是否成环
+        ListNode fast = head;
+        ListNode slow = head;
+        ListNode p1 = null;
+
+        while (fast != null && fast.next != null) {
+            fast = fast.next.next;
+            slow = slow.next;
+            if (fast == slow) {
+                p1 = slow;
+                break;
+            }
+        }
+
+        if (p1 == null) {
+            return -1; // 没有环
+        }
+
+        // 找到环的入口点
+        ListNode start = head;
+        while (start != p1) {
+            start = start.next;
+            p1 = p1.next;
+        }
+
+        // 遍历环并计算GCD
+        ListNode nodeInCycle = start;
+        int gcd = nodeInCycle.val;
+        nodeInCycle = nodeInCycle.next;
+        while (nodeInCycle != start) {
+            gcd = gcd(gcd, nodeInCycle.val);
+            nodeInCycle = nodeInCycle.next;
+        }
+
+        return gcd;
+    }
+
+    private int gcd(int a, int b) {
+        if (b == 0) {
+            return a;
+        }
+        return gcd(b, a % b);
+    }
 }
 
