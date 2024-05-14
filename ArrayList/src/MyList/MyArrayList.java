@@ -138,4 +138,23 @@ public class MyArrayList implements IList{
     public boolean isFull() {
         return usedSize == elems.length;
     }
+
+//    轮转数组     力扣189
+//    思路: 先全部翻转  然后根据k 反转这两区间
+    public void rotate(int[] nums, int k) {
+        k %= nums.length;
+        reverse(nums,0,nums.length-1);
+        reverse(nums,0,k-1);
+        reverse(nums,k,nums.length-1);
+
+    }
+    public void reverse(int[] num, int start,int end){
+        while(start < end){
+            int temp = num[start];
+            num[start] = num[end];
+            num[end] = temp;
+            start++;
+            end--;
+        }
+    }
 }
