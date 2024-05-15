@@ -103,7 +103,7 @@ public class BinaryTree {
 
     // 获取树中节点的个数
     public int nodeSize(TreeNode root){
-//        使用前序遍历
+//        使用前序遍历 / 树的节点 = 左子树节点 + 右子树节点 + 1
         if (root == null){
             return 0;
         }
@@ -111,6 +111,48 @@ public class BinaryTree {
         nodeSize(root.left);
         nodeSize(root.right);
         return size;
+    }
+
+    // 获取叶子节点的个数
+    public int getLeafNodeCount(TreeNode root){
+//        叶子节点: 度为 0的节点
+//        度: 子树的个数
+        if (root == null){
+            return 0;
+        }
+        if (root.right == null && root.left == null){
+            return 1;
+        }
+        return getLeafNodeCount(root.left)+getLeafNodeCount(root.right);
+    }
+
+    // 获取第 K 层节点的个数
+    public int getKLevelNodeCount(TreeNode root,int k){
+        if (root == null || k < 1){
+            return 0;
+        }
+        if (k == 1){
+            return 1;
+        }
+
+        // 递归计算左子树和右子树中第 k-1 层的节点个数
+//        当 k = 1 时递归结束
+        return getKLevelNodeCount(root.left,k-1) + getKLevelNodeCount(root.right,k-1);
+    }
+
+    // 获取二叉树的高度
+    public int getHeight(TreeNode root){
+//        二叉树的高度就是 最大层数
+        if (root == null){
+            return 0;
+        }
+
+        // 递归计算左子树和右子树的高度
+        int leftHeight = getHeight(root.left);
+        int rightHeight = getHeight(root.right);
+
+        // 当前节点的高度是左子树和右子树高度的最大值加 1(根节点高度)
+        return Math.max(leftHeight, rightHeight) + 1;
     }
 
 }
