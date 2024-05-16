@@ -260,6 +260,9 @@ public class BinaryTree {
         }
         return check(leftTree.left,rightTree.right) && check(leftTree.right,rightTree.left);
     }
+    public TreeNode buildTree(int[] preorder, int[] inorder) {
+        return null;
+    }
 }
 
 
