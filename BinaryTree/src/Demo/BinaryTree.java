@@ -1,5 +1,6 @@
 package Demo;
 
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -155,6 +156,110 @@ public class BinaryTree {
         return Math.max(leftHeight, rightHeight) + 1;
     }
 
+    // 检测值为value的元素是否存在
+    public TreeNode find(TreeNode root, char val){
+//        采用前序遍历 根 左 右
+        if (root == null){
+            return null;
+        }
+        if (root.val == val){
+            return root;
+        }
+        TreeNode leftResult = find(root.left, val);
+        if (leftResult != null){
+            return leftResult;
+        }
+        return find(root.right,val);
+    }
+
+//    力扣 100 检查两个树是否相同
+    public boolean isSameTree(TreeNode p, TreeNode q) {
+        //给你两棵二叉树的根节点 p 和 q ，编写一个函数来检验这两棵树是否相同。
+//        采用前序递归遍历
+        if (p == null && q == null){
+//            两树 都为空
+            return true;
+        }
+        if (p == null || q == null){
+//            其中一个为空 另一个不为空
+            return false;
+        }
+        if (p.val != q.val){
+//            两个都不为空 判断大小
+            return false;
+        }
+        return isSameTree(p.left,q.left) && isSameTree(p.right,q.right);
+    }
+
+
+//    力扣 572 另一棵树的子树
+    public boolean isSubtree(TreeNode root, TreeNode subRoot) {
+//        思路是通过在递归遍历 root 树的过程中，同时检查当前子树是否与 subRoot 相同。
+//        如果相同，则返回 true；如果不相同，则继续递归检查 root 的左右子树。
+      if (root == null){
+          return subRoot == null;
+      }
+      if (root.val == subRoot.val && isSameTree(root,subRoot)){
+          return true;
+      }
+      return isSubtree(root.left,subRoot.left) || isSubtree(root.right,subRoot.right);
+    }
+
+//    力扣 226 翻转二叉树 每个子树也要递归翻转
+    public TreeNode invertTree(TreeNode root) {
+        if (root == null){
+            return null;
+        }
+
+//      交换左右子树的节点
+        TreeNode temp = root.left;
+        root.left = root.right;
+        root.right = temp;
+
+//        递归遍历左右子树
+        invertTree(root.left);
+        invertTree(root.right);
+        return root;
+    }
+
+//    力扣 110 判断是否为平衡二叉树
+//    重要 !!!!! 面试常考(字节跳动)
+    public boolean isBalanced(TreeNode root) {
+        //    平衡二叉树 是指该树所有节点的左右子树的深度相差不超过 1。
+//        思路: 先计算子树的高度 然后进行判断  每一棵子树都要是平衡的
+        if (root == null){
+            return true;
+        }
+        int leftHeight = getHeight(root.left);
+        int rightHeight = getHeight(root.right);
+        if (Math.abs(leftHeight - rightHeight) > 1){
+//            说明不平衡
+            return false;
+        }
+
+        return isBalanced(root.left) && isBalanced(root.right);
+    }
+
+//    力扣 101 对称二叉树
+    public boolean isSymmetric(TreeNode root) {
+//        思路: 递归遍历
+        if (root == null){
+            return true;
+        }
+        return check(root.left,root.right);
+    }
+    public boolean check(TreeNode leftTree, TreeNode rightTree){
+        if (leftTree == null && rightTree == null){
+            return true;
+        }
+        if (leftTree == null || rightTree == null){
+            return false;
+        }
+        if (leftTree.val != rightTree.val){
+            return false;
+        }
+        return check(leftTree.left,rightTree.right) && check(leftTree.right,rightTree.left);
+    }
 }
 
 
