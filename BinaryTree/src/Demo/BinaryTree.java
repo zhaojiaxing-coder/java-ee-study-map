@@ -2,7 +2,9 @@ package Demo;
 
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
 
 public class BinaryTree {
     static class TreeNode{
@@ -261,6 +263,35 @@ public class BinaryTree {
         return check(leftTree.left,rightTree.right) && check(leftTree.right,rightTree.left);
     }
     public TreeNode buildTree(int[] preorder, int[] inorder) {
+        return null;
+    }
+
+    //层序遍历
+    public void levelOrder(TreeNode root){
+        if (root == null){
+            return;
+        }
+//        使用 队列 存储元素
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+        while(!queue.isEmpty()){
+            TreeNode cur = queue.poll();
+            System.out.print(cur.val+" ");
+            if (cur.left != null){
+                queue.offer(cur.left);
+            }
+            if (cur.right != null){
+                queue.offer(cur.right);
+            }
+        }
+    }
+
+    public List<List<TreeNode>> levelOrder1(TreeNode root){
+        List<List<TreeNode>> ret = new ArrayList<>();
+        if (root == null){
+            return ret;
+        }
+       int size = 0;
         return null;
     }
 }
