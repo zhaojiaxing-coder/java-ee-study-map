@@ -266,33 +266,86 @@ public class BinaryTree {
         return null;
     }
 
-    //层序遍历
-    public void levelOrder(TreeNode root){
-        if (root == null){
+//    层序遍历
+    public void levelOrder1(TreeNode root) {
+        // 使用队列
+        if (root == null) {
             return;
         }
-//        使用 队列 存储元素
+
         Queue<TreeNode> queue = new LinkedList<>();
         queue.offer(root);
-        while(!queue.isEmpty()){
-            TreeNode cur = queue.poll();
-            System.out.print(cur.val+" ");
-            if (cur.left != null){
-                queue.offer(cur.left);
+
+        while (!queue.isEmpty()) {
+            TreeNode current = queue.poll();
+            System.out.print(current.val + " ");
+
+            if (current.left != null) {
+                queue.offer(current.left);
             }
-            if (cur.right != null){
-                queue.offer(cur.right);
+            if (current.right != null) {
+                queue.offer(current.right);
             }
         }
     }
 
-    public List<List<TreeNode>> levelOrder1(TreeNode root){
-        List<List<TreeNode>> ret = new ArrayList<>();
+//    二叉树层序遍历 返回二维数组
+    public List<List<Integer>> levelOrder(TreeNode root) {
+        List<List<Integer>> ret = new ArrayList<>();
+        if (root == null){
+            return null;
+        }
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+        while(!queue.isEmpty()){
+            int size = queue.size();
+//            定义临时数组存放
+            List<Integer> temp = new ArrayList<>();
+            while(size != 0){
+                queue.poll();
+//                System.out.print(root.val+" ");
+                temp.add((int) root.val);
+                size--;
+                if (root.left != null){
+                    queue.offer(root.left);
+                }
+                if (root.right != null){
+                    queue.offer(root.right);
+                }
+            }
+            ret.add(temp);
+        }
+        return ret;
+    }
+
+//    阿里巴巴笔试题 二叉树的左视图
+    public List<Integer> leftViewBFS(TreeNode root) {
+        List<Integer> ret = new ArrayList<>();
         if (root == null){
             return ret;
         }
-       int size = 0;
-        return null;
+//        使用队列 用于层序遍历
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+
+        while(!queue.isEmpty()){
+            int levelSize = queue.size();
+            for (int i = 0; i < levelSize; i++) {
+                TreeNode node = queue.poll();
+
+//                只有第一个节点是左视图节点
+                if (i == 0){
+                    ret.add((int) node.val);
+                }
+                if (root.left != null){
+                    queue.offer(root.left);
+                }
+                if (root.right != null){
+                    queue.offer(root.right);
+                }
+            }
+        }
+        return ret;
     }
 }
 
