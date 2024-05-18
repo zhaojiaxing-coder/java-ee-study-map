@@ -262,9 +262,6 @@ public class BinaryTree {
         }
         return check(leftTree.left,rightTree.right) && check(leftTree.right,rightTree.left);
     }
-    public TreeNode buildTree(int[] preorder, int[] inorder) {
-        return null;
-    }
 
 //    层序遍历
     public void levelOrder1(TreeNode root) {
@@ -319,12 +316,12 @@ public class BinaryTree {
     }
 
 //    阿里巴巴笔试题 二叉树的左视图
-    public List<Integer> leftViewBFS(TreeNode root) {
-        List<Integer> ret = new ArrayList<>();
+    public List<Character> leftViewBFS(TreeNode root) {
+        List<Character> ret = new ArrayList<>();
         if (root == null){
             return ret;
         }
-//        使用队列 用于层序遍历
+    //        使用队列 用于层序遍历
         Queue<TreeNode> queue = new LinkedList<>();
         queue.offer(root);
 
@@ -333,19 +330,65 @@ public class BinaryTree {
             for (int i = 0; i < levelSize; i++) {
                 TreeNode node = queue.poll();
 
-//                只有第一个节点是左视图节点
+    //                只有第一个节点是左视图节点
                 if (i == 0){
-                    ret.add((int) node.val);
+                    ret.add( node.val);
                 }
-                if (root.left != null){
-                    queue.offer(root.left);
+                if (node.left != null) {
+                    queue.offer(node.left);
                 }
-                if (root.right != null){
-                    queue.offer(root.right);
+                if (node.right != null) {
+                    queue.offer(node.right);
                 }
             }
         }
         return ret;
+    }
+
+    // 判断一棵树是不是完全二叉树
+    public boolean isCompleteTree(TreeNode root) {
+        if (root == null) {
+            return true;
+        }
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+        boolean reachedNull = false;
+        while (!queue.isEmpty()) {
+            TreeNode node = queue.poll();
+            if (node == null) {
+                reachedNull = true;
+            } else {
+                // 如果已经遇到了空节点之后又遇到非空节点，返回 false
+                if (reachedNull) {
+                    return false;
+                }
+                queue.offer(node.left);
+                queue.offer(node.right);
+            }
+        }
+        return true;
+    }
+
+//    力扣236 二叉树最近公共祖先
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        return root;
+    }
+
+//    力扣 105 使用前序遍历 中序遍历 构造二叉树
+    public TreeNode buildTree(int[] preorder, int[] inorder) {
+        return root;
+    }
+
+    public void preOrderTraversal(TreeNode root) {
+//        使用非递归方式（迭代）来前序遍历二叉树
+    }
+
+    public void inOrderTraversal(TreeNode root){
+        //        使用非递归方式（迭代）来中序遍历二叉树
+    }
+
+    public void postOrderTraversal(TreeNode root){
+        //        使用非递归方式（迭代）来后序遍历二叉树
     }
 }
 
