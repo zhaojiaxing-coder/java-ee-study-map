@@ -1,10 +1,7 @@
 package Demo;
 
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Queue;
+import java.util.*;
 
 public class BinaryTree {
     static class TreeNode{
@@ -371,6 +368,8 @@ public class BinaryTree {
 
 //    力扣236 二叉树最近公共祖先
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+//        如果 root 是 p/q其中一个 说明root就是最近公共祖先
+//        如果 p / q 分布在左右子树两侧  root是最近公共祖先
         return root;
     }
 
@@ -379,8 +378,29 @@ public class BinaryTree {
         return root;
     }
 
+//    力扣 606 根据二叉树创建字符串
+    public String tree2str(TreeNode root) {
+        return null;
+    }
+
     public void preOrderTraversal(TreeNode root) {
 //        使用非递归方式（迭代）来前序遍历二叉树
+        if (root == null){
+            return;
+        }
+        Stack<TreeNode> stack = new Stack<>();
+        stack.push(root);
+        while(!stack.isEmpty()){
+            TreeNode node = stack.pop();
+            System.out.println(node.val);
+//            栈 后进先出 所以先进右子树
+            if (node.right != null){
+                stack.push(node.right);
+            }
+            if (node.left != null){
+                stack.push(node.left);
+            }
+        }
     }
 
     public void inOrderTraversal(TreeNode root){
