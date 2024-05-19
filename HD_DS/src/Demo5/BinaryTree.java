@@ -80,22 +80,23 @@ public class BinaryTree {
 
     // 非递归中序遍历
     public List<Character> inOrderTraversal(TreeNode root) {
-        List<Character> ret = new ArrayList<>();
-        Stack<TreeNode> stack = new Stack<>();
-        TreeNode current = root;
-        while (current != null || !stack.isEmpty()) {
-            // 遍历左子树
-            while (current != null) {
-                stack.push(current);
-                current = current.left;
-            }
-            // 访问节点
-            current = stack.pop();
-            ret.add(current.val);
-            // 遍历右子树
-            current = current.right;
+        List<Character> result = new ArrayList<>();
+        if (root == null) {
+            return result;
         }
-        return ret;
+        Stack<TreeNode> stack = new Stack<>();
+        TreeNode cur = root;
+        while(!stack.isEmpty() || cur != null){
+            if (cur != null){
+                stack.push(cur);
+                cur = cur.left;
+            }else {
+                cur = stack.pop();
+                result.add(cur.val);
+                cur = cur.right;
+            }
+        }
+        return result;
     }
 
     // 非递归后序遍历（使用两个栈）
@@ -122,6 +123,5 @@ public class BinaryTree {
         }
         return ret;
     }
-
 
 }
