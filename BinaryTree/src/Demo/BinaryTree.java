@@ -463,25 +463,21 @@ public class BinaryTree {
         }
 
         Stack<TreeNode> stack = new Stack<>();
-        TreeNode current = root;
-        TreeNode lastVisited = null;
-
-        while (current != null || !stack.isEmpty()) {
-            if (current != null) {
-                stack.push(current);
-                current = current.left;
-            } else {
-                TreeNode peekNode = stack.peek();
-                if (peekNode.right != null && lastVisited != peekNode.right) {
-                    current = peekNode.right;
-                } else {
-                    stack.pop();
-                    result.add((int)peekNode.val);
-                    lastVisited = peekNode;
-                }
+        stack.push(root);
+        while(!stack.isEmpty()){
+            TreeNode cur = stack.peek();
+            if (cur.left != null && root != cur.left && root != cur.right){
+//                有左数 且左数没处理过
+                stack.push(cur.left);
+            } else if (cur.right != null && root != cur.right) {
+//                有右树 且右树没处理过
+                stack.push(cur.right);
+            }else {
+//                左右数 都为空 或者 都处理过了
+                result.add((int)cur.val);
+                root = stack.pop();
             }
         }
-
         return result;
     }
 }

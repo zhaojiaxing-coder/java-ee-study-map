@@ -124,4 +124,29 @@ public class BinaryTree {
         return ret;
     }
 
+    // 非递归后序遍历，使用一个栈
+    public List<Character> postOrderTraversalOneStack(TreeNode root) {
+        List<Character> result = new ArrayList<>();
+        if (root == null) {
+            return result;
+        }
+
+        Stack<TreeNode> stack = new Stack<>();
+        stack.push(root);
+        while(!stack.isEmpty()){
+            TreeNode cur = stack.peek();
+            if (cur.left != null && root != cur.left && root != cur.right){
+//                有左数 且左数没处理过
+                stack.push(cur.left);
+            } else if (cur.right != null && root != cur.right) {
+//                有右树 且右树没处理过
+                stack.push(cur.right);
+            }else {
+//                左右数 都为空 或者 都处理过了
+                result.add(cur.val);
+                root = stack.pop();
+            }
+        }
+        return result;
+    }
 }
