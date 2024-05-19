@@ -1,6 +1,10 @@
 package Demo5;
 
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Stack;
+
 public class BinaryTree {
     static class TreeNode{
         private char val;
@@ -53,4 +57,70 @@ public class BinaryTree {
 //        二叉树高度是左右子树的较大值加一( 根节点 )
         return Math.max(getHeighter(root.left),getHeighter(root.right)) + 1;
     }
+
+    public List<Character> preOrderTraversal(TreeNode root) {
+//        使用栈 完成 非递归的前序遍历
+//        前序遍历: 根 左 右
+        List<Character> ret = new ArrayList<>();
+        Stack<TreeNode> stack = new Stack<>();
+        stack.push(root);
+        while(!stack.isEmpty()){
+            TreeNode node = stack.pop();
+            ret.add(node.val);
+//            因为栈的特点是 后进先出 所以先放右子树
+            if (node.right != null){
+                stack.push(node.right);
+            }
+            if (node.left != null){
+                stack.push(node.left);
+            }
+        }
+        return ret;
+    }
+
+    // 非递归中序遍历
+    public List<Character> inOrderTraversal(TreeNode root) {
+        List<Character> ret = new ArrayList<>();
+        Stack<TreeNode> stack = new Stack<>();
+        TreeNode current = root;
+        while (current != null || !stack.isEmpty()) {
+            // 遍历左子树
+            while (current != null) {
+                stack.push(current);
+                current = current.left;
+            }
+            // 访问节点
+            current = stack.pop();
+            ret.add(current.val);
+            // 遍历右子树
+            current = current.right;
+        }
+        return ret;
+    }
+
+    // 非递归后序遍历（使用两个栈）
+    public List<Character> postOrderTraversal(TreeNode root) {
+        List<Character> ret = new ArrayList<>();
+        if (root == null) {
+            return ret;
+        }
+        Stack<TreeNode> stack1 = new Stack<>();
+        Stack<TreeNode> stack2 = new Stack<>();
+        stack1.push(root);
+        while (!stack1.isEmpty()) {
+            TreeNode node = stack1.pop();
+            stack2.push(node);
+            if (node.left != null) {
+                stack1.push(node.left);
+            }
+            if (node.right != null) {
+                stack1.push(node.right);
+            }
+        }
+        while (!stack2.isEmpty()) {
+            ret.add(stack2.pop().val);
+        }
+        return ret;
+    }
+
 }
