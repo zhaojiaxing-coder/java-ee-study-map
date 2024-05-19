@@ -10,9 +10,9 @@ public class Color {
     }
 
     public Color(int red, int green, int blue) {
-        this.red = red;
-        this.green = green;
-        this.blue = blue;
+       this.red = (red >= 0 && red <= 255) ? red : 0;
+        this.green = (green >= 0 && green <= 255) ? green : 0;
+        this.blue = (blue >= 0 && blue <= 255) ? blue : 0;
     }
 
     public int getRed() {

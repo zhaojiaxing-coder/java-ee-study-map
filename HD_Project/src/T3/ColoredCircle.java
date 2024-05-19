@@ -24,9 +24,7 @@ public class ColoredCircle extends Circle {
     }
 
     public ColoredCircle(){
-        super();//调用circle的空参构造
-        this.centerColor = new Color(0, 0, 0);
-        this.borderColor = new Color(0,0,0);
+        this(new Point(),0,new Color(0, 0, 0),new Color(0,0,0));
     }
     public ColoredCircle(Point center,int radius){
         super(center,radius);//调用circle的带参构造
@@ -49,6 +47,8 @@ public class ColoredCircle extends Circle {
     public String describeRelation(Circle c) {
         int relationCode = super.relation(c);
         if (c instanceof ColoredCircle) {
+//            多态中 向上转型通常是隐型的  向下转型是显型的
+            //            向下转型通常用于访问子类特有的属性或方法
             ColoredCircle cc = (ColoredCircle) c;
             switch (relationCode) {
                 case 0:
