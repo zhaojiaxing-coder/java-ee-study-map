@@ -383,32 +383,106 @@ public class BinaryTree {
         return null;
     }
 
-    public void preOrderTraversal(TreeNode root) {
+    public List<Character> preOrderTraversal(TreeNode root) {
 //        使用非递归方式（迭代）来前序遍历二叉树
         if (root == null){
-            return;
+            return null;
         }
-        Stack<TreeNode> stack = new Stack<>();
+        List<Character> ret = new ArrayList<>();
+      Stack<TreeNode> stack = new Stack<>();
         stack.push(root);
         while(!stack.isEmpty()){
-            TreeNode node = stack.pop();
-            System.out.println(node.val);
-//            栈 后进先出 所以先进右子树
-            if (node.right != null){
-                stack.push(node.right);
+            root = stack.pop();
+//            System.out.println(root.val+" ");
+            ret.add(root.val);
+            if (root.right != null){
+                stack.push(root.right);
             }
-            if (node.left != null){
-                stack.push(node.left);
+            if (root.left != null){
+                stack.push(root.left);
             }
         }
+        return ret;
     }
 
     public void inOrderTraversal(TreeNode root){
         //        使用非递归方式（迭代）来中序遍历二叉树
+        if (root == null){
+            return;
+        }
+        Stack<TreeNode> stack = new Stack<>();
+        TreeNode cur = root;
+        while(cur != null || !stack.isEmpty()){
+            if (cur != null){
+                stack.push(cur);
+                cur = cur.left;
+            }else {
+//                进入else 说明左子树为空 先打印根节点再遍历右子树
+                cur = stack.pop();
+                System.out.print(cur.val+" ");
+                cur = cur.right;
+            }
+        }
     }
 
-    public void postOrderTraversal(TreeNode root){
+    public List<Character> postOrderTraversal(TreeNode root){
         //        使用非递归方式（迭代）来后序遍历二叉树
+//        使用两个栈
+//        先 中 右 左(前序遍历的变种)     逆序 -->  左 右 中
+        Stack<TreeNode> stack1 = new Stack<>();
+        Stack<TreeNode> stack2 = new Stack<>();
+        List<Character> ret = new ArrayList<>();
+        if (root == null){
+            return ret;
+        }
+        stack1.push(root);
+        while(!stack1.isEmpty()){
+//            将 1栈 pop出来的元素 进入 2栈中
+            root = stack1.pop();
+            stack2.push(root);
+            if (root.left != null){
+                stack1.push(root.left);
+            }
+            if (root.right != null){
+                stack1.push(root.right);
+            }
+        }
+
+//        输出第二个栈
+        while(!stack2.isEmpty()){
+           ret.add(stack2.pop().val);
+        }
+        return ret;
+    }
+
+    // 非递归后序遍历，使用一个栈
+    public List<Integer> postOrderTraversalOneStack(TreeNode root) {
+        List<Integer> result = new ArrayList<>();
+        if (root == null) {
+            return result;
+        }
+
+        Stack<TreeNode> stack = new Stack<>();
+        TreeNode current = root;
+        TreeNode lastVisited = null;
+
+        while (current != null || !stack.isEmpty()) {
+            if (current != null) {
+                stack.push(current);
+                current = current.left;
+            } else {
+                TreeNode peekNode = stack.peek();
+                if (peekNode.right != null && lastVisited != peekNode.right) {
+                    current = peekNode.right;
+                } else {
+                    stack.pop();
+                    result.add((int)peekNode.val);
+                    lastVisited = peekNode;
+                }
+            }
+        }
+
+        return result;
     }
 }
 
