@@ -8,12 +8,14 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/* DAO (Data Access Object) 属于持久层
- * 持久层专门负责与数据源(数据库)进行交互，包括数据的持久化操作（插入、更新、删除、查询）*/
+/*
+    DAO (Data Access Object) 属于持久层
+   持久层专门负责与数据源(数据库)进行交互，包括数据的持久化操作（插入、更新、删除、查询）
+ */
 public class BlogDAO {
 
     // 新增操作（在提交博客之后就会用到）
-    public void addBlog(Blog blog) {
+    public void insert(Blog blog) {
         Connection connection = null;
         PreparedStatement statement = null;
         try {

@@ -11,7 +11,7 @@ public class Circle {
         this(new Point(x,y),r);
     }
     public Circle(Point c, int r) {
-        if (c == null || r <= 0){
+        if (c == null || r < 0){
             throw new InvalidException("参数无意义!");
         }
         center=c;

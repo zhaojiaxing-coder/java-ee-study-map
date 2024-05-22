@@ -3,10 +3,11 @@ package model;
 import java.sql.Timestamp;
 
 /*
-* Blog 对象就是对应到blog 表中的一条记录
+* Blog 对象就是对应到 blog 表中的一条记录
 *  表里有那些列, 这个类里面就应该有哪些属性
 */
 public class Blog {
+
     private  int blogId;
     private String title;
     private String content;
