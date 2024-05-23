@@ -26,6 +26,6 @@ public class Circle extends T2.Circle {
             return this.getRadius() == circle.getRadius() && this.getCenter().getX() ==
                     circle.getCenter().getX()
                     && this.getCenter().getY() == circle.getCenter().getY();
-        }else return false;
+            } else return false;
     }
 }
