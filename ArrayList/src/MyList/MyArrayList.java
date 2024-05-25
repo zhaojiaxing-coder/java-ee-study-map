@@ -157,4 +157,7 @@ public class MyArrayList implements IList{
             end--;
         }
     }
+    public void jff(){
+        return;
+    }
 }
