@@ -113,28 +113,39 @@
         for (let input of inputs) {
             input.value = '';
         }
-        let body = {
-            "from": from,
+
+        //  javaScript 对象
+        let requestBody = {
+            "from": from,    //这里的 from  to  都是自己在数据库定义的
             "to": to,
-            "message":msg
+            "message" : msg
         };
+
         // 上述body是一个js对象 还需要转成 json 字符串
-        let jsonString = JSON.stringify(body);
+        let jsonString = JSON.stringify(requestBody);
+        // $ 是 jquery 提供的全局变量 ajax 就是 $ 的一个方法
+        // 使用 jQuery 发送 AJAX 请求
         $.ajax({
-            type : "post",
-            url:"message",
+            type : "post",  // 此处为post方法
+            url: "message",  //URL 要与后端所对应 
             contentType:"application/json; charset=utf-8",
             data:jsonString,
-            success: function(body){
+
+            success: function(responBody){
+                // 此处的 body 为响应的正文
                 // 这个回调函数就是收到响应之后的要执行的代码了
                 // 此处的success回调函数,不是立即执行的 而是在浏览器收到服务器返回 " 成功 "
                 // 这样响应之后, 才会执行到 function  函数的第一个参数 就是响应数据的 body 内部
-                console.log("Response "+body);
+
+                // 此处的 body 为响应的正文
+                console.log("ResponseBody "+responBody);//
             }
         })
     }
 
-    // 发起get请求 从服务器获取数据
+
+    // 发起get请求 从服务器获取数据 使用 GET 方法
+    //  get请求不需要 body 也就不需要上述的 data 和 contentType 属性
     $.ajax({
         type:"get",
         url:"message",
