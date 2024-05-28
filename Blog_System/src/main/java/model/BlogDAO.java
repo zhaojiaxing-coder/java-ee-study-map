@@ -21,6 +21,7 @@ public class BlogDAO {
         try {
             // 1.建立连接
             connection = DBUtil.getConnection();
+//            2. 构造 SQL
             String sql = "INSERT INTO blog values (null, ?, ?,now(),?)";
             statement = connection.prepareStatement(sql);
             statement.setString(1, blog.getTitle());
@@ -49,7 +50,14 @@ public class BlogDAO {
                 Blog blog = new Blog();
                 blog.setBlogId(resultSet.getInt("blogId"));
                 blog.setTitle(resultSet.getString("title"));
-                blog.setContent(resultSet.getString("content"));
+
+//                在博客页表列应该只显示 content 的摘要 全显示出来会使得网页不美观
+                String content = resultSet.getString("content");
+                if (content.length() > 100){
+                    content = content.substring(0,100);
+                }
+                blog.setContent(content);
+
                 blog.setPostTime(resultSet.getTimestamp("postTime"));
                 blog.setUserId(resultSet.getInt("userId" ));
                 blogList.add(blog);
