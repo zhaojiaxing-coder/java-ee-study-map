@@ -1,4 +1,4 @@
-public class Sort {  // 都是从小到大排序
+public class Sorting {  // 都是从小到大排序
 //    直接插入排序
 //    适用于 待排序序列 基本有序      越有序 排序越快
     public static void insertSort(int[] array) {
@@ -20,10 +20,11 @@ public class Sort {  // 都是从小到大排序
 //    希尔排序(缩小增量排序)  是插入排序的优化版
     public static void ShellSort(int[] array){
         int gap = array.length;
-        while(gap > 1){
-            gap /= 2;
+        while(gap > 1){ // 最后变成一组
+            gap /= 2;   // gap表示间隔 步长
             Shell(array,gap);
         }
+        Shell(array, 1); // 最后对整个数组进行一次gap为1的插入排序，以确保数组完全有序
     }
 
     public static void Shell(int[] array,int gap){
@@ -56,4 +57,24 @@ public class Sort {  // 都是从小到大排序
         }
     }
 
+    public static void shellsort1(int[] arr){
+        int gap = arr.length;
+        while(gap > 1){//直到最后变成一组
+            gap /= 2;
+            shell1(arr,gap);
+        }
+        shell1(arr,1);
+    }
+    public static void shell1(int[] arr,int gap){
+        for (int i = gap; i < arr.length; i++) {
+            int temp = arr[i];
+            int j = i - gap;
+            while (j >= 0 && arr[j] > temp) { // 如果当前位置的元素大于temp，则需要将其后移
+                arr[j + gap] = arr[j]; // 将元素向后移动gap步
+                j -= gap;
+            }
+//            此时找到合适的位置插入temp
+            arr[j + gap] = temp;
+        }
+    }
 }
