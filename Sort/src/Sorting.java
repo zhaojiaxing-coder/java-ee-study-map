@@ -57,6 +57,8 @@ public class Sorting {  // 都是从小到大排序
         }
     }
 
+//    希尔排序是不稳定的排序
+//    缩小增量到最后可以变成一组
     public static void shellsort1(int[] arr){
         int gap = arr.length;
         while(gap > 1){//直到最后变成一组
@@ -76,5 +78,127 @@ public class Sorting {  // 都是从小到大排序
 //            此时找到合适的位置插入temp
             arr[j + gap] = temp;
         }
+    }
+
+//    选择排序
+    public static void selectSort(int[] arr){
+        for (int i = 0; i < arr.length - 1; i++) {
+            int minIndex = i; // 假设当前 i 是最小值的索引
+            // 在未排序部分寻找最小值的索引
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[j] < arr[minIndex]) {
+                    minIndex = j; // 更新最小值的索引
+                }
+            }
+
+            // 因为最小值的位置一直在更新 所以循环结束才能知道最小值的位置.
+            // 交换当前元素和找到的最小元素
+            if (minIndex != i) {
+                int temp = arr[i];
+                arr[i] = arr[minIndex];
+                arr[minIndex] = temp;
+            }
+        }
+    }
+
+//    双向快速排序
+    public static void doubleSelectionSort(int[] arr) {
+        int left = 0;
+        int right = arr.length - 1;
+        while (left < right) {
+            int minIndex = left;
+            int maxIndex =left;
+            for (int i = left + 1; i <= right; i++) {
+                if (arr[minIndex] > arr[i]){
+                    minIndex = i;
+                }
+                if (arr[maxIndex] < arr[i]){
+                    maxIndex = i;
+                }
+            }
+//            循环结束 找到了一轮中最大与最小的元素了
+            if (minIndex != left){
+                int temp = arr[minIndex];
+                arr[minIndex] = arr[left];
+                arr[left] = temp;
+            }
+            // 需要重新检查 maxIndex，
+            // 如果最开始位置就是最大元素位置 他会被最小元素位置给换走(默认从小往右,最开始位置是小元素)
+            if (maxIndex == left) {
+                maxIndex = minIndex;
+            }
+            // 交换最大值和当前右端
+            if (maxIndex != right) {
+                int temp = arr[maxIndex];
+                arr[maxIndex] = arr[right];
+                arr[right] = temp;
+            }
+//            缩小区间
+            left++;
+            right--;
+        }
+    }
+
+//    创建大根堆
+    private static void createHeap(int[] array){
+        int n = array.length;
+//        从最后一棵子树开始遍历
+        for (int parent = (n - 1 - 1) / 2; parent >= 0; parent--) {
+            siftDown(array,0,array.length);
+        }
+    }
+
+    //    向下调整
+    private static void siftDown(int[] array, int parent, int length) {
+        int largest = parent;
+        int leftChild = (2 * parent) + 1;
+        int rightChild = (2 * parent) + 2;
+
+        // 如果左子节点存在且大于父节点，则更新最大值
+        if (leftChild < length && array[leftChild] > array[largest]) {
+            largest = leftChild;
+        }
+
+        // 如果右子节点存在且大于当前最大值，则更新最大值
+        if (rightChild < length && array[rightChild] > array[largest]) {
+            largest = rightChild;
+        }
+
+        // 如果最大值不是父节点，则交换并递归调整子树
+        if (largest != parent) {
+            int temp = array[parent];
+            array[parent] = array[largest];
+            array[largest] = temp;
+            // 递归调整子树
+            siftDown(array, largest, length);
+        }
+    }
+
+
+    //    堆排序
+//    不稳定   时间复杂度为O(N * logN)
+    public static void heapSort(int[] array){
+//        创建大根堆
+        createHeap(array);
+        int end = array.length - 1;
+
+        // 逐个将最大值移到数组末尾，并调整剩余部分的堆
+        while (end > 0) {
+            // 交换堆顶元素和末尾元素
+            int temp = array[0];
+            array[0] = array[end];
+            array[end] = temp;
+
+            // 调整堆
+            siftDown(array, 0, end);
+
+            // 缩小堆的范围
+            end--;
+        }
+    }
+
+//    快速排序
+    public static void quickSort(int[] arr, int low, int high) {
+        
     }
 }
