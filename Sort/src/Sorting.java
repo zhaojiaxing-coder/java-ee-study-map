@@ -1,3 +1,5 @@
+
+
 public class Sorting {  // 都是从小到大排序
 //    直接插入排序
 //    适用于 待排序序列 基本有序      越有序 排序越快
@@ -198,7 +200,49 @@ public class Sorting {  // 都是从小到大排序
     }
 
 //    快速排序
-    public static void quickSort(int[] arr, int low, int high) {
-        
+    public static void quickSort(int[] array) {
+        quick(array,0,array.length-1);
+    }
+    private static void quick(int[] array, int start, int end){
+        if (start >= end){
+            return;
+        }
+        int pivotIndex = partition(array,start,end); // 轴点 作为基准
+//      从后往前找小于轴点的元素 然后交换 从前往后找大于轴点的元素然后交换
+
+        quick(array,start,pivotIndex - 1);
+        quick(array,pivotIndex + 1,end);
+    }
+
+    private static int partition(int[] array, int start, int end){
+        int pivot = array[start];
+        int left = start;
+        int right = end;
+
+        while (left < right) {
+            // 从右向左找小于基准的元素
+            while (left < right && array[right] >= pivot) {
+                right--;
+            }
+            // 交换
+            if (left < right) {
+                array[left] = array[right];
+                left++;
+            }
+
+            // 从左向右找大于基准的元素
+            while (left < right && array[left] <= pivot) {
+                left++;
+            }
+            // 交换
+            if (left < right) {
+                array[right] = array[left];
+                right--;
+            }
+        }
+
+        // 将基准元素放到最终位置
+        array[left] = pivot;
+        return left;
     }
 }
