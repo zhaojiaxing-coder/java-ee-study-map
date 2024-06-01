@@ -57,46 +57,43 @@ public class SingleLinkedList {
     public static SingleLinkedList mergeDescending(SingleLinkedList listA, SingleLinkedList listB) {
         ListNode a = listA.head;
         ListNode b = listB.head;
-        ListNode headC = null; // 新链表C的头节点，初始为空
+        ListNode headC = null; // 新链表C的头节点
 
         while (a != null && b != null) {
             if (a.val <= b.val) {
-                // A的当前节点值较小或等于B的当前节点值
-                ListNode nextA = a.next; // 保存A的下一个节点
-                a.next = headC;         // 将A的当前节点插入到C的头部
-                headC = a;              // 更新C的头节点
-                a = nextA;              // A移动到下一个节点
+                ListNode nextA = a.next;
+                a.next = headC;
+                headC = a;
+                a = nextA;
             } else {
-                // B的当前节点值较小
-                ListNode nextB = b.next; // 保存B的下一个节点
-                b.next = headC;         // 将B的当前节点插入到C的头部
-                headC = b;              // 更新C的头节点
-                b = nextB;              // B移动到下一个节点
+                ListNode nextB = b.next;
+                b.next = headC;
+                headC = b;
+                b = nextB;
             }
         }
 
-        // 处理任何剩余的A链表节点
         while (a != null) {
-            ListNode nextA = a.next; // 保存A的下一个节点
-            a.next = headC;          // 插入A的当前节点到C的头部
-            headC = a;               // 更新C的头节点
-            a = nextA;               // A移动到下一个节点
+            ListNode nextA = a.next;
+            a.next = headC;
+            headC = a;
+            a = nextA;
         }
 
-        // 处理任何剩余的B链表节点
         while (b != null) {
-            ListNode nextB = b.next; // 保存B的下一个节点
-            b.next = headC;          // 插入B的当前节点到C的头部
-            headC = b;               // 更新C的头节点
-            b = nextB;               // B移动到下一个节点
+            ListNode nextB = b.next;
+            b.next = headC;
+            headC = b;
+            b = nextB;
         }
 
         SingleLinkedList result = new SingleLinkedList();
-        result.head = headC; // 将合并后的链表头节点设置为新链表的头节点
+        result.head = headC;
         return result;
     }
 
-//    打印链表
+
+    //    打印链表
     public void printList(){
         ListNode cur = head;
         while(cur != null){
