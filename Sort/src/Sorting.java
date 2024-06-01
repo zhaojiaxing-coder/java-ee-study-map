@@ -290,7 +290,7 @@ public class Sorting {  // 都是从小到大排序
                 start++;
             }
 
-            // 找到后与基准交换
+            // 找到后与基准交换p
             if (start < right){
                 array[right] = array[start];
                 right--;
@@ -303,4 +303,81 @@ public class Sorting {  // 都是从小到大排序
     }
 
 
+//    快速排序优化 减少递归的次数  降低树的高度
+//    三数取中快排法
+
+
+//    求中位数的下标
+    private static int middleNum(int[] array,int left,int right){
+        int mid = left + (right-left)/2;
+        if (array[left] < array[mid]) {
+            if (array[mid] < array[right]) {
+                return mid; // left < mid < right
+            } else if (array[left] < array[right]) {
+                return right; // left < right <= mid
+            } else {
+                return left; // right <= left < mid
+            }
+        } else {
+            if (array[left] < array[right]) {
+                return left; // mid <= left < right
+            } else if (array[mid] < array[right]) {
+                return right; // mid < right <= left
+            } else {
+                return mid; // right <= mid <= left
+            }
+        }
+    }
+
+
+    private static int medianOfThreePartition(int[] array, int low, int high) {
+        int midianIndex = middleNum(array,low,high);
+
+//        将中位数放在第一个位置
+        int temp = array[low];
+        array[low] = array[midianIndex];
+        array[midianIndex] = temp;
+
+//        定义 中心轴点
+        int pivot = array[low];
+        int start = low + 1;
+        int end = high;
+
+        while (true) {
+            // 从右向左找小于基准的元素
+            while (start <= end && array[end] >= pivot) {
+                end--;
+            }
+            // 从左向右找大于基准的元素
+            while (start <= end && array[start] <= pivot) {
+                start++;
+            }
+            if (start >= end) {
+                break;
+            }
+            // 交换找到的两个元素
+            temp = array[start];
+            array[start] = array[end];
+            array[end] = temp;
+        }
+
+        // 将基准值放回正确的位置
+        temp = array[low];
+        array[low] = array[end];
+        array[end] = temp;
+
+        return end;
+    }
+
+    public static void threeWayMedianQuickSort(int[] array, int low, int high) {
+        if (low >= high){
+            return;
+        }
+
+        int pivotIndex = medianOfThreePartition(array,low,high);
+
+//        递归左右区间
+        threeWayMedianQuickSort(array,low,pivotIndex - 1);
+        threeWayMedianQuickSort(array,pivotIndex + 1,high);
+    }
 }
