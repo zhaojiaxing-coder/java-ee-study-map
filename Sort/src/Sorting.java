@@ -385,20 +385,31 @@ public class Sorting {  // 都是从小到大排序
     public static void quickSortNonR(int[]array){
         int start = 0;
         int end = array.length-1;
-        Stack<Integer> stack = new Stack<>();
+        Stack<Integer> stack = new Stack<>();// 使用栈来存储需要处理的子数组边界
+
+        // 初始分区操作
         int pivot = partition(array,start,end);
+
+//        在快速排序中，数组被分为两部分：
+//        一部分是所有小于基准值的元素，另一部分是所有大于基准值的元素。
+
+        // 如果左子数组存在，将其边界推入栈中
         if (pivot > start+1){
             stack.push(start);
-            stack.push(pivot-1);
+            stack.push(pivot-1);// 区间范围
         }
+
+        // 如果右子数组存在，将其边界推入栈中
         if (pivot + 1 < end){
-            stack.push(pivot+1);
+            stack.push(pivot+1); //区间范围
             stack.push(end);
         }
+
+        // 循环处理栈中的子数组
         while (!stack.isEmpty()){
             end = stack.pop();
             start = stack.pop();
-            pivot = partition(array,start,end);
+            pivot = partition(array,start,end); // 重新分区间
             if (pivot > start+1){
                 stack.push(start);
                 stack.push(pivot-1);
