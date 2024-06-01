@@ -1,4 +1,4 @@
-
+import java.util.Stack;
 
 public class Sorting {  // 都是从小到大排序
 //    直接插入排序
@@ -382,7 +382,31 @@ public class Sorting {  // 都是从小到大排序
     }
 
 //    非递归实现快速排序 使用栈的方式
-    public static void quickSortNonR(int[]array,int){
-
+    public static void quickSortNonR(int[]array){
+        int start = 0;
+        int end = array.length-1;
+        Stack<Integer> stack = new Stack<>();
+        int pivot = partition(array,start,end);
+        if (pivot > start+1){
+            stack.push(start);
+            stack.push(pivot-1);
+        }
+        if (pivot + 1 < end){
+            stack.push(pivot+1);
+            stack.push(end);
+        }
+        while (!stack.isEmpty()){
+            end = stack.pop();
+            start = stack.pop();
+            pivot = partition(array,start,end);
+            if (pivot > start+1){
+                stack.push(start);
+                stack.push(pivot-1);
+            }
+            if (pivot + 1 < end){
+                stack.push(pivot+1);
+                stack.push(end);
+            }
+        }
     }
 }
