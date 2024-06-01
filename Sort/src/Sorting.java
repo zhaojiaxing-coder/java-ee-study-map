@@ -380,4 +380,9 @@ public class Sorting {  // 都是从小到大排序
         threeWayMedianQuickSort(array,low,pivotIndex - 1);
         threeWayMedianQuickSort(array,pivotIndex + 1,high);
     }
+
+//    非递归实现快速排序 使用栈的方式
+    public static void quickSortNonR(int[]array,int){
+
+    }
 }
