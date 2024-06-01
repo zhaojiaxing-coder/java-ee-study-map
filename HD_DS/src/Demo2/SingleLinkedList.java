@@ -63,7 +63,7 @@ public class SingleLinkedList {
             if (a.val <= b.val) {
                 ListNode tempA = a.next; //
                 a.next = headC; // 插入新链表
-                headC = a;
+                headC = a; //更新 headC 的头节点
                 a = tempA;
             } else {
                 ListNode tempB = b.next;
@@ -73,6 +73,7 @@ public class SingleLinkedList {
             }
         }
 
+//        处理A剩下的元素
         while (a != null) {
             ListNode tempA = a.next;
             a.next = headC;
@@ -80,6 +81,7 @@ public class SingleLinkedList {
             a = tempA;
         }
 
+//        处理B剩下的元素
         while (b != null) {
             ListNode tempB = b.next;
             b.next = headC;
