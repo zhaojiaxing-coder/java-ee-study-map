@@ -61,30 +61,30 @@ public class SingleLinkedList {
 
         while (a != null && b != null) {
             if (a.val <= b.val) {
-                ListNode nextA = a.next;
-                a.next = headC;
+                ListNode tempA = a.next; //
+                a.next = headC; // 插入新链表
                 headC = a;
-                a = nextA;
+                a = tempA;
             } else {
-                ListNode nextB = b.next;
+                ListNode tempB = b.next;
                 b.next = headC;
                 headC = b;
-                b = nextB;
+                b = tempB;
             }
         }
 
         while (a != null) {
-            ListNode nextA = a.next;
+            ListNode tempA = a.next;
             a.next = headC;
             headC = a;
-            a = nextA;
+            a = tempA;
         }
 
         while (b != null) {
-            ListNode nextB = b.next;
+            ListNode tempB = b.next;
             b.next = headC;
             headC = b;
-            b = nextB;
+            b = tempB;
         }
 
         SingleLinkedList result = new SingleLinkedList();
