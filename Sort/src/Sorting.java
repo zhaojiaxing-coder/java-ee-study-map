@@ -245,4 +245,54 @@ public class Sorting {  // 都是从小到大排序
         array[left] = pivot;
         return left;
     }
+
+    public static void quickFunction(int[] array,int low,int high) {
+        if (low >= high){
+            return;
+        }
+        // 获取划分位置
+        int piovtIndex = part(array,low,high);
+
+        // 递归对左半部分进行快速排序
+        quickFunction(array, low, piovtIndex - 1);
+        // 递归对右半部分进行快速排序
+        quickFunction(array, piovtIndex + 1, high);
+
+    }
+
+    private static int part(int[] array, int low, int high) {
+        int piovt = array[low]; // 将第一个元素作为基准元素
+        int start = low;
+        int right = high;
+
+        while(start < right){
+            // 从右向左找第一个小于基准的元素
+            while(start < right && array[right] >= piovt){
+                right--;
+            }
+
+            // 找到后与基准交换
+            if (start < right) {
+                array[start] = array[right];
+                start++;
+            }
+
+            // 从左向右找第一个大于基准的元素
+            while(start < right && array[start] <= piovt){
+                start++;
+            }
+
+            // 找到后与基准交换
+            if (start < right){
+                array[right] = array[start];
+                right--;
+            }
+        }
+//        此处left 与 right 重合 将 piovt 放到合适的位置
+        array[right] = piovt;
+
+        return right; // 此处 重合 返回 start 与 right 都可以
+    }
+
+
 }
