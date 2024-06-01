@@ -246,6 +246,14 @@ public class Sorting {  // 都是从小到大排序
         return left;
     }
 
+    /*
+    快排: 空间复杂度: O(log N)
+          最坏空间复杂度: O(N) 单分支的树
+            快速排序的空间复杂度主要来自递归调用的栈空间
+         时间复杂度: O(N * logN)
+         最坏时间复杂度: O(N * N)  逆序
+         不稳定
+    */
     public static void quickFunction(int[] array,int low,int high) {
         if (low >= high){
             return;
