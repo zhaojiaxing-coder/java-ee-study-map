@@ -439,6 +439,40 @@ public class Sorting {  // 都是从小到大排序
     }
 
     private static void merge(int[] array, int left, int mid, int right){
+        int start1 = left;// 左子数组的起始索引
+        int start2 = mid + 1;
+        int[] tempArr = new int[right - left + 1];
+        int k = 0; // 临时数组的索引
 
+//        合并两个有序子数组
+        while(start1 <= mid && start2 <= right){
+            if (array[start1] <= array[start2]){
+                tempArr[k] = array[start1];
+                start1++;
+            }else {
+                tempArr[k] = array[start2];
+                start2++;
+            }
+            k++;
+        }
+//        走出循环 说明某一子数组为空了 直接将另一数组的剩下元素复制进临时数组
+
+        // 复制剩余的左子数组元素
+        while(start1 <= mid){
+            tempArr[k] = array[start1];
+            k++;
+           start1++;
+        }
+        // 复制剩余的右子数组元素
+        while(start2 <= right){
+            tempArr[k] = array[start2];
+            k++;
+            start2++;
+        }
+
+//        将临时数组的元素 全部赋值回原元素
+        for (int i = 0; i < tempArr.length; i++) {
+            array[i + left] = tempArr[i];
+        }
     }
 }
