@@ -48,12 +48,12 @@ public class SingleLinkedList {
         return pre; // 返回新的头结点
     }
 
-    /**
-     * 将两个递增有序链表合并为一个递减有序链表     使用 归并排序算法
-     * @param listA 链表A
-     * @param listB 链表B
-     * @return 返回新链表C的头节点，链表C递减有序
+
+    /*
+    使用 归并排序算法
+    将两个递增有序链表合并为一个递减有序链表
      */
+
     public static SingleLinkedList mergeDescending(SingleLinkedList listA, SingleLinkedList listB) {
         ListNode a = listA.head;
         ListNode b = listB.head;
