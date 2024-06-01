@@ -1,5 +1,6 @@
 import java.util.Stack;
 
+
 public class Sorting {  // 都是从小到大排序
 //    直接插入排序
 //    适用于 待排序序列 基本有序      越有序 排序越快
@@ -419,5 +420,25 @@ public class Sorting {  // 都是从小到大排序
                 stack.push(end);
             }
         }
+    }
+
+    public static void mergeSort(int[] array,int start,int end){
+        if (start >= end){
+            return;
+        }
+        int mid = start + (end - start)/2;
+
+        // 递归排序左半部分
+        mergeSort(array,start,mid);
+
+        // 递归排序右半部分
+        mergeSort(array,mid+1,end);
+
+//        合并
+        merge(array,start,mid,end);
+    }
+
+    private static void merge(int[] array, int left, int mid, int right){
+
     }
 }
