@@ -7,6 +7,7 @@ public class ArrayTest {
         int length = 10;
         int[] array = new int[length];
         Random random = new Random();
+
         for (int i = 0; i < array.length; i++) {
             array[i] = random.nextInt(100)+1;//0-100的随机数
         }

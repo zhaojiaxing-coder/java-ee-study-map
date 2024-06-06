@@ -5,6 +5,7 @@ public class MIllegalArgumentException extends Throwable{
     public MIllegalArgumentException(String message){
         super(message);
     }
+
     @Override
     public String toString() {
         return "IllegalArgumentException: " + message;

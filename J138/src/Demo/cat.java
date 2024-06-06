@@ -1,6 +1,5 @@
 package Demo;
 
-import Demo.Animal;
 
 public class cat extends Animal {
     public cat(String name) {
