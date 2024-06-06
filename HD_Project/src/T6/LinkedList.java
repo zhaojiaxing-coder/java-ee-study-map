@@ -94,13 +94,11 @@ public class LinkedList implements IList{
     }
 
     @Override
-    public boolean set(Node node, Object data) {
+    public void set(Node node, Object data) {
 //        将node引用节点的内容改成data
         if (node == null){
-            return false;
         } else {
             node.data = data;
-            return true;
         }
     }
 

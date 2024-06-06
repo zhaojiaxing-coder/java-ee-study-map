@@ -25,7 +25,7 @@ public class ArrayReverser {
     public void reverse(int[] array) {
 //        第一个元素与最后一个元素互换,第二个元素与倒数第二个元素互换....
         int left = 0;
-        int right = array.length-1;  //采用双指针算法
+        int right = array.length - 1;  //采用双指针算法
         while(left < right){
             int temp = array[left];
             array[left] = array[right];

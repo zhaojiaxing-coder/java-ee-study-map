@@ -1,7 +1,7 @@
 package T5;
 
 public class Matrix {
-    double data[][];
+    double[][] data;
 
     public Matrix(double[][] data) throws MIllegalArgumentException {
         if (data == null || data.length == 0 || data[0].length == 0) {
