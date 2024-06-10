@@ -7,15 +7,22 @@ import java.util.Date;
 public class SimpleShell {
 
     public static void main(String[] args) throws IOException {
-        BufferedReader kbin = new BufferedReader(new InputStreamReader(System.in));
+        BufferedReader kbin = new BufferedReader(new InputStreamReader(System.in)); // 缓冲读取器
+
+        // 无限循环，等待用户输入命令
         while (true) {
             System.out.print("# ");
-            String cmd = kbin.readLine().trim();
+            String cmd = kbin.readLine().trim();  // 读取用户输入并去除两端空白
+
+            // 处理不同的命令
             if (cmd.equalsIgnoreCase("exit")) {
+                // 退出程序
                 System.exit(0);
             } else if (cmd.toLowerCase().startsWith("ls ")) {
+                // 处理 ls 命令
                 ls(cmd.substring(3).trim());
             } else if (cmd.toLowerCase().startsWith("cp ")) {
+                // 处理 cp 命令
                 String[] parts = cmd.substring(3).trim().split("\\s+");
                 if (parts.length < 2) {
                     System.out.println("Usage: cp <source> <destination>");
@@ -23,6 +30,7 @@ public class SimpleShell {
                     cp(parts[0], parts[1]);
                 }
             } else if (cmd.toLowerCase().startsWith("mv ")) {
+                // 处理 mv 命令
                 String[] parts = cmd.substring(3).trim().split("\\s+");
                 if (parts.length < 2) {
                     System.out.println("Usage: mv <source> <destination>");
@@ -30,6 +38,7 @@ public class SimpleShell {
                     mv(parts[0], parts[1]);
                 }
             } else if (cmd.toLowerCase().startsWith("rm ")) {
+                // 处理 rm 命令
                 String filePath = cmd.substring(3).trim();
                 rm(filePath);
             } else {
@@ -38,6 +47,7 @@ public class SimpleShell {
         }
     }
 
+    // ls 命令：列出指定目录的内容
     private static void ls(String path) {
         File dir = new File(path);
         if (!dir.exists() || !dir.isDirectory()) {
@@ -48,6 +58,7 @@ public class SimpleShell {
         File[] files = dir.listFiles();
         if (files != null) {
             for (File file : files) {
+                // 格式化文件的最后修改时间
                 Date lastModified = new Date(file.lastModified());
                 String dateFormatted = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(lastModified);
                 System.out.printf("%s\t", dateFormatted);
@@ -65,6 +76,7 @@ public class SimpleShell {
         }
     }
 
+    // cp 命令：复制文件
     private static void cp(String sourcePath, String destPath) {
         File source = new File(sourcePath);
         File dest = new File(destPath);
@@ -89,6 +101,7 @@ public class SimpleShell {
         }
     }
 
+    // mv 命令：移动文件
     private static void mv(String sourcePath, String destPath) {
         File source = new File(sourcePath);
         File dest = new File(destPath);
@@ -105,6 +118,7 @@ public class SimpleShell {
         }
     }
 
+    // rm 命令：删除文件
     private static void rm(String filePath) {
         File file = new File(filePath);
 
@@ -120,4 +134,3 @@ public class SimpleShell {
         }
     }
 }
-
