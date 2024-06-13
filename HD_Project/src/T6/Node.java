@@ -4,7 +4,6 @@ public class Node {
 //    默认修饰符  private修饰符在 LinkedList无法使用
      Object data;
      Node next;
-
     public Node(Object data) {
         this.data = data;
     }

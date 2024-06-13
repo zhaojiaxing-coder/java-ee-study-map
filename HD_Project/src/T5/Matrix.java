@@ -52,17 +52,20 @@ public class Matrix {
         int colsB = m.getCols();
 
         Matrix result = new Matrix(rowsA,colsB);//创建对象
-        for (int i = 0; i < rowsA; i++) {
-            for (int j = 0; j < colsB; j++) {
-                    double sum = 0;
-                    for (int k = 0; k < colsA; k++) {
-                        sum += this.getData(i, k) * m.getData(k, j);
-                    }
-                    result.setData(i, j, sum);
+        for (int i = 0; i < rowsA; i++) { // 遍历结果矩阵的每一行
+            for (int j = 0; j < colsB; j++) { // 遍历结果矩阵的每一列
+                double sum = 0; // 初始化sum用于存储累加结果
+                for (int k = 0; k < colsA; k++) { // 遍历当前矩阵A的列和矩阵B的行
+                    // 乘积并累加：this.getData(i, k) 是矩阵A的第i行第k列元素，m.getData(k, j) 是矩阵B的第k行第j列元素
+                    sum += this.getData(i, k) * m.getData(k, j);
                 }
+                // 将累加的乘积结果存储在结果矩阵的第i行第j列
+                result.setData(i, j, sum);
             }
+        }
         return result;
     }
+
     private boolean isValidIndex(int row, int col) {
 //        检查索引是否有效
         return row >= 0 && row < getRows() && col >= 0 && col < getCols();
