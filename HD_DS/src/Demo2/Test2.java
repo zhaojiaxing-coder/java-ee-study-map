@@ -1,5 +1,8 @@
 package Demo2;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Test2 {
@@ -50,5 +53,6 @@ public class Test2 {
         listB.insert(8);
         SingleLinkedList listC = singleLinkedList.mergeDescending(listA,listB);
         listC.printList();
+        ArrayList<Integer> arrayList = new ArrayList<>();
     }
 }
