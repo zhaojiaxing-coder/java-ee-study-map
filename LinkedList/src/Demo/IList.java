@@ -2,7 +2,7 @@ package Demo;
 
     public interface IList {
         //头插法
-        public void addFirst(int data);
+         void addFirst(int data);
 
         //尾插法
         public void addLast(int data);
