@@ -19,7 +19,6 @@ public class T8 {
         });
         thread.start();
 
-        Thread.sleep(2000);
         System.out.println("让线程结束");
         // 调用中断操作，设置线程thread的中断标志为 true
         thread.interrupt();
