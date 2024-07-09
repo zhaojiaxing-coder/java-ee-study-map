@@ -1,12 +1,19 @@
+import java.util.Random;
+import java.util.Scanner;
+
 public class test {
     public static void main(String[] args) {
-        int x = 3;
-        int y = -10;
-        System.out.println(y % x);
+        Random random = new Random();
+        float sum = 0.0f;
+        for (int i = 0; i < 30; i++) {
+            int num = random.nextInt(1000);
+            sum += num;
+        }
+        System.out.println(sum/30);
 
-        String s = "abcd";
-        String t = "abcd";
-        System.out.println(s.equals(t));
-        System.out.println(s.toString().equals(t));
+        String s1 = "abc";
+        String s2 = "abc";
+        System.out.println(s1.equals(s2));
+        System.out.println(s1.toString().equals(s2));
     }
 }
