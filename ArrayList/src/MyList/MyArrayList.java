@@ -4,9 +4,11 @@ package MyList;
 import java.util.Arrays;
 
 public class MyArrayList implements IList{
+
     private int[] elems;
     private int usedSize = 0;
     public final int DEFAULT_SIZE = 10;
+
     public MyArrayList (){
         elems = new int[DEFAULT_SIZE];
     }
@@ -156,5 +158,41 @@ public class MyArrayList implements IList{
             start++;
             end--;
         }
+    }
+
+//    数组逆序
+    public void reverse1(int[] n){
+        int num = n.length;
+        for (int i = 0; i < num/2; i++) {
+            int temp = n[i];
+            n[i] = n[num-1-i];
+            n[num-1-i] = temp;
+        }
+        for (int i = 0; i < num; i++) {
+            System.out.printf(n[i]+" ");
+        }
+    }
+
+    public void reverse2(int[] n){
+        int start = 0;
+        int end = n.length-1;
+        while(start < end){
+            int temp = n[start];
+            n[start] = n[end];
+            n[end] = temp;
+            start++;
+            end--;
+        }
+        for (int i = 0; i < n.length; i++) {
+            System.out.printf(n[i]+" ");
+        }
+    }
+
+//    将数组中后 k位 旋转到数组的前k位
+    public  void rotate1(int[] nums, int k){
+         k %= nums.length;
+        reverse(nums,0,nums.length-1);
+        reverse(nums,0,k-1);
+        reverse(nums,k,nums.length-1);
     }
 }
