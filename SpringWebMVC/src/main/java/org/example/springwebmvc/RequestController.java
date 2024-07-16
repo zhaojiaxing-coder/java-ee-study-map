@@ -2,8 +2,12 @@ package org.example.springwebmvc;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
@@ -66,6 +70,15 @@ public class RequestController {
     @RequestMapping("/r9")
     public String r9(Student student){
         return "接收json格式: "+student;
+    }
+
+    @RequestMapping("/m9")
+    public String getfile(@RequestPart("file") MultipartFile file) throws IOException{
+        //获取⽂件名称
+        String fileName = file.getOriginalFilename();
+        //⽂件上传到指定路径
+        file.transferTo(new File("D:/" + file.getOriginalFilename()));
+        return "接收到⽂件名称为: "+fileName;
     }
 
 }
