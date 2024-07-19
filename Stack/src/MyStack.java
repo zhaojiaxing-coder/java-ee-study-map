@@ -8,7 +8,8 @@ public class MyStack {
     private int[] elem;
     private int usedSize;
 
-    private final int DEFAULT_CAPACITY = 10;//默认容量
+    //默认容量
+    final int DEFAULT_CAPACITY = 10;
 
     public MyStack(){
         this.elem = new int[DEFAULT_CAPACITY];
@@ -24,6 +25,13 @@ public class MyStack {
         usedSize++;
     }
 
+    /*
+     * @param :
+      * @return int
+     * @author: Jovak
+     * @description:
+     * @date: 2024/7/19 19:49
+     */
     public int peek(){
 //        获取栈顶元素
        if (isEmpty()){
@@ -51,7 +59,14 @@ public class MyStack {
         return usedSize == 0;
     }
 
-//    括号匹配  力扣 20
+    /* 括号匹配  力扣 20
+     * @param s:
+      * @return boolean
+     * @author: Jovan
+     * @description:
+     * @date: 2024/7/19 19:23
+     */
+
     public boolean isValid(String s) {
         Stack<Character> stack = new Stack<>();
         for (int i = 0; i < s.length(); i++) {

@@ -150,6 +150,16 @@ public class MyArrayList implements IList{
         reverse(nums,k,nums.length-1);
 
     }
+    /*
+     * @param num:
+	 * @param start:
+	 * @param end:
+     * @return void
+            * @author: Jovan
+            * @description:
+     * @date: 2024/7/19 17:49
+     */
+
     public void reverse(int[] num, int start,int end){
         while(start < end){
             int temp = num[start];
@@ -173,6 +183,7 @@ public class MyArrayList implements IList{
         }
     }
 
+
     public void reverse2(int[] n){
         int start = 0;
         int end = n.length-1;
@@ -188,11 +199,12 @@ public class MyArrayList implements IList{
         }
     }
 
-//    将数组中后 k位 旋转到数组的前k位
+
     public  void rotate1(int[] nums, int k){
          k %= nums.length;
         reverse(nums,0,nums.length-1);
         reverse(nums,0,k-1);
         reverse(nums,k,nums.length-1);
     }
+
 }
