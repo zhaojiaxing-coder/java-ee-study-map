@@ -555,5 +555,34 @@ public class MySingleList implements IList {
         }
         return gcd(b, a % b);
     }
+    public ListNode reverseBetween1(ListNode head, int m, int n) {
+        if (head == null || m == n) {
+            return head;
+        }
+
+        ListNode dummy = new ListNode(-1); // 虚拟节点
+        dummy.next = head;
+        ListNode pre = dummy;
+
+        // 1. 找到反转区间的前一个节点
+        for (int i = 1; i < m; i++) {
+            pre = pre.next;
+        }
+
+        // 2. 开始反转区间 [m, n]
+        ListNode cur = pre.next;
+        ListNode start = cur;
+        ListNode then = cur.next;
+
+        for (int i = 0; i < n - m; i++) {
+            cur.next = then.next;   // 断开 cur 和 then 的连接
+            then.next = pre.next;   // 将 then 插入到 pre 后面
+            pre.next = then;        // 更新 pre 的连接
+            then = cur.next;        // 更新 then 为下一个节点
+        }
+
+        return dummy.next;
+    }
+
 }
 
