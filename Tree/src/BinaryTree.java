@@ -102,38 +102,147 @@ public class BinaryTree {
 
     // 获取树中节点的个数
     int size(TreeNode root){
-
+       if (root == null){
+           return 0;
+       }
+       return 1 + size(root.left) + size(root.right); // 左树节点加上右树节点再加上跟节点
     }
 
-    // 获取叶子节点的个数
+    public int num;
+    // 获取叶子节点的个数   遍历思路: 遍历二叉树 使用计数器存储叶子结点的个数
     int getLeafNodeCount(TreeNode root){
+        if (root == null){
+            return 0;
+        }
+       if (root.left == null && root.right == null){
+           num++;
+       }else{
+           getLeafNodeCount(root.left);
+           getLeafNodeCount(root.right);
+       }
+       return num;
+    }
+
+    // 子问题思路-求叶子结点个数    整个树的叶子 = 左子树叶子 + 右子树叶子数
+    int getLeafNodeCount1(TreeNode root){
+        if (root == null){
+            return 0;
+        }
+        if (root.left == null && root.right == null){
+            return 1;
+        }
+        return getLeafNodeCount1(root.left) + getLeafNodeCount1(root.right);
 
     }
 
-    // 子问题思路-求叶子结点个数
-// 获取第K层节点的个数
+        // 获取第K层节点的个数
     int getKLevelNodeCount(TreeNode root,int k){
-
+        if (root == null){
+            return 0;
+        }
+        if (k == 1){
+            return 1;
+        }
+        return getKLevelNodeCount(root.left,k-1)+getKLevelNodeCount(root.right,k-1);
     }
 
     // 获取二叉树的高度
     int getHeight(TreeNode root){
+//        二叉树的高度 = 左右子树高度的较大值 + 1(根节点)
+        if (root == null){
+            return 0;
+        }
 
+        int leftHeight = getHeight(root.left);
+        int rightHeight = getHeight(root.right);
+        return leftHeight > rightHeight ? (leftHeight+1) :(rightHeight+1);
     }
 
     // 检测值为value的元素是否存在
-    TreeNode find(TreeNode root, int val){
-
+    Boolean find(TreeNode root, int val) {
+        if (root == null){
+            return false;
+        }
+        if (root.val == val) {
+            return true;
+        }
+        return find(root.left,val) || find(root.right,val);
     }
 
-    //层序遍历
-    void levelOrder(TreeNode root){
+    /*
+     * @param p:
+    	 * @param q:
+      * @return boolean
+     * @author: ZJX
+     * @description: 力扣 100 相同的树
+     * @date: 2024/7/24 19:29
+     */
+    public boolean isSameTree(TreeNode p, TreeNode q) {
+        // 如果两个节点都是空，返回true
+        if (p == null && q == null) {
+            return true;
+        }
+        // 如果其中一个节点为空，另一个不为空，返回false
+        if (p == null || q == null) {
+            return false;
+        }
+        // 如果两个节点的值不相同，返回false
+        if (p.val != q.val) {
+            return false;
+        }
+        // 递归比较左子树和右子树
+        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
+    }
 
+    /*
+     * @param root:
+    	 * @param subRoot:
+      * @return boolean
+     * @author: ZJX
+     * @description: 力扣 572 另一棵树的子树
+     * @date: 2024/7/24 20:01
+     */
+    public boolean isSubtree(TreeNode root, TreeNode subRoot) {
+        if (root == null){
+//            判断空树
+            return subRoot == null;
+        }
+        if (isSameTree(root,subRoot)){
+//            判断是否相同
+            return true;
+        }
+        return isSubtree(root.left,subRoot) || isSubtree(root.right,subRoot);
+    }
+
+    /*
+     * @param root:
+      * @return BinaryTree.TreeNode
+     * @author: ZJX
+     * @description: 翻转二叉树
+     * @date: 2024/7/24 20:52
+     */
+    public TreeNode mirrorTree(TreeNode root) {
+        if (root == null){
+            return null;
+        }
+
+        TreeNode leftNode = mirrorTree(root.left);
+        TreeNode rightNode = mirrorTree(root.right);
+
+        // 交换左右子树
+        root.left = rightNode;
+        root.right = leftNode;
+
+        return root;
+    }
+
+        //层序遍历
+    void levelOrder(TreeNode root){
     }
 
     // 判断一棵树是不是完全二叉树
     boolean isCompleteTree(TreeNode root){
-
+       return true;
     }
 
 }
