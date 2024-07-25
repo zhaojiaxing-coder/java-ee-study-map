@@ -155,7 +155,7 @@ public class BinaryTree {
 
         int leftHeight = getHeight(root.left);
         int rightHeight = getHeight(root.right);
-        return leftHeight > rightHeight ? (leftHeight+1) :(rightHeight+1);
+        return leftHeight > rightHeight ? (leftHeight+1) :(rightHeight+1) ;
     }
 
     // 检测值为value的元素是否存在
@@ -191,7 +191,7 @@ public class BinaryTree {
             return false;
         }
         // 递归比较左子树和右子树
-        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
+        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right) ;
     }
 
     /*
@@ -234,6 +234,25 @@ public class BinaryTree {
         root.right = leftNode;
 
         return root;
+    }
+
+    /*
+     * @param root:
+      * @return boolean
+     * @author: ZJX
+     * @description: 力扣 110 平衡二叉树
+     *      平衡二叉树 是指该树所有节点的左右子树的深度相差不超过 1
+     * @date: 2024/7/24 21:23
+     */
+    public boolean isBalanced(TreeNode root) {
+        if (root == null){
+            return true;
+        }
+//        思路: 计算出 左右子树的高度 看是否满足平衡二叉树的条件
+        int leftHeight = getHeight(root.left);
+        int rightHeight = getHeight(root.right);
+
+        return Math.abs(leftHeight - rightHeight) <= 1 && isBalanced(root.left) && isBalanced(root.right);
     }
 
         //层序遍历
