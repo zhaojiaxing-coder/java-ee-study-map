@@ -1,6 +1,7 @@
-import java.util.ArrayList;
+
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
 
 /**
  * @ClassName BinaryTree
@@ -255,13 +256,116 @@ public class BinaryTree {
         return Math.abs(leftHeight - rightHeight) <= 1 && isBalanced(root.left) && isBalanced(root.right);
     }
 
-        //层序遍历
+    /*
+     * @param root:
+      * @return boolean
+     * @author: ZJX
+     * @description: 判断对称二叉树 LCR145
+     * @date: 2024/7/25 8:33
+     */
+    public boolean checkSymmetricTree(TreeNode root) {
+        if (root == null){
+            return true;
+        }
+        return isMirror(root.left, root.right);
+    }
+
+    private boolean isMirror(TreeNode left, TreeNode right) {
+        if (left == null || right == null){
+            return left == right;
+        }
+        return (left.val == right.val) && isMirror(left.left,right.right) && isMirror(left.right,right.left);
+    }
+
+    //层序遍历
     void levelOrder(TreeNode root){
+//        使用队列来实现 从上到下 从左到右
+        if (root == null){
+            return ;
+        }
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+        while(!queue.isEmpty()){
+            TreeNode cur = queue.poll();
+            System.out.print(cur.val+" ");
+
+            if (cur.left != null){
+                queue.offer(cur.left);
+            }
+
+            if (cur.right != null){
+                queue.offer(cur.right);
+            }
+        }
     }
 
-    // 判断一棵树是不是完全二叉树
+    /*
+     * @param root:
+      * @return java.util.List<java.util.List<java.lang.Integer>>
+     * @author: ZJX
+     * @description: 力扣 102 二叉树的层序遍历  二维数组用于接收一维数组
+     * @date: 2024/7/26 6:44
+     */
+    public List<List<Integer>> levelOrder1(TreeNode root) {
+        List<List<Integer>> ret = new LinkedList<>();
+        if (root == null){
+            return ret;
+        }
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+
+        while(!queue.isEmpty()){
+            List<Integer> temp = new LinkedList<>();
+            int size = queue.size();
+            for (int i = 0; i < size; i++) {
+                TreeNode node = queue.poll();
+                temp.add((int) node.val);
+                if (node.left != null){
+                    queue.offer(node.left);
+                }
+                if (node.right != null){
+                    queue.offer(node.right);
+                }
+            }
+            ret.add(temp);
+        }
+        return ret;
+    }
+
+    // 判断一棵树是不是完全二叉树 使用层序遍历解决
+//    遇到第一个空节点之后 其余的都是空才是完全二叉树
     boolean isCompleteTree(TreeNode root){
-       return true;
+        if (root == null){
+            return true;
+        }
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+        boolean findNull = false;
+
+        while(!queue.isEmpty()){
+            TreeNode cur = queue.poll();
+            if (cur == null){
+                findNull = true;
+            } else {
+                if (findNull){
+                    return false; //遇到第一个空节点之后还有空节点 说明不是完全二叉树
+                }
+                queue.offer(cur.left);
+                queue.offer(cur.right);
+            }
+        }
+        return true;
     }
 
+
+    /*
+     * @param root:
+      * @return java.util.List<java.lang.Integer>
+     * @author: ZJX
+     * @description: 输出二叉树的左视图 阿里面试题
+     * @date: 2024/7/26 8:49
+     */
+    public List<Integer> leftSideView(TreeNode root) {
+        return null;
+    }
 }
