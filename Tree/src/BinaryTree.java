@@ -366,6 +366,43 @@ public class BinaryTree {
      * @date: 2024/7/26 8:49
      */
     public List<Integer> leftSideView(TreeNode root) {
+        List<Integer> ret = new LinkedList<>();
+        if (root == null) {
+            return ret;
+        }
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            for (int i = 0; i < size; i++) {
+                TreeNode cur = queue.poll();
+                if (i == 0) {
+                    ret.add((int) cur.val); // 直接添加当前层的第一个节点的值
+                }
+                // 添加子节点到队列，只添加非空的子节点
+                if (cur.left != null) {
+                    queue.offer(cur.left);
+                }
+                if (cur.right != null) {
+                    queue.offer(cur.right);
+                }
+            }
+        }
+        return ret;
+    }
+
+    /*
+     * @param root:
+    	 * @param p:
+    	 * @param q:
+      * @return BinaryTree.TreeNode
+     * @author: ZJX
+     * @description: 最近公共祖先问题 力扣236
+     * @date: 2024/7/26 13:16
+     */
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+
         return null;
     }
 }
