@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * @ClassName Test
  * @Description TODO
@@ -28,5 +30,7 @@ public class Test {
 
         binaryTree.levelOrder(root);
         binaryTree.isCompleteTree(root);
+
+        List<Integer> inorderResult = binaryTree.inorderTraversalIterative(root);
     }
 }
