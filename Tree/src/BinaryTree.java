@@ -590,11 +590,72 @@ public  class BinaryTree {
      * @date: 2024/7/28 18:35
      */
     public List<Integer> postorderTraversalIterative(TreeNode root) {
-        List<Integer> ret = new LinkedList<>();
+        List<Integer> result = new LinkedList<>();
+        if (root == null) {
+            return result;
+        }
 
-        return ret;
+        Stack<TreeNode> stack = new Stack<>();
+        stack.push(root);
+        TreeNode prev = null; // 上一个访问的节点
+
+        while (!stack.isEmpty()) {
+            TreeNode cur = stack.peek();
+
+            // 如果当前节点是叶子节点或者上一个访问的节点是当前节点的子节点
+            if (cur.left == null && cur.right == null ||
+                    prev != null && (prev == cur.left || prev == cur.right)) {
+                result.add((int) cur.val);
+                stack.pop();
+                prev = cur;
+            } else {
+                // 否则，按后序遍历的顺序将子节点压栈
+                if (cur.right != null) {
+                    stack.push(cur.right);
+                }
+                if (cur.left != null) {
+                    stack.push(cur.left);
+                }
+            }
+        }
+        return result;
     }
 
+    /*
+     * @param root:
+      * @return java.util.List<java.lang.Integer>
+     * @author: ZJX
+     * @description: 后序遍历非递归实现（优化版） 使用两个栈
+     * @date: 2024/7/29 7:34
+     */
+    public List<Integer> postorderTraversalIterative1(TreeNode root) {
+        LinkedList<Integer> result = new LinkedList<>();
+        if (root == null) {
+            return result;
+        }
+
+        Stack<TreeNode> stack = new Stack<>();
+        Stack<TreeNode> output = new Stack<>();
+        stack.push(root);
+
+        while (!stack.isEmpty()) {
+            TreeNode node = stack.pop();
+            output.push(node);
+
+            if (node.left != null) {
+                stack.push(node.left);
+            }
+            if (node.right != null) {
+                stack.push(node.right);
+            }
+        }
+
+        while (!output.isEmpty()) {
+            result.add((int) output.pop().val);
+        }
+
+        return result;
+    }
 
     public static void main(String[] args) {
         TreeNode root = new TreeNode('A');
