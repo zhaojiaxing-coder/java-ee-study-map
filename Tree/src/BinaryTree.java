@@ -634,8 +634,8 @@ public  class BinaryTree {
             return result;
         }
 
-        Stack<TreeNode> stack = new Stack<>();
-        Stack<TreeNode> output = new Stack<>();
+        Stack<TreeNode> stack = new Stack<>(); // 模拟遍历
+        Stack<TreeNode> output = new Stack<>(); // 存储后序遍历的结果
         stack.push(root);
 
         while (!stack.isEmpty()) {
