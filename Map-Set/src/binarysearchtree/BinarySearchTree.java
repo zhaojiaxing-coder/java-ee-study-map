@@ -7,6 +7,7 @@ package binarysearchtree;
  * @Date 2024/8/5 22:01
  * @Version 1.0
  */
+
 public class BinarySearchTree {
     static class TreeNode{
         public int val;
@@ -152,7 +153,8 @@ public class BinarySearchTree {
         if (cur == null){
             return false;
         }
-//        找到了节点 分情况进行删除
+
+//        找到了节点 调用辅助方法分情况进行删除
         return deleteNode(cur, parent);
     }
 
@@ -181,22 +183,23 @@ public class BinarySearchTree {
 //            3. 待删除节点有左右子树
 
             // 寻找右子树中最左边的节点（后继节点）
-            TreeNode successor = cur.right;  // successor 为后继节点
-            TreeNode successorParent = cur;
 
-            while(successor.left != null){
-                successorParent = successor;
-                successor = successor.left;
+            TreeNode target = cur.right;
+            TreeNode targetParent = cur;
+
+            while(target.left != null){
+                targetParent = target;
+                target = target.left;
             }
 
 //            走出循环 说明已经找到了后继节点 用后继节点的值替换当前节点的值
-            cur.val = successor.val;
+            cur.val = target.val;
 
 //            删除后继节点
-            if (successorParent.left == successor) {
-                successorParent.left = successor.right;
+            if (targetParent.left == target) {
+                targetParent.left = target.right;
             } else {
-                successorParent.right = successor.right;
+                targetParent.right = target.right; //这是单分支的情况下
             }
         }
         return true;
