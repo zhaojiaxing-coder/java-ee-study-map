@@ -15,6 +15,7 @@ import java.util.NoSuchElementException;
 //    插入新元素 改变节点值  使用向上调整
 
 public class Heap {
+
     public int[] elems;
     public int usedSize; // 有效元素个数
 
