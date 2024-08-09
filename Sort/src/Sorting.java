@@ -1,6 +1,5 @@
 import java.util.Stack;
 
-
 public class Sorting {  // 都是从小到大排序
 //    直接插入排序
 //    适用于 待排序序列 基本有序      越有序 排序越快

@@ -53,6 +53,41 @@ public class Sort {
      * @param arr:
       * @return void
      * @author: ZJX
+     * @description: 双向选择排序
+     * @date: 2024/8/3 9:12
+     */
+    public void bidirectionalSelectionSort(int[] arr) {
+        int left = 0;
+        int right = arr.length-1;
+        while(left < right){
+            int minIndex = left;
+            int maxIndex = right;
+            for (int i = left; i <= right; i++) {
+                if (arr[i] < arr[minIndex]){
+                    minIndex = i;
+                }
+                if (arr[i] > arr[maxIndex]){
+                    maxIndex = i;
+                }
+            }
+
+            swap(arr,left,minIndex);
+
+            // 如果 maxIndex 是 left，则最大值已被交换到 minIndex 位置
+            if (maxIndex == left) {
+                maxIndex = minIndex;
+            }
+
+            swap(arr,right,maxIndex);
+            left++;
+            right--;
+        }
+    }
+
+    /*
+     * @param arr:
+      * @return void
+     * @author: ZJX
      * @description: 插入排序 时间复杂度为O(N^2) 稳定的
      *  插入排序:  数据越有序 排序越快
      * @date: 2024/7/31 15:47
@@ -183,4 +218,5 @@ public class Sort {
             arr[j + gap] = key; // 将当前元素放到正确位置
         }
     }
+
 }
