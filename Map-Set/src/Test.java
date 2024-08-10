@@ -1,6 +1,8 @@
 import binarysearchtree.BinarySearchTree;
+import com.sun.org.apache.bcel.internal.generic.IF_ACMPEQ;
 
 import java.util.*;
+import java.util.jar.JarEntry;
 
 /**
  * @ClassName Test
@@ -55,7 +57,51 @@ public class Test {
         Map<String,Integer> hashMap = new HashMap<>(); //查找效率为 O(1)
     }
 
+    /*
+     * @param nums:
+      * @return int
+     * @author: ZJX
+     * @description: 力扣 136 只出现一次的数字
+     * @date: 2024/8/10 23:52
+     */
+    public int singleNumber(int[] nums) {
+        HashSet<Integer> set = new HashSet<>(); // 哈希表
+        for (int num : nums) {
+            if(set.contains(num)){
+                set.remove(num);
+            } else{
+                set.add(num);
+            }
+        }
+        // 最后剩下的唯一元素就是只出现一次的数字
+        return set.iterator().next();
+    }
 
+    /*
+     * @param jewels:
+    	 * @param stones:
+      * @return int
+     * @author: ZJX
+     * @description: 力扣 771 宝石与石头
+     * @date: 2024/8/10 23:55
+     */
+    public int numJewelsInStones(String jewels, String stones) {
+//        用 HashSet 记录宝石种类
+        HashSet<Character> hashSet = new HashSet<>();
+
+        for (char c: jewels.toCharArray()){
+            hashSet.add(c);
+        }
+
+        // 遍历所有石头，统计宝石数量
+        int count = 0;
+        for (char s:stones.toCharArray()){
+            if (hashSet.contains(s)){
+                count++;
+            }
+        }
+        return count;
+    }
 
     public static void main1(String[] args) {
         BinarySearchTree binarySearchTree = new BinarySearchTree();
