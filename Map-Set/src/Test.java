@@ -1,5 +1,4 @@
 import binarysearchtree.BinarySearchTree;
-import com.sun.org.apache.bcel.internal.generic.IF_ACMPEQ;
 
 import java.util.*;
 
@@ -10,7 +9,30 @@ import java.util.*;
  * @Date 2024/8/5 22:00
  * @Version 1.0
  */
+
+//      Map：用于存储键值对关系，支持通过键快速查找对应值。
+//      Set：用于存储唯一元素，确保数据无重复并支持集合操作。
+
 public class Test {
+
+    public static void main2(String[] args) {
+        int[] array = {1, 2, 3, 3, 2}; // 初始化一个整数数组
+        Map<Integer, Integer> map = new HashMap<>(); // 创建一个HashMap，用于存储数字及其对应的出现次数
+
+        for (Integer x : array) { // 遍历数组中的每个元素
+            if (map.get(x) == null) { // 如果map中没有这个数字，说明这是第一次遇到这个数字
+                map.put(x, 1); // 将该数字作为键，出现次数设为1
+            } else {
+                int val = map.get(x); // 如果map中已经有这个数字，获取它当前的出现次数
+                map.put(x, val + 1); // 将其出现次数加1，并更新到map中
+            }
+        }
+
+        for (Map.Entry<Integer, Integer> entry : map.entrySet()) { // 遍历map中的每个键值对
+            System.out.println("key: " + entry.getKey() + " val: " + entry.getValue()); // 输出每个数字及其对应的出现次数
+        }
+    }
+
 
     public static void main(String[] args) {
         Map<String,Integer> treeMap = new TreeMap<>(); //查找效率为 O(log N) 底层是红黑树
@@ -102,6 +124,18 @@ public class Test {
             }
         }
         return count;
+    }
+
+    /*
+     * @param words:
+    	 * @param k:
+      * @return java.util.List<java.lang.String>
+     * @author: ZJX
+     * @description: 力扣 692 前k个高频单词
+     * @date: 2024/8/11 16:10
+     */
+    public List<String> topKFrequent(String[] words, int k) {
+        return null;
     }
 
     public static void main1(String[] args) {
