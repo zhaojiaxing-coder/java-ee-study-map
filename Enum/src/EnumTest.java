@@ -7,12 +7,18 @@
  */
 
 
+//默认继承于枚举类
 public enum EnumTest {
     //    优点：将常量组织起来统一进行管理
 //    场景：错误状态码，消息类型，颜色的划分，状态机等等...
 
 //    枚举对象
     RED, BLUE, BLACK;
+
+//    枚举的构造方法 默认是私有的
+    EnumTest() {
+
+    }
 
     public static void main(String[] args) {
         EnumTest c = BLUE;
@@ -30,5 +36,4 @@ public enum EnumTest {
                 System.out.println("black");
         }
     }
-
 }
