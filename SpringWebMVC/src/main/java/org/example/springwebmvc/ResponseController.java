@@ -1,0 +1,17 @@
+package org.example.springwebmvc;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+
+/**
+ * @author 86152
+ */
+@RequestMapping("/res")
+@Controller
+public class ResponseController {
+    @RequestMapping("index")
+    public String index(){
+        return "/Test.html";
+    }
+}
