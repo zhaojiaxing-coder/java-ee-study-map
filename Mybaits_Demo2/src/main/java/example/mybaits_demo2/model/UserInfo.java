@@ -1,14 +1,17 @@
 package example.mybaits_demo2.model;
 
+import lombok.Data;
+
 import java.util.Date;
 
 /**
  * @ClassName UserInfo
- * @Description TODO
+ * @Description UserInfo 对象
  * @Author ZJX
  * @Date 2024/8/14 22:21
  * @Version 1.0
  */
+@Data
 public class UserInfo {
     private Integer id;
     private String username;
