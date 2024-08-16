@@ -19,7 +19,6 @@ class UserInfoXmlMapperTest {
         userInfo.setPassword("1232322");
         userInfo.setUsername("接口1");
         userInfo.setGender(1);
-        userInfo.setPhone("11111111");
         userInfoXmlMapper.insert(userInfo);
     }
 }
