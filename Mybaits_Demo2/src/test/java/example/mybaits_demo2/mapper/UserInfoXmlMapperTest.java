@@ -20,5 +20,6 @@ class UserInfoXmlMapperTest {
         userInfo.setUsername("接口1");
         userInfo.setGender(1);
         userInfoXmlMapper.insert(userInfo);
+
     }
 }
