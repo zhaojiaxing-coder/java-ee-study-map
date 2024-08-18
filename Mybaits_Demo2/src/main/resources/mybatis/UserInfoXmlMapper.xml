@@ -6,4 +6,13 @@
         insert into userinfo (username,password,age,gender)
         values (#{username}, #{password}, #{age},#{gender})
     </insert>
+
+    <update id="update">
+        update userinfo set password = #{password} where id = #{id}
+    </update>
+
+    <delete id="delete">
+        delete from userinfo where id = #{id}
+    </delete>
+
 </mapper>

@@ -5,13 +5,17 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import static org.junit.jupiter.api.Assertions.*;
+
 
 @SpringBootTest
 class UserInfoXmlMapperTest {
 
     @Autowired
     private UserInfoXmlMapper userInfoXmlMapper;
+
+//
+
+
     @Test
     void insert() {
         UserInfo userInfo = new UserInfo();
@@ -21,5 +25,18 @@ class UserInfoXmlMapperTest {
         userInfo.setGender(1);
         userInfoXmlMapper.insert(userInfo);
 
+    }
+
+    @Test
+    void delete() {
+        System.out.println(userInfoXmlMapper.delete(10));
+    }
+
+    @Test
+    void update() {
+        UserInfo userInfo = new UserInfo();
+        userInfo.setId(6);
+        userInfo.setPassword("019");
+        userInfoXmlMapper.update(userInfo);
     }
 }

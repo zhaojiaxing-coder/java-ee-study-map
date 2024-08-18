@@ -14,4 +14,8 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface UserInfoXmlMapper {
     Integer insert(UserInfo userInfo);
+
+    Integer delete(Integer id);
+
+    Integer update(UserInfo userInfo);
 }

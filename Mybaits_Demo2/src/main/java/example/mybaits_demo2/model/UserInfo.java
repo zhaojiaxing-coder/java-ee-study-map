@@ -1,6 +1,7 @@
 package example.mybaits_demo2.model;
 
 import lombok.Data;
+import org.springframework.stereotype.Component;
 
 import java.util.Date;
 
@@ -11,6 +12,7 @@ import java.util.Date;
  * @Date 2024/8/14 22:21
  * @Version 1.0
  */
+
 @Data
 public class UserInfo {
     private Integer id;
