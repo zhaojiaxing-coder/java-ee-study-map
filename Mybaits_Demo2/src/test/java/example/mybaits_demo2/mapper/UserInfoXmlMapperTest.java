@@ -32,7 +32,6 @@ class UserInfoXmlMapperTest {
         System.out.println(userInfoXmlMapper.delete(10));
     }
 
-
     @Test
     void update() {
         UserInfo userInfo = new UserInfo();
