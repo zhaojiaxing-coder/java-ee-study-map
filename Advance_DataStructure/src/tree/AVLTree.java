@@ -195,4 +195,49 @@ public class AVLTree {
         parent.right = rightRotate(parent.right); // 先对右子节点进行右旋
         return leftRotate(parent);                // 然后对父节点进行左旋
     }
+
+//    判断是否为AVL树
+    public Boolean isAVLTree(TreeNode root){
+//        1. 判断是否为二叉搜索树(BST)
+//        2. 判断其是否平衡
+        return isBST(root,null,null) && isBalanced(root);
+    }
+
+    private Boolean isBST(TreeNode node, Integer min, Integer max) {
+        if (node == null){
+            return true; // 空节点自然是BST
+        }
+
+        // 如果当前节点值不在允许的范围内，返回false
+        if ((min != null && node.val <= min) || (max != null && node.val >= max)) {
+            return false;
+        }
+
+        // 递归检查左子树，左子树节点值的最大值应该小于当前节点值
+        // 递归检查右子树，右子树节点值的最小值应该大于当前节点值
+        return isBST(node.left, min, node.val) && isBST(node.right, node.val, max);
+    }
+
+    private boolean isBalanced(TreeNode root) {
+        if (root == null){
+            return true;
+        }
+//        思路: 计算出 左右子树的高度 看是否满足平衡二叉树的条件
+        int leftHeight = getHeight(root.left);
+        int rightHeight = getHeight(root.right);
+
+        return Math.abs(leftHeight - rightHeight) <= 1
+                && isBalanced(root.left) && isBalanced(root.right);
+    }
+
+    private int getHeight(TreeNode root){
+//        二叉树的高度 = 左右子树高度的较大值 + 1(根节点)
+        if (root == null){
+            return 0;
+        }
+
+        int leftHeight = getHeight(root.left);
+        int rightHeight = getHeight(root.right);
+        return leftHeight > rightHeight ? (leftHeight+1) :(rightHeight+1) ;
+    }
 }
