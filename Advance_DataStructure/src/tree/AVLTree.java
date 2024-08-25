@@ -3,8 +3,6 @@ package tree;
 //   二叉搜索树 → AVL树（高度平衡的二叉搜索树） → 红黑树（通过减少旋转操作来优化平衡）
 
 
-import java.util.Random;
-
 /**
  * @ClassName AVLTree
  * @Description  学习 AVL树
@@ -84,7 +82,7 @@ public class AVLTree {
 //     插入后从新节点开始向上调整平衡
     /*
      * @param node:
-      * @return void
+     * @return void
      * @author: ZJX
      * @description: 在插入节点后，从新插入的节点开始，向上逐级检查并调整树的平衡。
      *               它确保整个树在插入节点后仍然是平衡的。
@@ -100,7 +98,8 @@ public class AVLTree {
             // 检查当前节点是否失衡
             if (cur.balanceFactor > 1 || cur.balanceFactor < -1) {
                 // 失衡时进行旋转调整
-                cur = balance(cur);
+                balance(cur);
+                break;  // 调整之后直接退出循环，不再向上回溯   只需调整最近的失衡结点就可解决全部祖先失衡问题
             }
 
             // 向上回溯到父节点
@@ -140,8 +139,60 @@ public class AVLTree {
      *               如果需要旋转，它会选择合适的旋转方式来使树重新平衡。
      * @date: 2024/8/23 22:42
      */
-    private TreeNode balance(TreeNode node) {
 
-        return null;
+//    AVL树的平衡调整主要依赖于四种旋转操作：左旋、右旋、左-右旋和右-左旋
+//        思路:  根据冲突结点的平衡因子判断要用哪种旋转操作
+    private TreeNode balance(TreeNode node) {
+        if (node.balanceFactor == -2) {
+            // 左子树过高，使用右旋或左右旋
+            if (node.left.balanceFactor <= 0) { // -1
+                // 左子树高，使用右旋
+                return rightRotate(node);
+            } else {
+                // 左子树高，使用左右旋
+                return leftRightRotate(node); // 1
+            }
+        } else if (node.balanceFactor == 2) {
+            // 右子树过高，使用左旋或右左旋
+            if (node.right.balanceFactor >= 0) { // 1
+                // 右子树高，使用左旋
+                return leftRotate(node);
+            } else {
+                // 右子树高，使用右左旋
+                return rightLeftRotate(node); // -1
+            }
+        }
+        return node;
+    }
+
+
+    private TreeNode leftRotate(TreeNode parent) {
+        TreeNode subR = parent.right;  // 右子节点
+        TreeNode subRL = subR.left;    // 右子节点的左子节点
+
+        subR.left = parent;            // 旋转：父节点变为左子节点
+        parent.right = subRL;          // 调整：原左子节点接到右侧
+
+        return subR;                   // 返回新的根节点
+    }
+
+    private TreeNode rightRotate(TreeNode parent) {
+        TreeNode subL = parent.left;   // 左子节点
+        TreeNode subLR = subL.right;   // 左子节点的右子节点
+
+        subL.right = parent;           // 旋转：父节点变为右子节点
+        parent.left = subLR;           // 调整：原右子节点接到左侧
+
+        return subL;                   // 返回新的根节点
+    }
+
+    private TreeNode leftRightRotate(TreeNode parent) {
+        parent.left = leftRotate(parent.left); // 先对左子节点进行左旋
+        return rightRotate(parent);            // 然后对父节点进行右旋
+    }
+
+    private TreeNode rightLeftRotate(TreeNode parent) {
+        parent.right = rightRotate(parent.right); // 先对右子节点进行右旋
+        return leftRotate(parent);                // 然后对父节点进行左旋
     }
 }
