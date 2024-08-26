@@ -197,7 +197,7 @@ public class AVLTree {
     }
 
 //    判断是否为AVL树
-    public Boolean isAVLTree(TreeNode root){
+    public Boolean isAVLTree(){
 //        1. 判断是否为二叉搜索树(BST)
 //        2. 判断其是否平衡
         return isBST(root,null,null) && isBalanced(root);
