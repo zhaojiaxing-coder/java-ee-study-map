@@ -7,6 +7,7 @@ package demo1;
  * @Date 2024/8/7 14:56
  * @Version 1.0
  */
+
 public class HashBucket {
     static class Node{
         public String key;
