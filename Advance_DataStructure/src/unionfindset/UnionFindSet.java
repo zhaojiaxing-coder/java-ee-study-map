@@ -13,8 +13,8 @@ public class UnionFindSet {
     public int[] elem;
     public int usedSize;
 
-    public UnionFindSet(int[] elem) {
-        this.elem = elem;
+    public UnionFindSet(int n) {
+        this.elem = new int[n];
 
 //        初始化每个元素的值都为-1
         Arrays.fill(elem,-1);
@@ -103,4 +103,45 @@ public class UnionFindSet {
         }
         System.out.println();
     }
+
+    /*
+     * @param isConnected:
+      * @return int
+     * @author: ZJX
+     * @description: 力扣 547 省份数量
+     * @date: 2024/9/7 21:27
+     */
+    public int findCircleNum(int[][] isConnected) {
+        int n = isConnected.length;  // 获取城市的数量（n * n 矩阵）
+
+        // 初始化并查集，城市数量为 n
+        UnionFindSet ufs = new UnionFindSet(n);
+
+        // 遍历矩阵的所有元素
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {  // 只遍历上三角矩阵，避免重复
+                if (isConnected[i][j] == 1) {
+                    // 如果城市 i 和城市 j 直接相连，则将它们合并到同一个集合
+                    ufs.union(i, j);
+                }
+            }
+        }
+
+        // 通过 getCount() 返回独立集合的数量，即省份的数量
+        return ufs.getCount();
+    }
+
+
+    /*
+     * @param equations:
+     * @return boolean
+     * @author: ZJX
+     * @description: 力扣 990
+     * @date: 2024/9/7 21:52
+     */
+    public boolean equationsPossible(String[] equations) {
+
+    }
+
+
 }
