@@ -1,0 +1,106 @@
+package unionfindset;
+
+import java.util.Arrays;
+
+/**
+ * @ClassName UnionFindSet
+ * @Description 并查集
+ * @Author ZJX
+ * @Date 2024/9/7 19:16
+ * @Version 1.0
+ */
+public class UnionFindSet {
+    public int[] elem;
+    public int usedSize;
+
+    public UnionFindSet(int[] elem) {
+        this.elem = elem;
+
+//        初始化每个元素的值都为-1
+        Arrays.fill(elem,-1);
+    }
+
+    /**
+     * 查找数据 x 的根节点
+     * @param x
+     * @return 下标
+     */
+    public int findRoot(int x) {
+        if (x < 0){
+            throw new IndexOutOfBoundsException("下标不合法，是负数");
+        }
+
+        // 如果当前节点不是根节点，继续递归查找
+        if (elem[x] >= 0) {
+            // 路径压缩：将当前节点直接指向根节点
+            elem[x] = findRoot(elem[x]);
+        }
+
+        return x;
+    }
+
+    /*
+     * @param x1:
+    	 * @param x2:
+      * @return boolean
+     * @author: ZJX
+     * @description: 查询x1 和 x2 是不是同一个集合
+     * @date: 2024/9/7 20:27
+     */
+    public boolean isSameUnionFindSet(int x1,int x2) {
+        int index1 = findRoot(x1);
+        int index2 = findRoot(x2);
+
+        return index1 == index2;
+    }
+
+    /*
+     * @param x1:
+    	 * @param x2:
+      * @return void
+     * @author: ZJX
+     * @description: 并查集 合并 合并的都是根节点
+     * @date: 2024/9/7 20:52
+     */
+    public void union(int x1,int x2) {
+        int root1 = findRoot(x1);
+        int root2 = findRoot(x2);
+
+        if (root2 == root1){
+            return ; // 两个根节点一样 无需合并
+        }
+        // 按秩合并：将元素少的集合合并到元素多的集合
+        if (Math.abs(elem[root1]) >= Math.abs(elem[root2])){
+//            root1的集合元素多 将root2集合合并到root1中
+            elem[root1] += elem[root2];  // 更新 root1 的集合大小
+            elem[root2] = root1;  // 将 root2 的父节点指向 root1
+        } else {
+            elem[root2] += elem[root1]; // 更新 root2 的集合大小
+            elem[root1] = root2;  // 将 root1 的父节点指向 root2
+        }
+    }
+
+    /*
+     * @param :
+      * @return int
+     * @author: ZJX
+     * @description:  计算并查集中有多少个独立集合
+     * @date: 2024/9/7 21:18
+     */
+    public int getCount() {
+        int count = 0;
+        for (int x : elem){
+           if (x < 0){
+               count++;
+           }
+        }
+        return count;
+    }
+
+    public void print() {
+        for (int x : elem) {
+            System.out.print(x+" ");
+        }
+        System.out.println();
+    }
+}
