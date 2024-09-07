@@ -1,6 +1,7 @@
 package test;
 
 import java.util.Arrays;
+import java.util.Random;
 
 /**
  * @ClassName Sort
@@ -217,6 +218,50 @@ public class Sort {
             }
             arr[j + gap] = key; // 将当前元素放到正确位置
         }
+
+    }
+    /*
+     * @param nums:
+      * @return int[]
+     * @author: ZJX
+     * @description: 力扣 912 排序数组
+     * @date: 2024/8/27 21:35
+     */
+    public int[] sortArray(int[] nums) {
+        quickSort(nums,0,nums.length-1);
+        return nums;
     }
 
+    private void quickSort(int[] nums, int left, int right) {
+//        选取基准值 分 左右两部分 然后 继续依次进行
+//        基准值 可以选  第一个  最后一个  中间   随机(Random)
+
+        if(left >= right){
+            return;
+        }
+
+        int pivot = nums[left];
+        int i = left;
+        int j = right;
+
+        while(i < j){
+            while(i < j && nums[j] >= pivot){
+                j--;
+            }
+//            走出循环说明 已经从右边找到第一个比基准元素小的数据了
+            nums[i] = nums[j];
+
+            while(i < j && nums[i] <= pivot){
+                i++;
+            }
+//            走出循环 说明从左边找到了第一个比基准元素大的数据了
+            nums[j] = nums[i];
+        }
+
+//        将基准元素放回原来位置
+        nums[i] = pivot;
+
+        quickSort(nums,left,i-1);
+        quickSort(nums,i+1,right);
+    }
 }
