@@ -31,4 +31,25 @@ public class GraphByMatrix {
             arrayV[i] = array[i];
         }
     }
+
+//     在两个顶点之间添加一条边 并 添加边的权重
+    public void addEdge(char srcV, char destV, int weight){
+        int srcIndex = getIndexOfV(srcV);
+        int destIndex = getIndexOfV(destV);
+        matrix[srcIndex][destIndex] = weight;
+
+        //如果是无向图 那么相反的位置 也同样需要置为空
+        if(!isDirect) {
+            matrix[destIndex][srcIndex] = weight;
+        }
+    }
+
+    private int getIndexOfV(char v) {
+        for (int i = 0; i < arrayV.length; i++) {
+            if(arrayV[i] == v) {
+                return i;
+            }
+        }
+        return -1;
+    }
 }
