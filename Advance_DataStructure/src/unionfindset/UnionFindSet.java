@@ -152,7 +152,7 @@ public class UnionFindSet {
             }
         }
 
-        // 第二遍处理不等式 (!=)，检查是否有矛盾
+        // 第二遍处理不等式 (!=) 检查是否有矛盾
         for (String equation : equations) {
             if (equation.charAt(1) == '!') { // 不等式 "!="
                 int x = equation.charAt(0) - 'a'; // 第一个字母
@@ -167,7 +167,5 @@ public class UnionFindSet {
         // 如果没有冲突，返回 true
         return true;
     }
-
-
 
 }
