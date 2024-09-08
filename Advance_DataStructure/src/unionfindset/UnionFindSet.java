@@ -133,15 +133,41 @@ public class UnionFindSet {
 
 
     /*
-     * @param equations:
-     * @return boolean
+     * @param equations: 字符串数组，表示等式和不等式
+     * @return boolean: 是否所有的等式和不等式可以满足
      * @author: ZJX
-     * @description: 力扣 990
+     * @description: 力扣 990 等式方程的可满足性
      * @date: 2024/9/7 21:52
      */
     public boolean equationsPossible(String[] equations) {
+        // 并查集初始化，包含 26 个字母
+        UnionFindSet ufs = new UnionFindSet(26);
 
+        // 第一遍处理等式 (==)，将所有相等的字符合并到同一个集合
+        for (String equation : equations) {
+            if (equation.charAt(1) == '=') { // 等式 "=="
+                int x = equation.charAt(0) - 'a'; // 第一个字母
+                int y = equation.charAt(3) - 'a'; // 第二个字母
+                ufs.union(x, y); // 将两个字母合并
+            }
+        }
+
+        // 第二遍处理不等式 (!=)，检查是否有矛盾
+        for (String equation : equations) {
+            if (equation.charAt(1) == '!') { // 不等式 "!="
+                int x = equation.charAt(0) - 'a'; // 第一个字母
+                int y = equation.charAt(3) - 'a'; // 第二个字母
+                // 如果不等式两边的变量在同一个集合中，说明矛盾，返回 false
+                if (ufs.findRoot(x) == ufs.findRoot(y)) {
+                    return false;
+                }
+            }
+        }
+
+        // 如果没有冲突，返回 true
+        return true;
     }
+
 
 
 }
