@@ -11,7 +11,6 @@ import java.util.Arrays;
  */
 public class UnionFindSet {
     public int[] elem;
-    public int usedSize;
 
     public UnionFindSet(int n) {
         this.elem = new int[n];
