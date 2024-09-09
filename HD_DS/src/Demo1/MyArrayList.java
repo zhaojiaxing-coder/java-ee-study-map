@@ -52,13 +52,17 @@ public class MyArrayList {
 //    例如: [1, 2, 3, 4, 5, 6]  右移 2 位  [5, 6, 1, 2, 3, 4].
     public static int[] revolveRight1(int[] arr, int k) {
         int usedSize = arr.length;
+
         if (usedSize == 0 || k == 0) {
             return arr; // 数组为空 / k为0时不需要移动
         }
+
         if (k < 0) {
             throw new IllegalArgumentException("无效参数: " + k);
         }
+
         k = k % usedSize;// 取余, 处理k大于数组长度的情况
+
         int[] a = new int[usedSize];
         int n = usedSize - k;
 
@@ -79,9 +83,11 @@ public class MyArrayList {
         if (usedSize == 0 || k == 0) {
             return arr;
         }
+
         if (k < 0) {
             throw new IllegalArgumentException("无效参数: " + k);
         }
+
         k = k % usedSize; // 取余, 处理k大于数组长度的情况
 
         // 重复k次将最后一个元素移动到数组的开始
