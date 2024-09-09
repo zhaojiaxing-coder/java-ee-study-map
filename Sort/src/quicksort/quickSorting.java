@@ -1,5 +1,7 @@
 package quicksort;
 
+import java.util.Stack;
+
 /**
  * @ClassName quickSort
  * @Description 快排
@@ -7,6 +9,7 @@ package quicksort;
  * @Date 2024/9/9 15:39
  * @Version 1.0
  */
+
 public class quickSorting {
     public static void quickSort(int[] array){
         quick(array,0,array.length-1);
@@ -111,6 +114,7 @@ public class quickSorting {
             while(left < right && array[right] >= pivot){
                 right--;
             }
+
             array[left] = array[right];
             while(left < right && array[left] <= pivot){
                 left++;
@@ -122,4 +126,39 @@ public class quickSorting {
         pitFillQuickSort(array,start,left-1);
         pitFillQuickSort(array,left+1,end);
     }
+
+    public static void nonRecursiveQuickSort(int[] arr){
+        int start = 0;
+        int end = arr.length - 1;
+
+        int pivot = partition(arr,start,end);
+
+    }
+
+    private static int partition(int[] arr, int low, int high) {
+        int pivot = arr[low];  // 选择第一个元素作为基准
+        int i = low + 1;
+        int j = high;
+
+        while (i <= j) {
+            // 找到左边第一个比基准大的元素
+            while (i <= j && arr[i] <= pivot) {
+                i++;
+            }
+            // 找到右边第一个比基准小的元素
+            while (i <= j && arr[j] > pivot) {
+                j--;
+            }
+            // 交换左边的大的元素和右边的较小元素
+            if (i < j) {
+                swap(arr, i, j);
+            }
+        }
+
+        // 将基准元素放到正确的位置
+        swap(arr, low, j);
+        return j;  // 返回基准元素的位置
+    }
+
+
 }
