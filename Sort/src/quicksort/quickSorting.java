@@ -97,4 +97,29 @@ public class quickSorting {
         return mid; // 返回中位数的索引
     }
 
+//    挖坑快排法
+    public static void pitFillQuickSort(int[] array, int start, int end) {
+        if (start >= end){
+            return;
+        }
+
+        int pivot = array[start];
+        int left = start;
+        int right = end;
+
+        while(left < right){
+            while(left < right && array[right] >= pivot){
+                right--;
+            }
+            array[left] = array[right];
+            while(left < right && array[left] <= pivot){
+                left++;
+            }
+            array[right] = array[left];
+        }
+        array[left] = pivot;
+
+        pitFillQuickSort(array,start,left-1);
+        pitFillQuickSort(array,left+1,end);
+    }
 }
