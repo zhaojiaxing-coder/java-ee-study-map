@@ -425,7 +425,8 @@ public class Sorting {  // 都是从小到大排序
         if (start >= end){
             return;
         }
-        int mid = start + (end - start)/2;
+
+        int mid = start + (end - start) >> 1;
 
         // 递归排序左半部分
         mergeSort(array,start,mid);
@@ -448,14 +449,14 @@ public class Sorting {  // 都是从小到大排序
             if (array[start1] <= array[start2]){
                 tempArr[k] = array[start1];
                 start1++;
-            }else {
+            } else {
                 tempArr[k] = array[start2];
                 start2++;
             }
             k++;
         }
 //        走出循环 说明某一子数组为空了 直接将另一数组的剩下元素复制进临时数组
-
+        
         // 复制剩余的左子数组元素
         while(start1 <= mid){
             tempArr[k] = array[start1];
