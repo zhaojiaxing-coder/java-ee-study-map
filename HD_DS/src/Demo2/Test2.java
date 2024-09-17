@@ -21,24 +21,27 @@ public class Test2 {
         int n1 = scanner.nextInt();
         singleLinkedList.insert(n1);
         singleLinkedList.printList();
+
         int n2 = scanner.nextInt();
         singleLinkedList.insert(n2);
         singleLinkedList.printList();
+
         int n3 = scanner.nextInt();
         singleLinkedList.insert(n3);
         singleLinkedList.printList();
 
 //        反转链表
-
-        singleLinkedList.reverseList();
+//
+        singleLinkedList.reverse();
         System.out.println("链表反转: ");
         singleLinkedList.printList();
-        System.out.println("-------------------------------------");
+
 
 //             假设有两个按元素值递增有序的线性表 A 和 B，均以单链表作存储结构，试编写算法
 //              将 A 表和 B 表归并成一个按元素值递减有序的线性表性表 C，并要求利用原表的空间存放 C
         SingleLinkedList listA = new SingleLinkedList();
         SingleLinkedList listB = new SingleLinkedList();
+        System.out.println("合并逆序: ");
 
         // 向链表A中插入数据，保持有序
         listA.insert(1);
@@ -53,6 +56,5 @@ public class Test2 {
         listB.insert(8);
         SingleLinkedList listC = singleLinkedList.mergeDescending(listA,listB);
         listC.printList();
-        ArrayList<Integer> arrayList = new ArrayList<>();
     }
 }

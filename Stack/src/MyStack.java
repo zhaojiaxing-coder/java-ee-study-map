@@ -17,7 +17,7 @@ public class MyStack {
 //        入 栈
         if (isFull()){
 //            满了 要扩容
-            elem = Arrays.copyOf(elem, elem.length*2);
+            elem = Arrays.copyOf(elem, elem.length * 2);
         }
         elem[usedSize] = val;
         usedSize++;

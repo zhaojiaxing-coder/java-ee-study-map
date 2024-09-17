@@ -12,7 +12,6 @@ public class MyArrayList {
         this.elems = new int[capacity];
     }
 
-//    传参为数组的构造函数
     public MyArrayList(int[] arr){
         this.usedSize = arr.length;
         this.elems = Arrays.copyOf(arr, Math.max(DEFAULT_CAPACITY, usedSize));//确保插入时有空间
@@ -35,18 +34,21 @@ public class MyArrayList {
     public void insert(int x){
         if (isFull()){
 //            数组已满 要扩容
-            elems = Arrays.copyOf(elems,elems.length*2);//二倍扩容
+            elems = Arrays.copyOf(elems,elems.length * 2);//二倍扩容
         }
 
-        int i;
-        for ( i = usedSize - 1; i >= 0 && elems[i] > x; i--) {
+        int i = usedSize - 1;
+        while (i >= 0 && elems[i] > x) {
             elems[i + 1] = elems[i]; // 向后移动元素
+            i--;
         }
 
         // 插入新元素
         elems[i + 1] = x;
         usedSize++;
     }
+
+
 
 //    实现顺序表节点循环右移k位
 //    例如: [1, 2, 3, 4, 5, 6]  右移 2 位  [5, 6, 1, 2, 3, 4].
@@ -87,6 +89,7 @@ public class MyArrayList {
         if (k < 0) {
             throw new IllegalArgumentException("无效参数: " + k);
         }
+
 
         k = k % usedSize; // 取余, 处理k大于数组长度的情况
 

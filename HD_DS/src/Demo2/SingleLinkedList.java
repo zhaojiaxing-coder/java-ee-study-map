@@ -14,7 +14,7 @@ public class SingleLinkedList {
 
     }
 
-//  任意位置插入节点
+// 1.  任意位置插入节点
     public void insert(int x){
         ListNode newNode = new ListNode(x);
 //        链表为空 或 新节点值小于头节点的值,直接插入到头部
@@ -26,33 +26,42 @@ public class SingleLinkedList {
 
 //      遍历链表 找到要插入的位置
         ListNode cur = head;
+
         while(cur.next != null && cur.next.val < x){
             cur = cur.next;
         }
+
 //        插入新节点
         newNode.next = cur.next;
         cur.next = newNode;
     }
 
-    //        设计一算法，逆置带头结点的动态链表 L
-    public ListNode reverseList(){
-        ListNode pre = null;//准备逆序的头结点
-        ListNode cur = head;
-        while(cur != null){
-           ListNode temp = cur.next;
-           cur.next = pre;
-          pre = cur;
-          cur = temp;
+//    1 -> 2 -> 3 -> 4
+    //       2.  设计一算法，逆置带头结点的动态链表 L
+    public ListNode reverseList(ListNode head){
+        if (head == null || head.next == null) {
+            return head;
         }
-        head = pre; // 更新头结点为新的头结点
-        return pre; // 返回新的头结点
-    }
 
+        // 递归反转后续链表
+        ListNode newHead = reverseList(head.next);
+
+        // 调整当前节点的指针，反转链表方向
+        head.next.next = head;
+        head.next = null;
+
+        // 返回新的头节点
+        return newHead;
+    }
+    // 调用反转链表函数
+    public void reverse() {
+        head = reverseList(head);
+    }
 
     /*
     使用 归并排序算法
     将两个递增有序链表合并为一个递减有序链表
-     */
+    */
 
     public static SingleLinkedList mergeDescending(SingleLinkedList listA, SingleLinkedList listB) {
         ListNode a = listA.head;

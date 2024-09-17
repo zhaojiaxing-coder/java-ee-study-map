@@ -86,6 +86,7 @@ public class Sorting {
 
         // 递归排序左半部分
         mergeSort(array, start, mid, comparisons, movements);
+
         // 递归排序右半部分
         mergeSort(array, mid + 1, end, comparisons, movements);
 
