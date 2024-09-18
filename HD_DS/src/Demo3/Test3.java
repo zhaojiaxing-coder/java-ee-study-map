@@ -7,6 +7,6 @@ package Demo3;
  * @Date 2024/9/17 20:37
  * @Version 1.0
  */
-public class test3 {
+public class Test3 {
 
 }
