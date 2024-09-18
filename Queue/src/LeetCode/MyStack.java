@@ -1,25 +1,33 @@
 package LeetCode;
 
+import java.util.LinkedList;
+import java.util.Queue;
+
 class MyStack {
-//    用两个队列 模拟实现栈
+    //    用1个队列 模拟实现栈
+    private Queue<Integer> queue;
 
     public MyStack() {
-
+        queue = new LinkedList<>();
     }
-    
+
     public void push(int x) {
-
+        queue.offer(x);
+        int size = queue.size();
+        for (int i = 0; i < size - 1; i++) {
+            queue.offer(queue.poll());
+        }
     }
-    
+
     public int pop() {
-
+        return queue.poll();
     }
-    
+
     public int top() {
-
+        return queue.peek();
     }
-    
-    public boolean empty() {
 
+    public boolean empty() {
+        return queue.isEmpty();
     }
 }
