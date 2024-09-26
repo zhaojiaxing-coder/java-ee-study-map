@@ -10,23 +10,31 @@ import java.util.Stack;
  * @Version 1.0
  */
 public class Matching {
-    // 判断算术表达式中的圆括号是否配对
     public boolean isValidParentheses(String s) {
         Stack<Character> stack = new Stack<>();  // 用栈来存储左括号
         for (int i = 0; i < s.length(); i++) {
             char ch = s.charAt(i);
-            if (ch == '('){
-                stack.push(ch);
-            } else if (ch == ')'){
-                if (stack.isEmpty()){
-                    return false;
+            if (ch == '(' || ch == '{' || ch == '[') {
+                stack.push(ch);  // 遇到左括号，压入栈中
+            } else if (ch == ')' || ch == '}' || ch == ']') {
+                if (stack.isEmpty()) {
+                    return false;  // 遇到右括号，但栈为空，说明没有匹配的左括号
                 }
-                stack.pop();
+                char top = stack.pop();  // 弹出栈顶的左括号
+                if (!isMatchingPair(top, ch)) {
+                    return false;  // 若左右括号不匹配，返回 false
+                }
             }
-//            忽略其他字符
+            // 忽略其他字符
         }
-        return stack.isEmpty();
+
+        return stack.isEmpty();  // 检查栈是否为空
     }
+
+    private boolean isMatchingPair(char open, char close) {
+        return (open == '(' && close == ')') || (open == '{' && close == '}') || (open == '[' && close == ']');
+    }
+
 
     public static void main(String[] args) {
         Matching matching = new Matching();

@@ -58,6 +58,7 @@ public class DoublyLinkedList {
         if (cur.prior != null) {
             cur.prior.next = cur.next;
         }
+
         if (cur.next != null) {
             cur.next.prior = cur.prior;
         }
@@ -142,8 +143,6 @@ public class DoublyLinkedList {
         list.locate(3); // 访问 3，频度变为 1
         list.locate(5); // 访问 5，频度变为 1
         list.locate(3); // 再次访问 3，频度变为 2
-        list.locate(1); // 访问 1，频度变为 1
-        list.locate(5); // 再次访问 5，频度变为 2
 
         System.out.println("访问后链表:");
         list.printList();

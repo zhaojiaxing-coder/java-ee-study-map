@@ -42,15 +42,15 @@ public class SeparateCircularLinkedList {
             cur.next = null; // 断开当前节点的 next 指针
 
             // 分类存储
-            if (Character.isDigit(cur.data)) {
+            if (isDigit(cur.data)) {
                 tail1 = insertToCircularList(tail1, cur); // 插入数字链表
-                h1.next = tail1.next; // h1 头结点指向数字链表的头
-            } else if (Character.isLetter(cur.data)) {
+                h1.next = (tail1 == null) ? null : tail1.next; // h1 头结点指向数字链表的头
+            } else if (isLetter(cur.data)) {
                 tail2 = insertToCircularList(tail2, cur); // 插入字母链表
-                h2.next = tail2.next; // h2 头结点指向字母链表的头
+                h2.next = (tail2 == null) ? null : tail2.next; // h2 头结点指向字母链表的头
             } else {
                 tail3 = insertToCircularList(tail3, cur); // 插入其他字符链表
-                h3.next = tail3.next; // h3 头结点指向其他字符链表的头
+                h3.next = (tail3 == null) ? null : tail3.next; // h3 头结点指向其他字符链表的头
             }
 
             cur = nextNode; // 处理下一个节点
@@ -89,6 +89,16 @@ public class SeparateCircularLinkedList {
         return head;
     }
 
+    // 判断字符是否为数字
+    private static boolean isDigit(char ch) {
+        return '0' <= ch && ch <= '9';
+    }
+
+    // 判断字符是否为字母
+    private static boolean isLetter(char ch) {
+        return ('A' <= ch && ch <= 'Z') || ('a' <= ch && ch <= 'z');
+    }
+
     public static void main(String[] args) {
         // 原始链表数据
         char[] data = {'1', 'c', '！', '2', 'h', '$', '3', 'i', 'n', '#', 'a'};
@@ -108,4 +118,3 @@ public class SeparateCircularLinkedList {
         printCircularList(h3.next, "其他字符链表");
     }
 }
-
