@@ -49,13 +49,13 @@ public class BinaryTree {
     }
 
 //    求二叉树高度
-    public int getHeighter(TreeNode root){
+    public int getHeight(TreeNode root){
         if (root == null){
             return 0;
         }
 
 //        二叉树高度是左右子树的较大值加一( 根节点 )
-        return Math.max(getHeighter(root.left),getHeighter(root.right)) + 1;
+        return Math.max(getHeight(root.left),getHeight(root.right)) + 1;
     }
 
     public List<Character> preOrderTraversal(TreeNode root) {
@@ -136,7 +136,7 @@ public class BinaryTree {
         while(!stack.isEmpty()){
             TreeNode cur = stack.peek();
             if (cur.left != null && root != cur.left && root != cur.right){
-//                有左数 且左数没处理过
+//                有左树 且左树没处理过
                 stack.push(cur.left);
             } else if (cur.right != null && root != cur.right) {
 //                有右树 且右树没处理过
@@ -148,5 +148,13 @@ public class BinaryTree {
             }
         }
         return result;
+    }
+
+    public static void main(String[] args) {
+        BinaryTree binaryTree = new BinaryTree();
+        TreeNode root = binaryTree.createTree();
+
+        int height = binaryTree.getHeight(root);
+        System.out.println(height);
     }
 }
