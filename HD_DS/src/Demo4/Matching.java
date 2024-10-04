@@ -18,11 +18,11 @@ public class Matching {
                 stack.push(ch);  // 遇到左括号，压入栈中
             } else if (ch == ')' || ch == '}' || ch == ']') {
                 if (stack.isEmpty()) {
-                    return false;  // 遇到右括号，但栈为空，说明没有匹配的左括号
+                    return false;
                 }
-                char top = stack.pop();  // 弹出栈顶的左括号
+                char top = stack.pop();
                 if (!isMatchingPair(top, ch)) {
-                    return false;  // 若左右括号不匹配，返回 false
+                    return false;
                 }
             }
             // 忽略其他字符
