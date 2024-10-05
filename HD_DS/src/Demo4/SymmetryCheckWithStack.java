@@ -35,6 +35,7 @@ public class SymmetryCheckWithStack {
            slow = slow.next;
        }
 
+
         // 如果链表长度是奇数，跳过中间的节点
         if (fast != null) {
             slow = slow.next;  // 跳过中间节点，因为它不需要参与对称比较
@@ -54,11 +55,11 @@ public class SymmetryCheckWithStack {
         if (values.length == 0) return null;
 
         Node head = new Node(values[0]);
-        Node current = head;
+        Node cur = head;
 
         for (int i = 1; i < values.length; i++) {
-            current.next = new Node(values[i]);
-            current = current.next;
+            cur.next = new Node(values[i]);
+            cur = cur.next;
         }
         return head;
     }
