@@ -16,7 +16,7 @@ public class Test5 {
         BinaryTree binaryTree = new BinaryTree();
         BinaryTree.TreeNode tree = binaryTree.createTree();
 
-        int heighter = binaryTree.getHeighter(tree);
+        int heighter = binaryTree.getHeight(tree);
         System.out.println("此二叉树高度为: "+ heighter);
 
         List<Character> list = binaryTree.preOrderTraversal(tree);//迭代前序遍历
