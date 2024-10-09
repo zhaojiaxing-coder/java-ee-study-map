@@ -22,9 +22,13 @@ public class ExpressionEvaluator {
         return ch == '+' || ch == '-' || ch == '*' || ch == '/';
     }
 
+    public static boolean isDigit(char ch) {
+        return ch >= '0' && ch <= '9';  // 判断字符是否在 '0' 到 '9' 的范围内
+    }
+
     // 中缀表达式转后缀表达式
     public static String infixToPostfix(String expression) {
-        Stack<Character> operatorStack = new Stack<>();
+        Stack<Character> operatorStack = new Stack<>();  // 操作符栈
         StringBuilder outputQueue = new StringBuilder();
         char[] tokens = expression.toCharArray();
 
@@ -35,14 +39,15 @@ public class ExpressionEvaluator {
             if (token == ' ') continue;
 
             // 如果是数字或小数点，读取完整数字
-            if (Character.isDigit(token) || token == '.') {
+            if (isDigit(token) || token == '.') {
                 StringBuilder num = new StringBuilder();
+
                 while (i < tokens.length && (Character.isDigit(tokens[i]) || tokens[i] == '.')) {
                     num.append(tokens[i]);
                     i++;
                 }
                 i--;  // 回退一位
-                outputQueue.append(num).append(' ');  // 将完整的数字加入输出
+                outputQueue.append(num).append(' ');  // 拼接作用     将完整的数字加入输出
             }
             // 如果是左括号，压入栈
             else if (token == '(') {
