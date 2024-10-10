@@ -4,6 +4,9 @@ import java.util.Scanner;
 
 public class Main {
 
+//     除零异常测试  浮点数问题
+//    10 + ( 2 * 3 ) - ( 4 / 2 )
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         while (true) {
