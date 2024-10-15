@@ -29,7 +29,7 @@ public class ExpressionEvaluator {
     // 中缀表达式转后缀表达式
     public static String infixToPostfix(String expression) {
         Stack<Character> operatorStack = new Stack<>();  // 操作符栈
-        StringBuilder outputQueue = new StringBuilder();
+        StringBuilder outputQueue = new StringBuilder(); // 记录结果
         char[] tokens = expression.toCharArray();
 
         for (int i = 0; i < tokens.length; i++) {
