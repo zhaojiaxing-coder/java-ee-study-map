@@ -25,7 +25,7 @@ public class Matching {
                     return false;
                 }
             }
-            // 忽略其他字符
+
         }
 
         return stack.isEmpty();  // 检查栈是否为空
