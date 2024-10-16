@@ -14,6 +14,7 @@ public class PostfixEvaluator {
             if (isNumeric(token)) {
                 stack.push(Double.parseDouble(token));
             }
+            
             // 如果是运算符，弹出两个操作数进行计算
             else if (ExpressionEvaluator.isOperator(token.charAt(0))) {
                 double val2 = stack.pop();
