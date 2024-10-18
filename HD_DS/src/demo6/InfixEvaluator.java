@@ -4,7 +4,6 @@ import java.util.Stack;
 
 public class InfixEvaluator {
 
-    // 直接计算中缀表达式
     public static double evaluateInfix(String expression) throws ArithmeticException {
         Stack<Double> operandStack = new Stack<>();
         Stack<Character> operatorStack = new Stack<>();
@@ -39,7 +38,7 @@ public class InfixEvaluator {
                 operatorStack.pop(); // 弹出左括号
             }
             // 如果是操作符
-            else if (ExpressionEvaluator.isOperator(token)) {
+            else if (isOperator(token)) {
                 while (!operatorStack.isEmpty() && precedence(operatorStack.peek()) >= precedence(token)) {
                     processStacks(operandStack, operatorStack);
                 }
@@ -55,7 +54,6 @@ public class InfixEvaluator {
         return operandStack.pop();
     }
 
-    // 处理栈中的操作符和操作数
     private static void processStacks(Stack<Double> operandStack, Stack<Character> operatorStack) throws ArithmeticException {
         double val2 = operandStack.pop();
         double val1 = operandStack.pop();
@@ -72,20 +70,32 @@ public class InfixEvaluator {
                 operandStack.push(val1 * val2);
                 break;
             case '/':
-                // 处理除零情况
                 if (val2 == 0) {
                     throw new ArithmeticException("除数不能为零");
                 }
                 operandStack.push(val1 / val2);
                 break;
+            case '%':
+                operandStack.push(mod(val1, val2));
+                break;
         }
     }
 
-    // 运算符优先级
+    private static double mod(double val1, double val2) {
+        if (val2 == 0) {
+            throw new ArithmeticException("除数不能为零");
+        }
+        return val1 - val2 * Math.floor(val1 / val2);
+    }
+
     private static int precedence(char op) {
         if (op == '(') return 0; // '(' 优先级最低
         if (op == '+' || op == '-') return 1;
-        if (op == '*' || op == '/') return 2;
+        if (op == '*' || op == '/' || op == '%') return 2;
         return -1;
+    }
+
+    private static boolean isOperator(char op) {
+        return op == '+' || op == '-' || op == '*' || op == '/' || op == '%';
     }
 }
