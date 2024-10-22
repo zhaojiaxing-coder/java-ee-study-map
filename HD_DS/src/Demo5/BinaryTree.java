@@ -28,6 +28,7 @@ public class BinaryTree {
         \
          H
 */
+
     //    创建 二叉树
     public TreeNode createTree() {
         TreeNode A = new TreeNode('A');
@@ -62,8 +63,14 @@ public class BinaryTree {
 //        使用栈 完成 非递归的前序遍历
 //        前序遍历: 根 左 右
         List<Character> ret = new ArrayList<>();
+
+        if (root == null) {
+            return ret;
+        }
+
         Stack<TreeNode> stack = new Stack<>();
         stack.push(root);
+
         while(!stack.isEmpty()){
             TreeNode node = stack.pop();
             ret.add(node.val);
@@ -81,9 +88,11 @@ public class BinaryTree {
     // 非递归中序遍历
     public List<Character> inOrderTraversal(TreeNode root) {
         List<Character> result = new ArrayList<>();
+
         if (root == null) {
             return result;
         }
+
         Stack<TreeNode> stack = new Stack<>();
         TreeNode cur = root;
         while(!stack.isEmpty() || cur != null){
@@ -102,11 +111,14 @@ public class BinaryTree {
     // 非递归后序遍历（使用两个栈）
     public List<Character> postOrderTraversal(TreeNode root) {
         List<Character> ret = new ArrayList<>();
+
         if (root == null) {
             return ret;
         }
+
         Stack<TreeNode> stack1 = new Stack<>();
         Stack<TreeNode> stack2 = new Stack<>();
+
         stack1.push(root);
         while (!stack1.isEmpty()) {
             TreeNode node = stack1.pop();
