@@ -2,113 +2,112 @@ package demo7;
 
 import java.util.*;
 
-public class GraphList {
-    private Map<Integer, List<Integer>> adjList;  // 邻接表
-    private boolean[] visited;                    // 访问标记
-    private int vertices;                         // 顶点数量
+class GraphList {
+    // 图的邻接表，使用Map存储每个顶点以及其关联的边的列表
+    private Map<Integer, List<Edge>> adjList;
+    private int numVertices; // 顶点数量
 
-    public GraphList(int vertices) {
-        this.vertices = vertices;
+    // 构造函数，初始化图
+    public GraphList(int numVertices) {
+        this.numVertices = numVertices;
         adjList = new HashMap<>();
-        visited = new boolean[vertices];
-        for (int i = 0; i < vertices; i++) {
+        // 为每个顶点初始化一个空的边列表
+        for (int i = 0; i < numVertices; i++) {
             adjList.put(i, new ArrayList<>());
         }
     }
 
-    // 添加边
-    public void addEdge(int i, int j) {
-        adjList.get(i).add(j);
-        adjList.get(j).add(i);  // 无向图
+    // 添加边的方法，包含起点、终点和权重
+    public void addEdge(int start, int end, int weight) {
+        adjList.get(start).add(new Edge(end, weight));
     }
 
-    // DFS 查找简单路径
-    public List<Integer> findSimplePath(int start, int end) {
-        Stack<Integer> path = new Stack<>();
-        List<Integer> resultPath = new ArrayList<>();
-        if (dfs(start, end, path)) {
-            while (!path.isEmpty()) {
-                resultPath.add(path.pop());
+    // 打印图的邻接表
+    public void printGraph() {
+        for (Map.Entry<Integer, List<Edge>> entry : adjList.entrySet()) {
+            int vertex = entry.getKey();
+            System.out.print(vertex + ": ");
+            for (Edge edge : entry.getValue()) {
+                System.out.print("(" + edge.end + ", " + edge.weight + ") ");
             }
+            System.out.println();
         }
-        Collections.reverse(resultPath);  // 倒序输出
-        return resultPath;
     }
 
-    // 深度优先搜索
-    private boolean dfs(int current, int end, Stack<Integer> path) {
-        visited[current] = true;
-        path.push(current);
+    // 使用广度优先搜索（BFS）寻找从起点到终点的所有最短路径
+    public List<List<Integer>> bfsAllShortestPaths(int start, int end) {
+        Queue<List<Integer>> queue = new LinkedList<>(); // 队列用于存储路径
+        List<List<Integer>> allPaths = new ArrayList<>(); // 存储所有最短路径
+        int[] distance = new int[numVertices]; // 记录每个节点到起点的最短距离
+        Arrays.fill(distance, Integer.MAX_VALUE); // 初始化距离为无穷大
+        distance[start] = 0; // 起点到自己的距离为0
 
-        if (current == end) {
-            return true;
-        }
+        // 初始化队列，将起点路径加入队列
+        queue.offer(new ArrayList<>(Arrays.asList(start)));
 
-        for (int neighbor : adjList.get(current)) {
-            if (!visited[neighbor]) {
-                if (dfs(neighbor, end, path)) {
-                    return true;
-                }
-            }
-        }
-
-        path.pop();  // 回溯
-        return false;
-    }
-
-    // BFS 查找最短路径
-    public List<Integer> findShortestPath(int start, int end) {
-        Queue<Integer> queue = new LinkedList<>();
-        int[] previous = new int[vertices];  // 用于记录路径
-        Arrays.fill(previous, -1);
-        visited = new boolean[vertices];  // 重置访问标记
-
-        queue.add(start);
-        visited[start] = true;
-
+        // 开始BFS遍历
         while (!queue.isEmpty()) {
-            int current = queue.poll();
+            List<Integer> path = queue.poll(); // 获取队首的路径
+            int lastVertex = path.get(path.size() - 1); // 取路径中的最后一个节点
 
-            if (current == end) {
-                break;
+            // 如果当前节点是终点，则将该路径加入到结果列表中
+            if (lastVertex == end) {
+                allPaths.add(new ArrayList<>(path));
+                continue;
             }
 
-            for (int neighbor : adjList.get(current)) {
-                if (!visited[neighbor]) {
-                    queue.add(neighbor);
-                    visited[neighbor] = true;
-                    previous[neighbor] = current;  // 记录前驱顶点
+            // 遍历邻接表中与当前节点相连的所有边
+            for (Edge edge : adjList.get(lastVertex)) {
+                // 如果发现更短或相等长度的路径，则更新距离并加入队列
+                if (distance[edge.end] >= distance[lastVertex] + edge.weight) {
+                    distance[edge.end] = distance[lastVertex] + edge.weight;
+                    List<Integer> newPath = new ArrayList<>(path);
+                    newPath.add(edge.end); // 将新的节点加入路径
+                    queue.offer(newPath); // 将新路径加入队列
                 }
             }
         }
 
-        // 构建路径
-        List<Integer> path = new ArrayList<>();
-        for (int at = end; at != -1; at = previous[at]) {
-            path.add(at);
-        }
-        Collections.reverse(path);  // 反转路径
-
-        if (path.get(0) != start) {
-            return Collections.emptyList();  // 未找到路径
-        }
-
-        return path;
+        return allPaths; // 返回所有最短路径
     }
 
+    // 边的内部类，包含终点和权重
+    private static class Edge {
+        int end; // 边的终点
+        int weight; // 边的权重
+
+        public Edge(int end, int weight) {
+            this.end = end;
+            this.weight = weight;
+        }
+    }
+
+    // 主方法，用于测试GraphList类
     public static void main(String[] args) {
         GraphList graph = new GraphList(6);
-        graph.addEdge(0, 1);
-        graph.addEdge(0, 2);
-        graph.addEdge(1, 3);
-        graph.addEdge(2, 3);
-        graph.addEdge(3, 4);
-        graph.addEdge(4, 5);
+        // 添加边
+        graph.addEdge(0, 1, 1);
+        graph.addEdge(0, 2, 1);
+        graph.addEdge(1, 3, 1);
+        graph.addEdge(2, 3, 1);
+        graph.addEdge(3, 4, 1);
+        graph.addEdge(4, 5, 1);
+        graph.addEdge(3, 5, 1);
 
-        System.out.println("DFS 简单路径: " + graph.findSimplePath(0, 5));
-        System.out.println("BFS 最短路径: " + graph.findShortestPath(0, 5));
+        // 打印图的邻接表
+        graph.printGraph();
+        // 查找所有从0到5的最短路径
+        List<List<Integer>> shortestPaths = graph.bfsAllShortestPaths(0, 5);
+        System.out.println("从 0 到 5 的所有最短路径:");
+        // 输出所有最短路径
+        for (List<Integer> path : shortestPaths) {
+            System.out.println(path);
+        }
     }
-      /*
+}
+
+/*
+    图的结构：
          0
         / \
        1   2
@@ -118,7 +117,4 @@ public class GraphList {
          4
          |
          5
-
-       */
-
-}
+*/
