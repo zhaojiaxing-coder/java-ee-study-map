@@ -37,9 +37,10 @@ class MyCircularQueue {
         if (isEmpty()){
             return -1;
         }
+
         // 返回队列的尾部元素
         int index = rear == 0 ? elem.length - 1 : rear - 1;
-        return index;
+        return elem[index];
     }
 
     public boolean isEmpty() {

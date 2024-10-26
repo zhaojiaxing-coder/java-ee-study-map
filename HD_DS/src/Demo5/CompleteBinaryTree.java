@@ -27,7 +27,7 @@ public class CompleteBinaryTree {
             return ret;
         }
         Stack<Integer> stack = new Stack<>();
-        stack.push(0);// 从根节点（索引为 0）开始
+        stack.push(0);
 
         while(!stack.isEmpty()){
             int cur = stack.pop();
