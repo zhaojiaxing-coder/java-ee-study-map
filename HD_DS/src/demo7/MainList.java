@@ -66,15 +66,12 @@ class GraphList {
 
     // 广度优先搜索查找最短路径
     public void bfsShortestPath(int start, int end) {
-        boolean[] visited = new boolean[vexnum];
-        int[] dist = new int[vexnum]; // 记录距离
+        boolean[] visited = new boolean[vexnum]; // 访问标记
         int[] path = new int[vexnum]; // 记录路径
-        Arrays.fill(dist, Integer.MAX_VALUE);
-        Arrays.fill(path, -1);
+        Arrays.fill(path, -1); // 初始化路径为-1
 
         Queue<Integer> queue = new LinkedList<>();
         visited[start] = true;
-        dist[start] = 0;
         queue.offer(start);
 
         while (!queue.isEmpty()) {
@@ -83,12 +80,11 @@ class GraphList {
             for (int next : adjList[v]) {
                 if (!visited[next]) {
                     visited[next] = true;
-                    dist[next] = dist[v] + 1;
                     path[next] = v;
                     queue.offer(next);
 
                     if (next == end) {
-                        printShortestPath(path, start, end, dist[end]);
+                        printShortestPath(path, start, end);
                         return;
                     }
                 }
@@ -98,7 +94,8 @@ class GraphList {
         System.out.println("使用广度优先搜索未找到路径。");
     }
 
-    private void printShortestPath(int[] path, int start, int end, int dist) {
+    // 输出最短路径
+    private void printShortestPath(int[] path, int start, int end) {
         Stack<Integer> stack = new Stack<>();
         for (int v = end; v != -1; v = path[v]) {
             stack.push(v);
@@ -108,7 +105,7 @@ class GraphList {
         while (!stack.isEmpty()) {
             System.out.print(vertices[stack.pop()] + " ");
         }
-        System.out.println("\n路径长度: " + dist);
+        System.out.println();
     }
 }
 
@@ -116,6 +113,7 @@ public class MainList {
     public static void main(String[] args) {
         GraphList graph = new GraphList(5);
 
+        // 设置顶点
         graph.setVertex(0, 'A');
         graph.setVertex(1, 'B');
         graph.setVertex(2, 'C');
@@ -128,18 +126,17 @@ public class MainList {
         graph.addEdge(1, 3);
         graph.addEdge(2, 3);
         graph.addEdge(2, 4);
-        graph.addEdge(3, 4);
+
 
         // 查找从A到E的简单路径和最短路径
         graph.dfsSimplePath(0, 4);
         graph.bfsShortestPath(0, 4);
     }
 }
- /*
+/*
        A
       / \
      B   C
       \ / \
-       D - E
-
+       D   E
      */

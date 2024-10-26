@@ -25,6 +25,6 @@ public class SortingStatistics {
      */
     @Override
     public String toString() {
-        return "Comparisons: " + comparisons + ", Movements: " + movements;
+        return "比较: " + comparisons + ", 移动: " + movements;
     }
 }

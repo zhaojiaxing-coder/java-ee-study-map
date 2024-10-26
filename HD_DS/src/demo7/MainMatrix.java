@@ -22,7 +22,7 @@ class GraphMatrix {
     // 添加边
     public void addEdge(int i, int j) {
         adjMatrix[i][j] = 1;
-        adjMatrix[j][i] = 1; // 无向图，i到j和j到i的边都添加
+        adjMatrix[j][i] = 1;
     }
 
     // 深度优先搜索查找简单路径
@@ -63,29 +63,25 @@ class GraphMatrix {
 
     // 广度优先搜索查找最短路径
     public void bfsShortestPath(int start, int end) {
-        boolean[] visited = new boolean[vexnum];
-        int[] dist = new int[vexnum]; // 记录距离
-        int[] path = new int[vexnum]; // 记录路径
-        Arrays.fill(dist, Integer.MAX_VALUE);
+        boolean[] visited = new boolean[vexnum]; // 访问标记
+        int[] path = new int[vexnum];
         Arrays.fill(path, -1);
 
         Queue<Integer> queue = new LinkedList<>();
         visited[start] = true;
-        dist[start] = 0;
         queue.offer(start);
 
         while (!queue.isEmpty()) {
-            int v = queue.poll();
+            int top = queue.poll();
 
             for (int i = 0; i < vexnum; i++) {
-                if (adjMatrix[v][i] == 1 && !visited[i]) {
+                if (adjMatrix[top][i] == 1 && !visited[i]) {
                     visited[i] = true;
-                    dist[i] = dist[v] + 1;
-                    path[i] = v;
+                    path[i] = top;
                     queue.offer(i);
 
                     if (i == end) {
-                        printShortestPath(path, start, end, dist[end]);
+                        printShortestPath(path, start, end);
                         return;
                     }
                 }
@@ -95,7 +91,8 @@ class GraphMatrix {
         System.out.println("使用广度优先搜索未找到路径。");
     }
 
-    private void printShortestPath(int[] path, int start, int end, int dist) {
+    // 输出最短路径
+    private void printShortestPath(int[] path, int start, int end) {
         Stack<Integer> stack = new Stack<>();
         for (int v = end; v != -1; v = path[v]) {
             stack.push(v);
@@ -105,7 +102,7 @@ class GraphMatrix {
         while (!stack.isEmpty()) {
             System.out.print(vertices[stack.pop()] + " ");
         }
-        System.out.println("\n路径长度: " + dist);
+        System.out.println();
     }
 }
 
@@ -126,18 +123,16 @@ public class MainMatrix {
         graph.addEdge(1, 3);
         graph.addEdge(2, 3);
         graph.addEdge(2, 4);
-        graph.addEdge(3, 4);
 
         // 查找从A到E的简单路径和最短路径
-        graph.dfsSimplePath(0, 4);
-        graph.bfsShortestPath(0, 4);
+        graph.dfsSimplePath(0, 4); // 深度优先搜索简单路径
+        graph.bfsShortestPath(0, 4); // 广度优先搜索最短路径
     }
-    /*
+}
+/*
        A
       / \
      B   C
       \ / \
-       D - E
-
+       D   E
      */
-}

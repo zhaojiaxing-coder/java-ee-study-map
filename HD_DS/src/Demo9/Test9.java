@@ -9,7 +9,7 @@ public class Test9 {
         Scanner scanner = new Scanner(System.in);
         Random random = new Random();
 
-        for (int i = 1; i <= 3; i++) {
+        for (int i = 1; i <= 1; i++) {
             System.out.print("请输入第 " + i + " 组数据的整数个数: ");
             int n = scanner.nextInt();
             System.out.print("请输入第 " + i + " 组数据的整数范围: ");
