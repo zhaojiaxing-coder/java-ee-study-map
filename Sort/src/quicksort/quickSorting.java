@@ -110,6 +110,7 @@ public class quickSorting {
         int left = start;
         int right = end;
 
+
         while(left < right){
             while(left < right && array[right] >= pivot){
                 right--;
