@@ -35,16 +35,16 @@ class GraphList {
         dfsHelper(start, end, visited, stack);
     }
 
-    private boolean dfsHelper(int current, int end, boolean[] visited, Stack<Integer> stack) {
-        visited[current] = true;
-        stack.push(current);
+    private boolean dfsHelper(int cur, int end, boolean[] visited, Stack<Integer> stack) {
+        visited[cur] = true;
+        stack.push(cur);
 
-        if (current == end) {
+        if (cur == end) {
             printPath(stack);
             return true;
         }
 
-        for (int next : adjList[current]) {
+        for (int next : adjList[cur]) {
             if (!visited[next]) {
                 if (dfsHelper(next, end, visited, stack)) {
                     return true;
@@ -111,6 +111,7 @@ class GraphList {
 
 public class MainList {
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
         GraphList graph = new GraphList(5);
 
         // 设置顶点
@@ -127,12 +128,23 @@ public class MainList {
         graph.addEdge(2, 3);
         graph.addEdge(2, 4);
 
+        // 用户输入起始和结束顶点
+        System.out.print("请输入起始顶点（A-E）: ");
+        char startVertex = scanner.next().charAt(0);
+        System.out.print("请输入结束顶点（A-E）: ");
+        char endVertex = scanner.next().charAt(0);
 
-        // 查找从A到E的简单路径和最短路径
-        graph.dfsSimplePath(0, 4);
-        graph.bfsShortestPath(0, 4);
+        int start = startVertex - 'A';
+        int end = endVertex - 'A';
+
+        // 查找从起始顶点到结束顶点的简单路径和最短路径
+        graph.dfsSimplePath(start, end); // 深度优先搜索简单路径
+        graph.bfsShortestPath(start, end); // 广度优先搜索最短路径
+
+        scanner.close();
     }
 }
+
 /*
        A
       / \
