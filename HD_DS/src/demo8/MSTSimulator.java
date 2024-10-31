@@ -36,50 +36,60 @@ class Graph {
         List<Edge> mstEdges = new ArrayList<>();
 
         System.out.println("Prim算法的最小生成树边：");
+
+        // 循环直到选出 vertices - 1 条边
         for (int edgeCount = 0; edgeCount < vertices - 1; edgeCount++) {
             int minWeight = Integer.MAX_VALUE;
             int x = -1, y = -1;
 
+            // 寻找当前已选择节点相连的边中，权重最小的边
             for (int i = 0; i < vertices; i++) {
-                if (selected[i]) {
+                if (selected[i]) { // 如果节点i已被选择
                     for (int j = 0; j < vertices; j++) {
                         if (!selected[j] && adjMatrix[i][j] < minWeight) {
-                            minWeight = adjMatrix[i][j];
-                            x = i;
-                            y = j;
+                            minWeight = adjMatrix[i][j]; // 更新最小权重
+                            x = i; // 记录边的起点
+                            y = j; // 记录边的终点
                         }
                     }
                 }
             }
 
-            System.out.println("边: " + x + " - " + y + " (权重: " + minWeight + ")");
-            totalWeight += minWeight;
-            selected[y] = true;
-            mstEdges.add(new Edge(x, y, minWeight));
+            // 如果找到了合适的边，则更新状态
+            if (x != -1 && y != -1) {
+                System.out.println("边: " + x + " - " + y + " (权重: " + minWeight + ")");
+                totalWeight += minWeight;
+                selected[y] = true; // 选择该节点
+                mstEdges.add(new Edge(x, y, minWeight));
+            }
         }
+
         System.out.println("最小生成树的总权重（Prim算法）: " + totalWeight);
         displayMST(mstEdges);
     }
 
+
     void kruskalMST() {
-        List<Edge> edges = new ArrayList<>();
+        int edgeCount = 0;
+        Edge[] edges = new Edge[(vertices * (vertices - 1)) / 2]; // 使用一维数组存储边
         for (int i = 0; i < vertices; i++) {
             for (int j = i + 1; j < vertices; j++) {
                 if (adjMatrix[i][j] != Integer.MAX_VALUE) {
-                    edges.add(new Edge(i, j, adjMatrix[i][j]));
+                    edges[edgeCount++] = new Edge(i, j, adjMatrix[i][j]);
                 }
             }
         }
 
-        Collections.sort(edges, Comparator.comparingInt(e -> e.weight));
+        Arrays.sort(edges, 0, edgeCount, Comparator.comparingInt(e -> e.weight));
 
         UnionFind uf = new UnionFind(vertices);
         int totalWeight = 0;
         List<Edge> mstEdges = new ArrayList<>();
         System.out.println("Kruskal算法的最小生成树边：");
 
-        for (Edge edge : edges) {
-            if (!uf.isSameSet(edge.src, edge.dest)) {
+        for (int i = 0; i < edgeCount; i++) {
+            Edge edge = edges[i];
+            if (!uf.isSameSet(edge.src, edge.dest)) {   // 避免构成环路
                 System.out.println("边: " + edge.src + " - " + edge.dest + " (权重: " + edge.weight + ")");
                 totalWeight += edge.weight;
                 uf.union(edge.src, edge.dest);
@@ -93,7 +103,7 @@ class Graph {
     void displayMST(List<Edge> mstEdges) {
         System.out.println("构造出的最小生成树：");
         for (Edge edge : mstEdges) {
-            System.out.println("节点 " + edge.src + " --节点 " + edge.dest + " （权重：" + edge.weight + "）");
+            System.out.println("节点 " + edge.src + " -- 节点 " + edge.dest + " （权重：" + edge.weight + "）");
         }
     }
 }
@@ -145,12 +155,10 @@ public class MSTSimulator {
 
         System.out.println("**********************************************************************");
         System.out.println("*                                                                    ");
-        System.out.println("*                         最小生成树模拟程序                           ");
-        System.out.println("*                                                                    ");
-        System.out.println("*                                                                    ");
+        System.out.println("*                最小生成树模拟程序                           ");
         System.out.println("*                                                                    ");
         System.out.println("*       1、普里姆（Prim）算法构造最小生成树                              ");
-        System.out.println("*       2、克鲁斯卡尔（Kruscal）算法构造最小生成树                        ");
+        System.out.println("*       2、克鲁斯卡尔（Kruskal）算法构造最小生成树                        ");
         System.out.println("*                                                                    ");
         System.out.println("**********************************************************************");
 
@@ -169,7 +177,7 @@ public class MSTSimulator {
 
         System.out.println("请选择算法：");
         System.out.println("1. 普里姆（Prim）算法");
-        System.out.println("2. 克鲁斯卡尔（Kruscal）算法");
+        System.out.println("2. 克鲁斯卡尔（Kruskal）算法");
         int choice = scanner.nextInt();
 
         if (choice == 1) {
@@ -186,7 +194,8 @@ public class MSTSimulator {
     }
 }
 
-//   最小生成树在 无向有权图  图形不是唯一的
+//   最小生成树在无向有权图中图形不是唯一的
+//   Prim算法适合用于稠密图  Kruskal算法更适合用于稀疏图
 
 /*
         (0)
@@ -202,5 +211,4 @@ public class MSTSimulator {
        2   3
         \ /
         (5)
-
  */
