@@ -1,3 +1,5 @@
+package demo1;
+
 public class MaxSubarraySum {
 
     public static int maxSubarraySum(int[] arr) {
