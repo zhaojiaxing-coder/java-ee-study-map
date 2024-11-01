@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Test2 {
+
     public static void main(String[] args) {
         /*
          1. 已知带头结点的动态单链表 L 中的结点是按整数值递增排序的，试写一算法将值为 x
