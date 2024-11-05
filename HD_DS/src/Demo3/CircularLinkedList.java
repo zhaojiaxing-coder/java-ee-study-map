@@ -28,11 +28,13 @@ public class CircularLinkedList {
         }
 
         // cur.next == s, 此时 cur 是 s 的前驱节点，执行删除操作
-        prev.next = s; // 跳过 cur，prev 的 next 指向 s
+        if (prev != null) {
+            prev.next = s; // 跳过 cur，prev 的 next 指向 s
+        }
 
-        // 如果 s 的前驱是自己，即只有两个节点的情况
+        // 如果只有两个节点的情况
         if (cur == s) {
-            prev.next = s.next; // 更新为跳过 s 前驱的下一个节点
+            s.next = s; // 更新链表为只包含 s 自己的循环链表
         }
 
         return s; // 返回指向当前节点 s
@@ -87,7 +89,6 @@ public class CircularLinkedList {
         System.out.println("未找到目标值 " + target);
         return s; // 如果没找到目标值，返回原链表
     }
-
 
     public static void main(String[] args) {
         // 初始化链表
