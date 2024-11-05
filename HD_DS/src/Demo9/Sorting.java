@@ -2,7 +2,6 @@ package Demo9;
 
 // 排序类，包含快速排序和归并排序的实现
 public class Sorting {
-
     /**
      * 快速排序主方法
      *
@@ -31,6 +30,7 @@ public class Sorting {
      * @param movements   移动次数计数
      * @return 基准元素的位置
      */
+
     private static int partition(int[] array, int low, int high, int[] comparisons, int[] movements) {
         int pivot = array[low]; // 将第一个元素作为基准
         int start = low;
