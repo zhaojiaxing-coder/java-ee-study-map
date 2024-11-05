@@ -2,6 +2,7 @@ package demo1;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Scanner;
 
 public class ModeInMultiset {
 
@@ -51,9 +52,27 @@ public class ModeInMultiset {
         return new ModeResult(mode, maxCount);
     }
 
+//    1 2 2 7 2 7 5
     public static void main(String[] args) {
-        int[] arr = {1, 2, 2, 7, 2, 7, 5};
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("请输入元素个数: ");
+        int n = scanner.nextInt();
+
+        int[] arr = new int[n];
+        System.out.println("请输入元素（用空格分隔）:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = scanner.nextInt();
+        }
+
         ModeResult result = findMode(arr);
-        System.out.println("众数: " + result.mode + ", 重数: " + result.count); // 输出 众数: 2, 重数: 3
+
+        if (result.count > 1) {
+            System.out.println("众数: " + result.mode + ", 重数: " + result.count);
+        } else {
+            System.out.println("没有众数（所有元素出现次数相同）。");
+        }
+
+        scanner.close(); // 关闭Scanner
     }
 }
