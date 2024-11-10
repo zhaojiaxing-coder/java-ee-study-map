@@ -72,6 +72,7 @@ class Graph {
     void kruskalMST() {
         int edgeCount = 0;
         Edge[] edges = new Edge[(vertices * (vertices - 1)) / 2]; // 使用一维数组存储边
+
         for (int i = 0; i < vertices; i++) {
             for (int j = i + 1; j < vertices; j++) {
                 if (adjMatrix[i][j] != Integer.MAX_VALUE) {
@@ -82,17 +83,17 @@ class Graph {
 
         Arrays.sort(edges, 0, edgeCount, Comparator.comparingInt(e -> e.weight));
 
-        UnionFind uf = new UnionFind(vertices);
+        UnionFind unionFind = new UnionFind(vertices);
         int totalWeight = 0;
         List<Edge> mstEdges = new ArrayList<>();
         System.out.println("Kruskal算法的最小生成树边：");
 
         for (int i = 0; i < edgeCount; i++) {
             Edge edge = edges[i];
-            if (!uf.isSameSet(edge.src, edge.dest)) {   // 避免构成环路
+            if (!unionFind.isSameSet(edge.src, edge.dest)) {   // 避免构成环路
                 System.out.println("边: " + edge.src + " - " + edge.dest + " (权重: " + edge.weight + ")");
                 totalWeight += edge.weight;
-                uf.union(edge.src, edge.dest);
+                unionFind.union(edge.src, edge.dest);
                 mstEdges.add(edge);
             }
         }
