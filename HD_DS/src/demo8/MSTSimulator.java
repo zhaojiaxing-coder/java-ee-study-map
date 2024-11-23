@@ -176,6 +176,7 @@ public class MSTSimulator {
         graph.addEdge(3, 5, 2);
         graph.addEdge(4, 5, 3);
 
+
         System.out.println("请选择算法：");
         System.out.println("1. 普里姆（Prim）算法");
         System.out.println("2. 克鲁斯卡尔（Kruskal）算法");
