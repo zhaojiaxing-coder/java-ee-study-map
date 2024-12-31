@@ -35,7 +35,8 @@ public class MergeSort {
         int k = 0; // temp数组的下标
 
         int s1 = start;
-        int e1 = mid;
+        int e1 = mid ;
+
         int s2 = mid + 1;
         int e2 = end;
 
@@ -60,9 +61,7 @@ public class MergeSort {
         }
 
         // 将合并后的临时数组复制回原数组的对应位置
-        for (int i = 0; i < temp.length; i++) {
-            array[start + i] = temp[i];
-        }
+        System.arraycopy(temp, 0, array, start, temp.length);
 
     }
 

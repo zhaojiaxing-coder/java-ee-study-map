@@ -97,7 +97,7 @@ public  class BinaryTree {
         if (root == null) {
             return list;
         }
-        list.add((int) root.val);
+        list.add root.val);
         List<Integer> leftTree = preorderTraversal(root.left);
         list.addAll(leftTree);
         List<Integer> rightTree = preorderTraversal(root.right);

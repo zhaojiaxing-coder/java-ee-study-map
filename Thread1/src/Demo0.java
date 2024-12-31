@@ -25,7 +25,9 @@ public class Demo0 {
             }
             System.out.println("a");
         });
-        ta.start();tb.start();tc.start();
+        ta.start();
+        tb.start();
+        tc.start();
 //        不会造成死锁  因为此代码是一个单向的等待链（ta 等待 tb，tb 等待 tc)
     }
 }
