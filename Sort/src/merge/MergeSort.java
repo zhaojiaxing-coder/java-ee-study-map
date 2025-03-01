@@ -13,12 +13,14 @@ import java.util.Arrays;
 public class MergeSort {
     public static void mergeSort(int[] array){
         mergeSort(array,0, array.length - 1);
+        Arrays.sort(array);
     }
 
     private static void mergeSort(int[] array,int start,int end){
         if (start >= end){
             return ;
         }
+
 
         int mid = start + ((end - start) >> 1);
 

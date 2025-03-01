@@ -73,6 +73,6 @@ public class ModeInMultiset {
             System.out.println("没有众数（所有元素出现次数相同）。");
         }
 
-        scanner.close(); // 关闭Scanner
+        scanner.close();
     }
 }
