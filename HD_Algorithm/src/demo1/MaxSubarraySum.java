@@ -26,7 +26,7 @@ public class MaxSubarraySum {
             System.out.println("数组中所有元素均为负数，最大子段和为0。");
         }
 
-        scanner.close(); // 关闭Scanner
+        scanner.close();
     }
 
     public static Result maxSubarraySum(int[] arr) {
@@ -81,8 +81,8 @@ public class MaxSubarraySum {
         return new Result(leftMax + rightMax, startIndex, endIndex);
     }
 
-    // 存储最大子段和及起始、终止下标的类
-    static class Result {
+
+    public static class Result {
         int maxSum;
         int startIndex;
         int endIndex;
