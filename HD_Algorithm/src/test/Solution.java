@@ -74,4 +74,17 @@ public class  Solution{
         ListNode next;
         ListNode(int x) { val = x; }
     }
+
+    public int max(int[] arr){
+            return MaxR(arr,0,arr.length-1);
+    }
+    public int MaxR(int[] arr,int L,int R){
+            if(L==R){
+                    return arr[L];
+            }
+            int mid = L + (R-L)/2;
+            int leftMax = MaxR(arr,L,mid);
+            int rightMax = MaxR(arr,mid+1,R);
+            return Math.max(leftMax,rightMax);
+    }
 }
