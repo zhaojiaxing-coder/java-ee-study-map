@@ -85,25 +85,6 @@ public  class BinaryTree {
         System.out.print(root.val + " ");
     }
 
-    /*
-     * @param root:
-     * @return java.util.List<java.lang.Integer>
-     * @author: ZJX
-     * @description: 将前序遍历的结果存储在 List里面
-     * @date: 2024/7/23 23:56
-     */
-    public List<Integer> preorderTraversal(TreeNode root) {
-        LinkedList<Integer> list = new LinkedList<>();
-        if (root == null) {
-            return list;
-        }
-        list.add root.val);
-        List<Integer> leftTree = preorderTraversal(root.left);
-        list.addAll(leftTree);
-        List<Integer> rightTree = preorderTraversal(root.right);
-        list.addAll(rightTree);
-        return list;
-    }
 
     // 获取树中节点的个数
     int size(TreeNode root) {
@@ -657,14 +638,25 @@ public  class BinaryTree {
         return result;
     }
 
+    public static TreeNode invertTree(TreeNode root) {
+        if(root == null){
+            return root;
+        }
+        TreeNode temp = root.left;
+        root.left = invertTree(root.right);
+        root.right = invertTree(temp);
+
+        return root;
+    }
+
     public static void main(String[] args) {
         TreeNode root = new TreeNode('A');
         root.left = new TreeNode('B');
         root.right = new TreeNode('C');
-        root.left.right = new TreeNode('D');
+        root.left.left = new TreeNode('D');
+        root.right.right = new TreeNode('G');
 
-        // 调用tree2str方法并输出结果
-        String result = tree2str(root);
-        System.out.println(result); // 期望输出 "A(B()(D))(C)"
+        TreeNode invertedRoot = invertTree(root);
+        System.out.println(tree2str(invertedRoot));
     }
 }
