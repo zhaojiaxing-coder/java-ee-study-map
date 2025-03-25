@@ -14,7 +14,7 @@ public class SingleLinkedList {
 
     }
 
-// 1.  任意位置插入节点
+// 1.  任意位置有顺序插入节点
     public void insert(int x){
         ListNode newNode = new ListNode(x);
 //        链表为空 或 新节点值小于头节点的值,直接插入到头部
@@ -37,7 +37,7 @@ public class SingleLinkedList {
     }
 
 //    1 -> 2 -> 3 -> 4
-    //       2.  设计一算法，逆置带头结点的动态链表 L
+    //       2.  设计一算法`，逆置带头结点的动态链表`
     public ListNode reverseList(ListNode head){
         if (head == null || head.next == null) {
             return head;
