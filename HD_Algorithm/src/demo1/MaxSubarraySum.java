@@ -33,6 +33,7 @@ public class MaxSubarraySum {
     }
 
     // 分治法求最大子段和，O(nlogn)
+    @SuppressWarnings("ClassEscapesDefinedScope")
     public static Result findMaxSubarraySum(int[] arr, int left, int right) {
         if (left == right) {
             int sum = Math.max(0, arr[left]);
