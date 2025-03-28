@@ -54,6 +54,7 @@ public class MajorityElement {
         } else {
             return new Result(rightResult.number, rightCount);
         }
+
     }
 
     private static int countOccurrences(int[] arr, int target, int left, int right) {
