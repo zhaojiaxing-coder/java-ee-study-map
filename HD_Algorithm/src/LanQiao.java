@@ -1,3 +1,4 @@
+import java.util.Arrays;
 import java.util.Scanner;
 
 /**
@@ -19,12 +20,34 @@ public class LanQiao {
         scan.close();
     }
 
-    private static boolean runNian(int n) {
-        if((n % 400 == 0)||(n % 4 == 0 && n % 100 != 0)){
-            return true;
+    public boolean lemonadeChange(int[] bills) {
+        if(bills[0] == 10 || bills[0] == 20){
+            return false;
         }
-        return false;
+        int five = 1;
+        int ten = 0;
+        for (int bill : bills){
+            if (bill == 5){
+                five++;
+                continue;
+            } else if (bill == 10) {
+                if (five == 0){
+                    return false;
+                }
+                five--;
+                ten++;
+            } else {
+                if(five > 0 && ten > 0){
+                    five--;
+                    ten--;
+                } else if (five >= 3) {
+                    five-=3;
+                } else return false;
+            }
+        }
+        return true;
     }
+
 
 
 }

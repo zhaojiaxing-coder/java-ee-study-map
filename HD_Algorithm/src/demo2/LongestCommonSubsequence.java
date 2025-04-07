@@ -37,9 +37,8 @@ public class LongestCommonSubsequence {
         for (int i = 1; i <= m; i++) {
             for (int j = 1; j <= n; j++) {
                 if (X.charAt(i - 1) == Y.charAt(j - 1)) {
-                    table[i][j] = table[i - 1][j - 1] + X.charAt(i - 1);  // 加当前字符
+                    table[i][j] = table[i - 1][j - 1] + X.charAt(i - 1);
                 } else {
-                    // 取上面或左边较长的那个
                     table[i][j] = table[i - 1][j].length() > table[i][j - 1].length()
                             ? table[i - 1][j] : table[i][j - 1];
                 }

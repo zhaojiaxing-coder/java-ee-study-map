@@ -26,7 +26,7 @@ public class MaxSubarraySum {
         int n = arr.length;
         int[] dp = new int[n];
         dp[0] = arr[0];
-        int maxSum = dp[0];  // 全局最大子段和
+        int maxSum = dp[0];
         int start = 0;  // 起始下标
         int end = 0;    // 终止下标
         int tempStart = 0;  // 临时起始下标
@@ -34,7 +34,7 @@ public class MaxSubarraySum {
 
         for (int i = 1; i < n; i++) {
             dp[i] = Math.max(arr[i], dp[i - 1] + arr[i]);
-            if (dp[i] == arr[i]) {  // 如果选择重新开始，更新起点
+            if (dp[i] == arr[i]) {
                 tempStart = i;
             }
 
