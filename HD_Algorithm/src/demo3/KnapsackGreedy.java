@@ -27,24 +27,24 @@ public class KnapsackGreedy {
         // 按单位重量价值降序排序
         Arrays.sort(items, (a, b) -> Double.compare(b.valuePerWeight, a.valuePerWeight));
         
-        double totalValue = 0;
+        double sum = 0;
         int remainingCapacity = capacity;
         double[] fractions = new double[n];
         
-        // 贪心选择
+        // 贪心
         for (int i = 0; i < n; i++) {
             if (remainingCapacity >= items[i].weight) {
                 fractions[i] = 1.0;
-                totalValue += items[i].value;
+                sum += items[i].value;
                 remainingCapacity -= items[i].weight;
             } else {
                 fractions[i] = (double)remainingCapacity / items[i].weight;
-                totalValue += items[i].value * fractions[i];
+                sum += items[i].value * fractions[i];
                 break;
             }
         }
         
-        // 输出结果
+
         System.out.println("背包问题解决方案：");
         System.out.println("物品\t重量\t价值\t装入比例");
         for (int i = 0; i < n; i++) {
@@ -53,7 +53,7 @@ public class KnapsackGreedy {
                     i+1, items[i].weight, items[i].value, fractions[i]);
             }
         }
-        System.out.printf("总价值: %.2f%n", totalValue);
+        System.out.printf("总价值: %.2f%n", sum);
     }
 
     public static void main(String[] args) {

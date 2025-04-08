@@ -28,4 +28,6 @@ public class Test {
 
         thread1.start();
     }
+
+    Thread t3 = new Thread(() -> System.out.println("使⽤匿名类创建 Thread ⼦类对"));
 }
