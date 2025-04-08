@@ -1,73 +1,43 @@
 package demo3;
 
-import java.util.*;
-
-class Activity {
-    int index;
-    int start;
-    int end;
-    
-    public Activity(int index, int start, int end) {
-        this.index = index;
-        this.start = start;
-        this.end = end;
-    }
-}
+import java.util.ArrayList;
+import java.util.Scanner;
 
 public class ActivitySelection {
-    public static void solveActivitySelection(int[] startTimes, int[] endTimes) {
-        int n = startTimes.length;
-        List<Activity> activities = new ArrayList<>();
-        
-        // 创建活动列表
-        for (int i = 0; i < n; i++) {
-            activities.add(new Activity(i + 1, startTimes[i], endTimes[i]));
-        }
-        
-        // 按结束时间排序（题目假设已排序，这里仅为完整性保留）
-        activities.sort(Comparator.comparingInt(a -> a.end));
-        
-        List<Activity> selected = new ArrayList<>();
-        selected.add(activities.get(0));  // 第一个活动总是被选中
-        int lastEndTime = activities.get(0).end;
-        
-        // 贪心选择
-        for (int i = 1; i < n; i++) {
-            if (activities.get(i).start >= lastEndTime) {
-                selected.add(activities.get(i));
-                lastEndTime = activities.get(i).end;
-            }
-        }
-        
-        // 输出结果
-        System.out.println("活动安排解决方案：");
-        System.out.println("活动编号\t开始时间\t结束时间");
-        for (Activity act : selected) {
-            System.out.printf("%d\t\t%d\t\t%d%n", act.index, act.start, act.end);
-        }
-        System.out.println("总活动数: " + selected.size());
-    }
-
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        
-        System.out.print("请输入活动数量: ");
+        System.out.print("请输入活动数量 n: ");
         int n = scanner.nextInt();
-        
+
         int[] startTimes = new int[n];
         int[] endTimes = new int[n];
-        
-        System.out.println("请依次输入每个活动的开始时间:");
+
         for (int i = 0; i < n; i++) {
+            System.out.println("活动 " + (i + 1) + ":");
+            System.out.print("请输入活动 " + (i + 1) + " 的开始时间: ");
             startTimes[i] = scanner.nextInt();
-        }
-        
-        System.out.println("请依次输入每个活动的结束时间:");
-        for (int i = 0; i < n; i++) {
+            System.out.print("请输入活动 " + (i + 1) + " 的结束时间: ");
             endTimes[i] = scanner.nextInt();
         }
-        
-        solveActivitySelection(startTimes, endTimes);
+
+        ArrayList<Integer> selected = new ArrayList<>();
+        selected.add(0);
+        int lastEndTime = endTimes[0];
+
+        for (int i = 1; i < n; i++) {
+            if (startTimes[i] >= lastEndTime) {
+                selected.add(i);
+                lastEndTime = endTimes[i];
+            }
+        }
+
+        System.out.println("\n被选中的活动安排如下：");
+        System.out.println("活动号\t开始时间\t结束时间");
+        System.out.println("------------------------------");
+
+        for (int i : selected) {
+            System.out.printf("%d\t\t%d\t\t%d%n",(i + 1), startTimes[i], endTimes[i]);
+        }
         scanner.close();
     }
 }
