@@ -4,8 +4,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Scanner;
+
 /*
-        课程选择系统  优先满足修满本学期学分 再考虑课程优先级问题  利用贪心策略
+        学生选课系统  优先满足修满本学期学分 再考虑课程优先级  利用贪心策略
  */
 
 public class CourseSchedulerAdvanced {
