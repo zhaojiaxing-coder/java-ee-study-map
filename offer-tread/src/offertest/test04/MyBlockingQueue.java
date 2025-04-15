@@ -51,7 +51,5 @@ public class MyBlockingQueue {
 
 
 
-    public static void main(String[] args) {
-        ThreadPoolExecutor
-    }
+
 }
