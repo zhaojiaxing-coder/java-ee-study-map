@@ -88,7 +88,6 @@ public class SingleSourceShortestPath {
     }
 
     public static void main(String[] args) {
-        // 示例图：邻接矩阵
         int n = 5; // 5个顶点
         int[][] c = {
             {0, 10, Integer.MAX_VALUE, 30, 100},
