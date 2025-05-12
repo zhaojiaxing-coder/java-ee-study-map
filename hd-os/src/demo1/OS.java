@@ -80,12 +80,33 @@ public class OS {
      */
     private void creat() {
         System.out.println("请输入新进程的名字与大小(空格隔开)：");
-        PCB pcb = new PCB(scanner.next(), scanner.nextInt());
-        if (memory.add(pcb)) { // 分配内存成功
-            readyQueue.offer(pcb); // 加入就绪队列
-            if (runningQueue.isEmpty()) { // 如果执行队列为空
-                runningQueue.offer(readyQueue.remove()); // 从就绪队列取进程执行
+        String processId = scanner.next();
+        int memorySize;
+        try {
+            memorySize = scanner.nextInt();
+            if (memorySize <= 0) {
+                System.out.println("错误：内存大小必须为正数！");
+                return;
             }
+        } catch (Exception e) {
+            System.out.println("错误：请输入有效的内存大小（整数）！");
+            scanner.nextLine(); // 清除无效输入
+            return;
+        }
+
+        PCB pcb = new PCB(processId, memorySize);
+        if (memory.add(pcb)) { // 分配内存成功
+            System.out.println("进程 " + pcb.getId() +
+                    " 创建成功，基地址=" + pcb.getBaseAddr() +
+                    ", 内存大小=" + pcb.getLength());
+            readyQueue.offer(pcb); // 加入就绪队列
+            if (runningQueue.isEmpty() && !readyQueue.isEmpty()) {
+                PCB nextPCB = readyQueue.remove();
+                runningQueue.offer(nextPCB);
+                System.out.println("进程 " + nextPCB.getId() + " 已进入执行队列");
+            }
+        } else {
+            System.out.println("进程 " + pcb.getId() + " 创建失败：内存不足！");
         }
     }
 
