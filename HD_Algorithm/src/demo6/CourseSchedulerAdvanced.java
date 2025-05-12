@@ -14,16 +14,18 @@ public class CourseSchedulerAdvanced {
         String name;
         int startTime;
         int endTime;
-        int credits; // 学分
-        int difficulty; // 难度（1-5）
+        int credits;
+        int difficulty;
         double priority; // 优先级 = (学分 * 10) / (难度 * 时间)
+        ArrayList<String> prerequisites; // 课程的前置课程
 
-        Course(String name, int startTime, int endTime, int credits, int difficulty) {
+        Course(String name, int startTime, int endTime, int credits, int difficulty, ArrayList<String> prerequisites) {
             this.name = name;
             this.startTime = startTime;
             this.endTime = endTime;
             this.credits = credits;
             this.difficulty = difficulty;
+            this.prerequisites = prerequisites;
             this.priority = (double) (credits * 10) / (difficulty * (endTime - startTime));
         }
     }
@@ -45,6 +47,23 @@ public class CourseSchedulerAdvanced {
             total += c.credits;
         }
         return total;
+    }
+
+    // 判断是否可以选这门课程（前置课程判断）
+    private static boolean canTakeCourse(ArrayList<Course> schedule, Course newCourse) {
+        for (String prereq : newCourse.prerequisites) {
+            boolean prerequisiteMet = false;
+            for (Course c : schedule) {
+                if (c.name.equals(prereq)) {
+                    prerequisiteMet = true;
+                    break;
+                }
+            }
+            if (!prerequisiteMet) {
+                return false; // 如果前置课程没有修读，则不能选该课程
+            }
+        }
+        return true;
     }
 
     public static void main(String[] args) {
@@ -79,19 +98,26 @@ public class CourseSchedulerAdvanced {
             System.out.print("难度 (1-5): ");
             int difficulty = scanner.nextInt();
             scanner.nextLine();
-            courses[i] = new Course(name, start, end, credits, difficulty);
+
+            System.out.print("请输入该课程的前置课程名称（若无，请输入'none'）：");
+            String prereqInput = scanner.nextLine();
+            ArrayList<String> prerequisites = new ArrayList<>();
+            if (!prereqInput.equalsIgnoreCase("none")) {
+                prerequisites.add(prereqInput);
+            }
+
+            courses[i] = new Course(name, start, end, credits, difficulty, prerequisites);
         }
 
         // 按结束时间排序
         Arrays.sort(courses, Comparator.comparingInt(c -> c.endTime));
 
-        // 第一阶段：贪心选择满足学分
         ArrayList<Course> schedule = new ArrayList<>();
         int lastEndTime = 0; // 从最早时间开始
         int totalCredits = 0;
 
         for (Course current : courses) {
-            if (current.startTime >= lastEndTime) {
+            if (current.startTime >= lastEndTime && canTakeCourse(schedule, current)) {
                 schedule.add(current);
                 lastEndTime = current.endTime;
                 totalCredits += current.credits;
@@ -104,7 +130,7 @@ public class CourseSchedulerAdvanced {
             System.out.println("警告：第一阶段未达到目标学分，将尝试优化调整。");
         }
 
-        // 第二阶段：优化优先级（允许多课程替换）
+        // 第二阶段：优化优先级
         Arrays.sort(courses, Comparator.comparingDouble(c -> -c.priority)); // 按优先级降序
         for (Course current : courses) {
             if (!schedule.contains(current)) {
@@ -116,13 +142,14 @@ public class CourseSchedulerAdvanced {
                     Course existing = tempSchedule.get(j);
                     if (existing.endTime > current.startTime && // 时间冲突
                             existing.startTime < current.endTime &&
-                            current.priority > existing.priority) { // 优先级更高
+                            current.priority > existing.priority && // 优先级更高
+                            canTakeCourse(tempSchedule, current)) { // 前置课程要求满足
                         tempCredits -= existing.credits;
                         tempSchedule.remove(j);
                     }
                 }
 
-                // 如果学分仍达标且时间兼容，加入新课程
+                // 学分仍达标且时间兼容，加入新课程
                 if (tempCredits + current.credits >= targetCredits && isCompatible(tempSchedule, current)) {
                     tempSchedule.add(current);
                     schedule = tempSchedule;
