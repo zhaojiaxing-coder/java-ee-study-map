@@ -38,6 +38,7 @@ public class BankerTestCase {
             }
         }
 
+
         // 2. 打印当前状态
         printState();
 
