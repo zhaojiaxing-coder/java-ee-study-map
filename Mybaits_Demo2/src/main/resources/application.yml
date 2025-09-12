@@ -1,0 +1,14 @@
+#?????
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/mybatis_test?characterEncoding=utf8&useSSL=false
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+mybatis:
+  configuration: # ???? MyBatis??
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true  #????????
+
+    # ?? mybatis xml ??????? resources/mapper ?????? xml ??
+  mapper-locations: classpath:mybatis/*.xml
