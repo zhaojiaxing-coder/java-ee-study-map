@@ -9,8 +9,8 @@ import java.util.zip.CRC32;
 public class ARQServer {
     // 随机模拟参数（可用命令行覆盖）
     private static double DATA_CORRUPT_PROB = 0.0; // 数据帧损坏概率
-    private static double DATA_LOSS_PROB    = 0.0; // 数据帧丢失概率（等价：收到但选择“丢弃不处理也不回ACK”）
-    private static double ACK_LOSS_PROB     = 0.0; // ACK 丢失概率
+    private static double DATA_LOSS_PROB = 0.0; // 数据帧丢失概率（等价：收到但选择“丢弃不处理也不回ACK”）
+    private static double ACK_LOSS_PROB = 0.0; // ACK 丢失概率
 
     private static final String DELIM = "\\|";     // 解析用
     private static final String DELIM_RAW = "|";   // 拼接用
@@ -21,8 +21,8 @@ public class ARQServer {
         int port = 6000;
         if (args.length >= 1) port = Integer.parseInt(args[0]);
         if (args.length >= 2) DATA_CORRUPT_PROB = Double.parseDouble(args[1]);
-        if (args.length >= 3) DATA_LOSS_PROB    = Double.parseDouble(args[2]);
-        if (args.length >= 4) ACK_LOSS_PROB     = Double.parseDouble(args[3]);
+        if (args.length >= 3) DATA_LOSS_PROB = Double.parseDouble(args[2]);
+        if (args.length >= 4) ACK_LOSS_PROB = Double.parseDouble(args[3]);
 
         System.out.printf("[Server] Listen=%d  corrupt=%.2f  loss=%.2f  ackLoss=%.2f%n",
                 port, DATA_CORRUPT_PROB, DATA_LOSS_PROB, ACK_LOSS_PROB);
@@ -120,7 +120,7 @@ public class ARQServer {
     // 与客户端一致的 CRC 计算：seq(1字节) + payload(UTF-8字节)
     private static long computeCRC(int seq, String payload) {
         CRC32 c = new CRC32();
-        c.update((byte)(seq & 0xFF));
+        c.update((byte) (seq & 0xFF));
         if (payload != null) c.update(payload.getBytes(StandardCharsets.UTF_8));
         return c.getValue();
     }

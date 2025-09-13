@@ -82,7 +82,7 @@ public class ARQClient {
     // 与服务器一致的 CRC 计算：seq(1字节) + payload(UTF-8字节)
     private static long computeCRC(int seq, String payload) {
         CRC32 c = new CRC32();
-        c.update((byte)(seq & 0xFF));
+        c.update((byte) (seq & 0xFF));
         if (payload != null) c.update(payload.getBytes(StandardCharsets.UTF_8));
         return c.getValue();
     }
