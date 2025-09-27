@@ -24,7 +24,7 @@ public class Server {
 
                 // 判断是否退出
                 if ("-1".equals(inputLine.trim())) {
-                    out.println("bye");
+                    out.println("Bye");
                     break;
                 }
 
