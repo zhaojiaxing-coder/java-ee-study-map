@@ -21,14 +21,12 @@ public class Client {
                 String message = scanner.nextLine();
                 out.println(message);
 
-                // 如果是退出命令
                 if ("-1".equals(message.trim())) {
                     String byeMsg = in.readLine();
                     System.out.println("服务器返回: " + byeMsg);
                     break;
                 }
 
-                // 接收服务器返回的大写结果
                 String response = in.readLine();
                 System.out.println("服务器返回: " + response);
             }
