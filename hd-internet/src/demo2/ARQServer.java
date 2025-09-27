@@ -13,7 +13,6 @@ public class ARQServer {
     private static double ACK_LOSS_PROB = 0.0; // ACK 丢失概率
 
     private static final String DELIM = "\\|";     // 解析用
-    private static final String DELIM_RAW = "|";   // 拼接用
 
     private static final Random R = new Random(42);
 
