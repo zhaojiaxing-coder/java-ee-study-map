@@ -37,25 +37,17 @@ public class T {
 
 
     public static void main(String[] args) {
-        int [] nums = {-1, -7, -4, -9, -2, -5};
-        Arrays.sort(nums);
-        for (int num : nums) {
-            System.out.print(num);
+        Integer[][] arr1 = new Integer[2][2];
+        arr1[0][0] = 4;
+        arr1[0][1] = 3;
+        arr1[1][0] = 2;
+        arr1[1][1] = 4;
+        for (Integer[] row : arr1) {
+            Arrays.sort(row, (a, b) -> b - a);
         }
-        T t = new T();
-        System.out.println(t.wiggleMaxLength(nums));
-
-        int[][] arr = {
-                {3, 5},
-                {1, 4},
-                {2, 7}
-        };
-
-        // 按每行的第 0 个元素升序排序
-        Arrays.sort(arr, (a, b) -> Integer.compare(a[0], b[0]));
-
-        System.out.println(Arrays.deepToString(arr));
-        // 输出 [[1, 4, 9], [2, 7, 8], [3, 5, 6]]
+        for (Integer[] a : arr1) {
+            System.out.print(Arrays.toString(a));
+        }
     }
 }
 
