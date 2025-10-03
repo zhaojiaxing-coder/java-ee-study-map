@@ -35,19 +35,48 @@ public class T {
         return up || down;
     }
 
+    public int candy(int[] ratings) {
+        if (ratings == null || ratings.length == 0) {
+            return 0;
+        }
+
+        int n = ratings.length;
+        int[] candies = new int[n];
+
+        // 每个学生至少一个糖果
+        Arrays.fill(candies, 1);
+
+        // 从左到右遍历
+        for (int i = 1; i < n; i++) {
+            if (ratings[i] > ratings[i - 1]) {
+                candies[i] = candies[i - 1] + 1;
+            }
+        }
+
+        // 从右到左遍历
+        for (int i = n - 2; i >= 0; i--) {
+            if (ratings[i] > ratings[i + 1]) {
+                candies[i] = Math.max(candies[i], candies[i + 1] + 1);
+            }
+        }
+
+        // 计算总糖果数
+        int totalCandies = 0;
+        for (int candy : candies) {
+            totalCandies += candy;
+        }
+
+        return totalCandies;
+    }
+
+
 
     public static void main(String[] args) {
-        Integer[][] arr1 = new Integer[2][2];
-        arr1[0][0] = 4;
-        arr1[0][1] = 3;
-        arr1[1][0] = 2;
-        arr1[1][1] = 4;
-        for (Integer[] row : arr1) {
-            Arrays.sort(row, (a, b) -> b - a);
-        }
-        for (Integer[] a : arr1) {
-            System.out.print(Arrays.toString(a));
-        }
+        int [] nums = {1, 0, 2, 1, 3};
+        Arrays.stream(nums).sum();
+        T t = new T();
+        System.out.println(t.candy(nums));
+
     }
 }
 
