@@ -69,14 +69,89 @@ public class T {
         return totalCandies;
     }
 
+    public String reorganizeString(String s) {
+        int n = s.length();
+        int[] count = new int[26]; // 统计每个字母出现的次数（a-z）
+
+        // 1. 统计频率
+        for (char c : s.toCharArray()) {
+            count[c - 'a']++;
+        }
+
+        // 2. 找出出现次数最多的字符
+        int maxCount = 0, letter = 0;
+        for (int i = 0; i < 26; i++) {
+            if (count[i] > maxCount) {
+                maxCount = count[i];
+                letter = i; // 记录下标（字母）
+            }
+        }
+
+        // 3. 如果某个字符出现次数 > (n+1)/2，就无法排开 → 返回空
+        // 例如：s = "aaaab"，a 出现 4 次，长度=5，(5+1)/2=3 → 4 > 3 → 不可能
+        if (maxCount > (n + 1) / 2)
+            return "";
+
+        char[] res = new char[n]; // 存结果
+        int idx = 0; // 用来填字符的位置
+
+        // 4. 先放置出现次数最多的那个字符，放在偶数下标(0,2,4,...)上
+        //    这样能最大限度拉开它们之间的间隔
+        while (count[letter] > 0) {
+            res[idx] = (char) (letter + 'a'); // 把字母放入结果
+            idx += 2; // 每次往后跳2个位置
+            count[letter]--; // 用掉一个
+        }
+
+        // 5. 再放剩余的字符
+        for (int i = 0; i < 26; i++) {
+            while (count[i] > 0) {
+                // 如果偶数位置填满了，就换到奇数位置(1,3,5,...)
+                if (idx >= n)
+                    idx = 1;
+                res[idx] = (char) (i + 'a');
+                idx += 2;
+                count[i]--;
+            }
+        }
+
+        // 6. 返回结果
+        return new String(res);
+    }
+
+    /**
+     * 给定一个整数数组 nums ，找到一个具有最大和的连续子数组（子数组最少包含一个元素），返回其有最大和的数组
+     * 力扣 53 变种题
+     * @param nums 输入的数组
+     * @return 返回最大和的数组
+     */
+    public int[] maxSubArray(int[] nums) {
+        int n = nums.length;
+        int[] dp = new int[n];
+        dp[0] = nums[0];
+        int maxSum = dp[0];
+        int start = 0, end = 0, tempStart = 0;
+        for (int i = 1; i < n; i++) {
+            if (dp[i - 1] + nums[i] > nums[i]) {
+                dp[i] = dp[i - 1] + nums[i];
+            } else {
+                dp[i] = nums[i];
+                tempStart = i;
+            }
+            if (dp[i] > maxSum) {
+                maxSum = dp[i];
+                start = tempStart;
+                end = i;
+            }
+        }
+        return Arrays.copyOfRange(nums, start, end + 1);
+    }
 
 
     public static void main(String[] args) {
-        int [] nums = {1, 0, 2, 1, 3};
-        Arrays.stream(nums).sum();
         T t = new T();
-        System.out.println(t.candy(nums));
-
+        int[] nums = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+        System.out.println(Arrays.toString(t.maxSubArray(nums)));
     }
 }
 
