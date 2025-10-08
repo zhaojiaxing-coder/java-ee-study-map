@@ -122,6 +122,7 @@ public class T {
     /**
      * 给定一个整数数组 nums ，找到一个具有最大和的连续子数组（子数组最少包含一个元素），返回其有最大和的数组
      * 力扣 53 变种题
+     *
      * @param nums 输入的数组
      * @return 返回最大和的数组
      */
@@ -146,6 +147,116 @@ public class T {
         }
         return Arrays.copyOfRange(nums, start, end + 1);
     }
+
+    public int maxProduct(int[] nums) {
+        int n = nums.length;
+        if (n == 1) return nums[0];
+        int max = nums[0];
+        int min = nums[0];
+        int ret = nums[0];
+        for (int i = 1; i < n; i++) {
+            int preMax = max;
+            int preMin = min;
+            max = Math.max(nums[i], Math.max(preMax * nums[i], preMin * nums[i]));
+            min = Math.min(nums[i], Math.min(preMax * nums[i], preMin * nums[i]));
+            ret = Math.max(ret, max);
+        }
+        return ret;
+    }
+
+    /**
+     * 解密
+     *
+     * @param s 字符串
+     * @return 方法次数
+     */
+    public int numDecodings(String s) {
+        int n = s.length();
+        int[] dp = new int[n + 1];
+        dp[0] = 1;
+        dp[1] = s.charAt(0) == '0' ? 0 : 1;
+        for (int i = 2; i <= n; i++) {
+            char c1 = s.charAt(i - 1);
+            char c2 = s.charAt(i - 2);
+            if (c1 != '0') {
+                dp[i] += dp[i - 1];
+            }
+            if (c2 == '1' || (c2 == '2' && c1 <= '6')) {
+                dp[i] += dp[i - 2];
+            }
+        }
+        return dp[n];
+    }
+
+    /**
+     * 力扣 按摩师
+     *
+     * @param nums
+     * @return
+     */
+    public int massage(int[] nums) {
+        int n = nums.length;
+        if (n == 1) return nums[0];
+        int[] dp = new int[n + 1];
+        dp[0] = 0;
+        dp[1] = nums[0];
+        for (int i = 2; i <= n; i++) {
+            dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i - 1]);
+        }
+        return dp[n];
+    }
+
+    /**
+     * 力扣 740
+     *
+     * @param nums
+     * @return
+     */
+    public int deleteAndEarn(int[] nums) {
+        int max = 0;
+        for (int n : nums) {
+            max = Math.max(n, max);
+        }
+        int[] point = new int[max + 1];
+        for (int num : nums) {
+            point[num] += num;
+        }
+        int[] dp = new int[max + 1];
+        dp[0] = 0;
+        dp[1] = point[1];
+        for (int i = 2; i <= max; i++) {
+            dp[i] = Math.max(dp[i - 1], dp[i - 2] + point[i]);
+        }
+        return dp[max];
+    }
+
+    /**
+     * 01 背包
+     *
+     * @param nums
+     * @return
+     */
+    public boolean canPartition(int[] nums) {
+        int total = Arrays.stream(nums).sum();
+        if (total % 2 == 1) return false;
+        int target = total / 2;
+
+        // 检查是否有元素大于目标值
+        for (int num : nums) {
+            if (num > target) {
+                return false;
+            }
+        }
+        boolean[] dp = new boolean[target + 1]; // dp表示 能否组成和为j的数组
+        dp[0] = true;
+        for (int num : nums) {
+            for (int j = target; j >= num; j--) {
+                dp[j] = dp[j] || dp[j - num];
+            }
+        }
+        return dp[target];
+    }
+
 
 
     public static void main(String[] args) {
