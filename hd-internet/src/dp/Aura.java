@@ -19,7 +19,7 @@ public class Aura {
         return max;
     }
 
-//    爬楼梯
+    //    爬楼梯
     public int climbStairs(int n) {
         if (n == 0 || n == 1 || n == 2) {
             return n;
@@ -61,11 +61,64 @@ public class Aura {
     }
 
     public boolean canPartition(int[] nums) {
-
+        int total = 0;
+        int max = nums[0];
+        for (int num : nums) {
+            total += num;
+            if (num > max) {
+                max = num;
+            }
+        }
+        if (total % 2 == 1) return false;
+        int target = total / 2;
+        if (max > target) return false;
+        boolean[] dp = new boolean[target + 1];
+        dp[0] = true;
+        for (int num : nums) {
+            for (int i = target; i >= num; i--) {
+                if (dp[i - num]) {
+                    dp[i] = true;
+                }
+                if (dp[target]) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public int findTargetSumWays(int[] nums, int target) {
+        int sum = 0;
+        for (int num : nums) {
+            sum += num;
+        }
 
+        // 边界条件1：target的绝对值超过sum，无解
+        if (Math.abs(target) > sum) {
+            return 0;
+        }
+        // 边界条件2：(target + sum)必须为偶数，否则p不是整数，无解
+        if ((target + sum) % 2 != 0) {
+            return 0;
+        }
+
+        int n = (target + sum) / 2;
+        // 边界条件3：n为负数时，无解（因为p不能为负）
+        if (n < 0) {
+            return 0;
+        }
+
+        int[] dp = new int[n + 1];
+        dp[0] = 1; // 凑出和为0的方案数：不选任何数
+
+        for (int num : nums) {
+            // 0-1背包：倒序遍历，避免重复选
+            for (int i = n; i >= num; i--) {
+                dp[i] += dp[i - num];
+            }
+        }
+
+        return dp[n];
     }
 }
 
