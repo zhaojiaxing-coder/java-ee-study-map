@@ -1,7 +1,6 @@
 package dp;
 
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 /**
  * @author ZJX
@@ -180,22 +179,178 @@ public class Aura {
 
     // 力扣983
     public int mincostTickets(int[] days, int[] costs) {
-
+        int lastDay = days[days.length - 1];
+        int[] dp = new int[lastDay + 1]; // dp 表示旅行i天所花费的最小金额
+        Set<Integer> travelDays = new HashSet<>();
+        for (int day : days) {
+            travelDays.add(day);
+        }
+        dp[0] = 0;
+        for (int i = 1; i <= lastDay; i++) {
+            if (!travelDays.contains(i)) {
+                dp[i] = dp[i - 1]; // 不旅游 不花费
+            } else {
+                int cost1 = dp[i - 1] + costs[0];
+                int cost7 = dp[Math.max(0, i - 7)] + costs[1];
+                int cost30 = dp[Math.max(0, i - 30)] + costs[2];
+                dp[i] = Math.min(cost7, Math.min(cost1, cost30));
+            }
+        }
+        return dp[lastDay];
     }
 
     //    力扣 139
     public boolean wordBreak(String s, List<String> wordDict) {
-        boolean[] dp = new boolean[s.length()];
+        int n = s.length();
+        boolean[] dp = new boolean[n + 1];  // dp[i]：前i个字符能否被拼接
+        dp[0] = true;  // 空字符串可被拼接
+
+        // 先遍历容量（每个子串长度）
+        for (int i = 1; i <= n; i++) {
+            // 再遍历物品（每个单词）
+            for (String word : wordDict) {
+                int wordLen = word.length();
+
+                // 只有当子串长度 >= 单词长度时，才可能匹配
+                if (i >= wordLen) {
+                    // 1. 取出当前子串（前i个字符的最后wordLen个字符）
+                    String currentSub = s.substring(i - wordLen, i);
+                    // 2. 判断子串是否和单词匹配
+                    boolean isSubMatchWord = currentSub.equals(word);
+                    // 3. 判断去掉当前单词后，剩下的左半部分能否被拼接
+                    boolean isLeftPartValid = dp[i - wordLen];
+
+                    // 两个条件都满足，说明前i个字符能被拼接
+                    if (isSubMatchWord && isLeftPartValid) {
+                        dp[i] = true;
+                        break;  // 找到一个匹配即可，无需检查其他单词
+                    }
+                }
+            }
+        }
+
+        return dp[n];
     }
 
     //    力扣343
     public int integerBreak(int n) {
-
+        int[] dp = new int[n + 1]; // 最大乘积
+        dp[0] = 0;
+        dp[1] = 1;
+        dp[2] = 1;
+        for (int i = 3; i <= n; i++) {
+            for (int j = 1; j < i; j++) {
+                dp[i] = Math.max(dp[i], Math.max(j * (i - j), j * dp[i - j]));
+            }
+        }
+        return dp[n];
     }
 
     //    力扣 246 丑数
     public int nthUglyNumber(int n) {
+        int[] dp = new int[n + 1];
+        dp[1] = 1;
+        int p2 = 1, p3 = 1, p5 = 1;
+        for (int i = 2; i <= n; i++) {
+            int num1 = dp[p2] * 2;
+            int num2 = dp[p3] * 3;
+            int num3 = dp[p5] * 5;
+            dp[i] = Math.min(num2, Math.min(num1, num3));
+            if (dp[i] == num1) p2++;
+            if (dp[i] == num2) p3++;
+            if (dp[i] == num3) p5++;
+        }
+        return dp[n];
+    }
 
+    /* ------------------------------ 子数组系列 --------------------------------------*/
+
+    public int minSubArrayLen(int target, int[] nums) {
+        int n = nums.length;
+        int left = 0;
+        int sum = 0;
+        int minLen = Integer.MAX_VALUE;
+        for (int right = 0; right < n; right++) {
+            sum += nums[right];
+            while (sum >= target) {
+                minLen = Math.min(minLen, right - left + 1);
+                sum -= nums[left];
+                left++;
+            }
+        }
+        return minLen == Integer.MAX_VALUE ? 0 : minLen;
+    }
+
+    //    力扣 560
+    public int subarraySum(int[] nums, int k) {
+        HashMap<Integer, Integer> map = new HashMap<>();
+        map.put(0, 1);
+        int sum = 0;
+        int count = 0;
+        for (int num : nums) {
+            sum += num;
+            // 检查是否存在某个前缀和使得 sum - preSum == k
+            if (map.containsKey(sum - k)) {
+                count += map.get(sum - k);
+            }
+
+            // 更新当前前缀和出现次数
+            map.put(sum, map.getOrDefault(sum, 0) + 1);
+        }
+        return count;
+    }
+
+    public int maxProduct(int[] nums) {
+        int n = nums.length;
+        if (n == 1) return nums[0];
+        int ret = nums[0];
+        int max = nums[0];
+        int min = nums[0];
+        for (int i = 1; i < n; i++) {
+            int preMax = max;
+            int preMin = min;
+            min = Math.min(nums[i], Math.min(preMax * nums[i], preMin * nums[i]));
+            max = Math.max(nums[i], Math.max(preMax * nums[i], preMin * nums[i]));
+            ret = Math.max(ret, max);
+        }
+        return ret;
+    }
+
+    public int findLength(int[] nums1, int[] nums2) {
+        int m = nums1.length;
+        int n = nums2.length;
+        // 多开一行一列作为虚拟边界
+        int[][] dp = new int[m + 1][n + 1];  //dp[i][j]   以 nums1[i] 结尾 和 nums2[j] 结尾的最长公共连续子数组的长度
+        int maxLen = 0;
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                if (nums1[i - 1] == nums2[j - 1]) {
+                    dp[i][j] = dp[i - 1][j - 1] + 1;
+                    maxLen = Math.max(maxLen, dp[i][j]);
+                }
+            }
+        }
+        return maxLen;
+    }
+
+    public int longestOnes(int[] nums, int k) {
+        int left = 0;
+        int n = nums.length;
+        int zeroLen = 0;
+        int maxLen = 0;
+        for (int right = 0; right < n; right++) {
+            if (nums[right] == 0) {
+                zeroLen++;
+            }
+            while (zeroLen > k) {
+                if (nums[left] == 0) {
+                    zeroLen--;
+                }
+                left++;
+            }
+            maxLen = Math.max(maxLen, right - left + 1);
+        }
+        return maxLen;
     }
 }
 
