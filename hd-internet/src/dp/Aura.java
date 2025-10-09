@@ -1,5 +1,8 @@
 package dp;
 
+import java.util.Arrays;
+import java.util.List;
+
 /**
  * @author ZJX
  * @version 1.0
@@ -119,6 +122,80 @@ public class Aura {
         }
 
         return dp[n];
+    }
+
+    /* ---------------------------  完全背包  -------------------------------*/
+
+    /*
+
+     完全背包遍历顺序的选择口诀:
+        求组合（不看顺序）：先物品，后容量；
+        求排列（看顺序）：先容量，后物品；
+        求最值 / 存在性：顺序随意（推荐先物品后容量）。
+
+     */
+
+    //    力扣 322
+    public int coinChange(int[] coins, int amount) {
+        int[] dp = new int[amount + 1]; // 到 amount 最小需要多少个硬币
+        Arrays.fill(dp, Integer.MAX_VALUE);
+        dp[0] = 0;
+        for (int coin : coins) {
+            for (int i = coin; i <= amount; i++) {
+                if (dp[i - coin] != Integer.MAX_VALUE) {
+                    dp[i] = Math.min(dp[i], dp[i - coin] + 1);
+                }
+            }
+        }
+        return dp[amount] == Integer.MAX_VALUE ? -1 : dp[amount];
+    }
+
+    //    力扣518
+    public int change(int amount, int[] coins) {
+        int[] dp = new int[amount + 1]; // dp[i]为i金额下的组成方式
+        dp[0] = 1;
+        for (int coin : coins) {
+            for (int j = coin; j <= amount; j++) {
+                dp[j] += dp[j - coin];
+            }
+        }
+        return dp[amount];
+    }
+
+    //    力扣279
+    public int numSquares(int n) {
+        int[] dp = new int[n + 1];
+        Arrays.fill(dp, Integer.MAX_VALUE);
+        dp[0] = 0;
+        for (int i = 1; i * i <= n; i++) {
+            int square = i * i;
+            for (int j = square; j <= n; j++) {
+                if (dp[j - square] != Integer.MAX_VALUE) {
+                    dp[j] = Math.min(dp[j], dp[j - square] + 1);
+                }
+            }
+        }
+        return dp[n];
+    }
+
+    // 力扣983
+    public int mincostTickets(int[] days, int[] costs) {
+
+    }
+
+    //    力扣 139
+    public boolean wordBreak(String s, List<String> wordDict) {
+        boolean[] dp = new boolean[s.length()];
+    }
+
+    //    力扣343
+    public int integerBreak(int n) {
+
+    }
+
+    //    力扣 246 丑数
+    public int nthUglyNumber(int n) {
+
     }
 }
 
