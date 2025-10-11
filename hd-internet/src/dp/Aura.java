@@ -372,6 +372,196 @@ public class Aura {
         return dp[m - 1][n - 1];
     }
 
+    public int uniquePathsWithObstacles(int[][] obstacleGrid) {
+        int m = obstacleGrid.length;
+        if (m == 0) return 0;
+        int n = obstacleGrid[0].length;
+
+        // 起点或终点有障碍物
+        if (obstacleGrid[0][0] == 1 || obstacleGrid[m - 1][n - 1] == 1) {
+            return 0;
+        }
+        int[][] dp = new int[m + 1][n + 1];
+        dp[0][1] = 1;
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                if (obstacleGrid[i - 1][j - 1] == 1) {
+                    dp[i][j] = 0;
+                } else {
+                    dp[i][j] = dp[i - 1][j] + dp[i][j - 1];
+                }
+            }
+        }
+        return dp[m][n];
+    }
+
+    public int jewelleryValue(int[][] frame) {
+        int m = frame.length;
+        int n = frame[0].length;
+        int[][] dp = new int[m + 1][n + 1];
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                dp[i][j] = Math.max(dp[i - 1][j] + frame[i - 1][j - 1], dp[i][j - 1] + frame[i - 1][j - 1]);
+            }
+        }
+        return dp[m][n];
+    }
+
+    public int minFallingPathSum(int[][] matrix) {
+        int m = matrix.length;
+        if (m == 0) return 0;
+        int n = matrix[0].length;
+        if (n == 0) return 0;
+
+        int[][] dp = new int[m + 1][n + 2]; // 列数+2，避免j+1越界（j最大为n时，j+1=n+1仍有效）
+
+        // 初始化第一行（dp[1][j] 对应 matrix[0][j-1]，因为第一行的路径和就是自身）
+        System.arraycopy(matrix[0], 0, dp[1], 1, n);
+
+
+        // 填充dp数组（从第2行开始，对应矩阵第1行及以下）
+        for (int i = 2; i <= m; i++) { // i=2 对应矩阵的第1行（下标从0开始）
+            for (int j = 1; j <= n; j++) { // j 对应矩阵的第j-1列
+                // 上一行可能的来源：左上方（j-1）、正上方（j）、右上方（j+1）
+                int topLeft = dp[i - 1][j - 1];
+                int top = dp[i - 1][j];
+                int topRight = dp[i - 1][j + 1];
+
+                // 取上一行三个方向的最小值（处理边界：j=1时没有左上方，j=n时没有右上方）
+                int minPrev;
+                if (j == 1) {
+                    // 左边界：只能从正上方或右上方来
+                    minPrev = Math.min(top, topRight);
+                } else if (j == n) {
+                    // 右边界：只能从左上方或正上方来
+                    minPrev = Math.min(topLeft, top);
+                } else {
+                    // 中间列：三个方向取最小
+                    minPrev = Math.min(topLeft, Math.min(top, topRight));
+                }
+
+                // 当前路径和 = 上一行最小值 + 当前矩阵元素值
+                dp[i][j] = minPrev + matrix[i - 1][j - 1];
+            }
+        }
+
+        int ret = Integer.MAX_VALUE;
+        for (int j = 1; j <= m; j++) {
+            ret = Math.min(ret, dp[m][j]);
+        }
+        return ret;
+    }
+
+    public int minPathSum(int[][] grid) {
+        int m = grid.length;
+        int n = grid[0].length;
+        int[][] dp = new int[m + 1][n + 1];
+//        初始化第一行
+        for (int j = 1; j <= n; j++) {
+            dp[1][j] = dp[1][j - 1] + grid[0][j - 1];
+        }
+//        初始化第一列
+        for (int i = 1; i <= m; i++) {
+            dp[i][1] = dp[i - 1][1] + grid[i - 1][0];
+        }
+        for (int i = 2; i <= m; i++) {
+            for (int j = 2; j <= n; j++) {
+                dp[i][j] = grid[i - 1][j - 1] + Math.min(dp[i - 1][j], dp[i][j - 1]);
+            }
+        }
+        return dp[m][n];
+    }
+
+    public int minimumTotal(List<List<Integer>> triangle) {
+        //  dp[i][j] 表示 到达第 i 行第 j 列的最小和
+        int n = triangle.size();
+        int[][] dp = new int[n][n];
+        dp[0][0] = triangle.get(0).get(0);
+        for (int i = 1; i < n; i++) {
+            dp[i][0] = dp[i - 1][0] + triangle.get(i).get(0);
+            for (int j = 1; j < i; j++) {
+                dp[i][j] = triangle.get(i).get(j) + Math.min(dp[i - 1][j - 1], dp[i - 1][j]);
+            }
+            dp[i][i] = dp[i - 1][i - 1] + triangle.get(i).get(i);
+        }
+        int minTotal = dp[n - 1][0];
+        for (int j = 1; j < n; j++) {
+            minTotal = Math.min(minTotal, dp[n - 1][j]);
+        }
+        return minTotal;
+    }
+
+    public int maximalSquare(char[][] matrix) {
+        int m = matrix.length;
+        int n = matrix[0].length;
+        int len = 0;
+        int[][] dp = new int[m][n];  // 以矩阵中 (i,j) 位置为右下角的 最大正方形的边长。
+//        第一列
+        for (int i = 0; i < m; i++) {
+            if (matrix[i][0] == '1') {
+                dp[i][0] = 1;
+                len = 1;
+            }
+        }
+//        第一行
+        for (int i = 0; i < n; i++) {
+            if (matrix[0][i] == '1') {
+                dp[0][i] = 1;
+                len = 1;
+            }
+        }
+        for (int i = 1; i < m; i++) {
+            for (int j = 1; j < n; j++) {
+                if (matrix[i][j] == '1') {
+                    dp[i][j] = Math.min(dp[i - 1][j], Math.min(dp[i - 1][j - 1], dp[i][j - 1])) + 1;
+                    len = Math.max(len, dp[i][j]);
+                }
+
+            }
+        }
+        return len * len;
+    }
+
+    /* --------------------------------  状态机 DP（股票系列） --------------------------------------------*/
+
+    public int maxProfit121(int[] prices) {
+        int cur = prices[0];
+        int max = 0;
+        for (int price : prices) {
+            if (cur > price) {
+                cur = price;
+            } else {
+                max = Math.max(max, price - cur);
+            }
+        }
+        return max;
+    }
+
+    public int maxProfit122(int[] prices) {
+        int cur = prices[0];
+        int max = 0;
+        for (int i = 1; i < prices.length; i++) {
+            if (prices[i] > prices[i - 1]) {
+                max += (prices[i] - prices[i - 1]);
+            }
+        }
+        return max;
+    }
+
+    public int maxProfit714(int[] prices, int fee) {
+        int n = prices.length;
+        int buy = prices[0];
+        int profit = 0;
+        for (int i = 1; i < n; i++) {
+            if (prices[i] < buy) {
+                buy = prices[i];
+            } else if (prices[i] > buy + fee) {
+                profit += prices[i] - buy - fee;
+                buy = prices[i] - fee; // 核心
+            }
+        }
+        return profit;
+    }
 
 }
 
