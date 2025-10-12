@@ -10,7 +10,7 @@ import java.util.List;
  * @descption
  * @since 2025/10/11 21:27
  */
-public class T {
+public class Z {
     public int removeElement(int[] nums, int val) {
         int ret = 0;
         for (int num : nums) {
