@@ -7,5 +7,20 @@ package day03;
  * @since 2025/10/12 20:22
  */
 public class A {
+    public int minSubArrayLen(int target, int[] nums) {
+
+    }
+
+    public int lengthOfLongestSubstring(String s) {
+
+    }
+
+    public String minWindow(String s, String t) {
+
+    }
+
+    public int subarraySum(int[] nums, int k) {
+
+    }
 }
 
