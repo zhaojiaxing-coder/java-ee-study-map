@@ -86,13 +86,25 @@ public class Z {
             int len = right - left;
             int sum = Math.min(height[left], height[right]) * len;
             max = Math.max(max, sum);
-            if (height[left] > height[right]){
+            if (height[left] > height[right]) {
                 right--;
             } else {
                 left++;
             }
         }
         return max;
+    }
+
+    public void moveZeroes(int[] nums) {
+        int j = 0;
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] != 0) {
+                int temp = nums[j];
+                nums[j] = nums[i];
+                nums[i] = temp;
+                j++;
+            }
+        }
     }
 }
 
