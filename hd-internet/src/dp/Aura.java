@@ -580,6 +580,7 @@ public class Aura {
     public int maxProfit309(int[] prices) {
         int n = prices.length;
         if (n == 1) return 0;
+        return 0;
     }
 
 }
