@@ -1,7 +1,5 @@
 package day04;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
 import java.util.*;
 
 /**
@@ -80,6 +78,43 @@ public class O {
                     curLen++;
                 }
                 ret = Math.max(ret, curLen);
+            }
+        }
+        return ret;
+    }
+
+    public List<Integer> findAnagrams(String s, String p) {
+        List<Integer> ret = new ArrayList<>();
+        int sLen = s.length();
+        int pLen = p.length();
+        if (sLen < pLen) return ret; // 长度不够无法匹配
+
+        HashMap<Character, Integer> sMap = new HashMap<>();
+        HashMap<Character, Integer> pMap = new HashMap<>();
+//        填充pMap
+        for (int i = 0; i < pLen; i++) {
+            char c = p.charAt(i);
+            pMap.put(c, pMap.getOrDefault(c, 0) + 1);
+        }
+        for (int i = 0; i < pLen; i++) {
+            char c = s.charAt(i);
+            sMap.put(c, sMap.getOrDefault(c, 0) + 1);
+        }
+        if (sMap.equals(pMap)) {
+            ret.add(0);
+        }
+
+        // 4. 滑动窗口：从pLen开始遍历s
+        for (int i = pLen; i < sLen; i++) {
+            char leftChar = s.charAt(i - pLen);
+            sMap.put(leftChar, sMap.get(leftChar) - 1);
+            if (sMap.get(leftChar) == 0) {
+                sMap.remove(leftChar);
+            }
+            char rightChar = s.charAt(i);
+            sMap.put(rightChar, sMap.getOrDefault(rightChar, 0) + 1);
+            if (sMap.equals(pMap)) {
+                ret.add(i - pLen + 1);
             }
         }
         return ret;
