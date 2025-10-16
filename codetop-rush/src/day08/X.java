@@ -1,5 +1,7 @@
 package day08;
 
+import com.sun.glass.ui.Size;
+
 /**
  * @author ZJX
  * @version 1.0
@@ -66,6 +68,41 @@ public class X {
         cur.next = list1 == null ? list2 : list1;
 
         return dummy.next;
+    }
+
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        int a = size(headA);
+        int b = size(headB);
+        ListNode pA = headA;
+        ListNode pB = headB;
+        if (a > b) {
+            for (int i = 0; i < a - b; i++) {
+                pA = pA.next;
+            }
+        } else {
+            for (int i = 0; i < b - a; i++) {
+                pB = pB.next;
+            }
+        }
+
+        while (pA != pB) {
+            pA = pA.next;
+            pB = pB.next;
+        }
+        return pA;
+    }
+
+    private int size(ListNode head) {
+        int len = 0;
+        while (head != null) {
+            len++;
+            head = head.next;
+        }
+        return len;
+    }
+
+    public ListNode middleNode(ListNode head) {
+
     }
 
 }
