@@ -1,14 +1,12 @@
 package day08;
 
-import com.sun.glass.ui.Size;
-
 /**
  * @author ZJX
  * @version 1.0
  * @descption 链表
  * @since 2025/10/12 20:23
  */
-public class X {
+public class LinkedNode {
 
     static class ListNode {
         int val;
