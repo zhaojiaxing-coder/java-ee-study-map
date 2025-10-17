@@ -79,17 +79,17 @@
             url: "/blog/getBlogDetail" + location.search,
             success: function (result) {
                 if (result.code == 200 && result.data != null) {
-                    let blogInfo = result.data;
-                    $("#blogId").val(blogInfo.id);
-                    $("#title").val(blogInfo.title);
-                    // $("#content").val(blogInfo.content);
+                    let blog = result.data;
+                    $("#blogId").val(blog.id);
+                    $("#title").val(blog.title);
+                    // $("#content").val(blog.content);
                     var editor = editormd("editor", {
                         width: "100%",
                         height: "550px",
                         path: "blog-editormd/lib/",
                         onload: function () {
                             this.watch();
-                            this.setMarkdown(blogInfo.content);
+                            this.setMarkdown(blog.content);
                         }
                     });
 

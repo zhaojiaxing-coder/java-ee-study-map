@@ -1,4 +1,4 @@
-package com.aura.blog.pojo.dataobject;
+package com.aura.blog.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -11,7 +11,7 @@ import java.util.Date;
  * 对应数据库中的blog_info表
  */
 @Data
-public class BlogInfo {
+public class Blog {
     /**
      * 博客ID，使用数据库自增策略
      */

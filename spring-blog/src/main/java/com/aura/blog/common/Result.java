@@ -1,4 +1,4 @@
-package com.aura.blog.pojo.response;
+package com.aura.blog.common;
 
 import com.aura.blog.enums.ResultCodeEnum;
 import lombok.Data;

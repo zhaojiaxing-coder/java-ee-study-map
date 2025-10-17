@@ -1,4 +1,4 @@
-package com.aura.blog.pojo.request;
+package com.aura.blog.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;

@@ -1,11 +1,11 @@
-package com.aura.blog.pojo.dataobject;
+package com.aura.blog.entity;
 
 import lombok.Data;
 
 import java.util.Date;
 
 @Data
-public class UserInfo {
+public class User {
     private Integer id;
     private String userName;
     private String password;

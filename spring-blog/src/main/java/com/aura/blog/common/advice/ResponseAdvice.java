@@ -1,6 +1,6 @@
 package com.aura.blog.common.advice;
 
-import com.aura.blog.pojo.response.Result;
+import com.aura.blog.common.Result;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.SneakyThrows;
 import org.springframework.core.MethodParameter;

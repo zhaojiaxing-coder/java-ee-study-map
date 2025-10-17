@@ -1,9 +1,10 @@
 package com.aura.blog.controller;
 
-import com.aura.blog.pojo.request.AddBlogRequest;
-import com.aura.blog.pojo.request.UpdateBlogRequest;
-import com.aura.blog.pojo.response.BlogInfoResponse;
-import com.aura.blog.pojo.response.Result;
+
+import com.aura.blog.common.Result;
+import com.aura.blog.dto.request.AddBlogRequest;
+import com.aura.blog.dto.request.UpdateBlogRequest;
+import com.aura.blog.dto.response.BlogInfoResponse;
 import com.aura.blog.service.BlogService;
 import jakarta.annotation.Resource;
 import jakarta.validation.constraints.NotNull;
@@ -22,7 +23,7 @@ public class BlogController {
 
     /**
      * 获取博客列表
-     * 
+     *
      * @return 博客信息响应列表
      * @GetMapping: 映射GET请求到 /blog/getList
      */
@@ -33,11 +34,9 @@ public class BlogController {
 
     /**
      * 获取博客详情
-     * 
+     *
      * @param blogId 博客ID，不能为空
      * @return 博客信息响应对象
-     * @GetMapping: 映射GET请求到 /blog/getBlogDetail
-     * @NotNull: 参数验证注解，确保blogId不为空
      */
     @GetMapping("/getBlogDetail")
     public BlogInfoResponse getBlogDetail(@NotNull(message = "blogId 不能为null") Integer blogId) {
@@ -48,7 +47,7 @@ public class BlogController {
 
     /**
      * 添加博客
-     * 
+     *
      * @param addBlogRequest 添加博客请求对象，包含博客标题、内容等信息
      * @return 操作结果
      * @PostMapping: 映射POST请求到 /blog/add
@@ -63,7 +62,7 @@ public class BlogController {
 
     /**
      * 更新博客
-     * 
+     *
      * @param updateBlogRequest 更新博客请求对象，包含要更新的博客信息
      * @return 是否更新成功
      * @PostMapping: 映射POST请求到 /blog/update
@@ -78,7 +77,7 @@ public class BlogController {
 
     /**
      * 删除博客（逻辑删除）
-     * 
+     *
      * @param blogId 要删除的博客ID
      * @return 是否删除成功
      * @PostMapping: 映射POST请求到 /blog/delete

@@ -1,11 +1,10 @@
 package com.aura.blog.service;
 
 
-import com.aura.blog.pojo.dataobject.BlogInfo;
-import com.aura.blog.pojo.request.AddBlogRequest;
-import com.aura.blog.pojo.request.UpdateBlogRequest;
-import com.aura.blog.pojo.response.BlogInfoResponse;
-
+import com.aura.blog.dto.request.AddBlogRequest;
+import com.aura.blog.dto.request.UpdateBlogRequest;
+import com.aura.blog.dto.response.BlogInfoResponse;
+import com.aura.blog.entity.Blog;
 import java.util.List;
 
 public interface BlogService {
@@ -30,7 +29,7 @@ public interface BlogService {
      * @param blogId 博客ID
      * @return 博客信息对象
      */
-    BlogInfo getBlogInfo(Integer blogId);
+    Blog getBlogInfo(Integer blogId);
 
     /**
      * 添加博客

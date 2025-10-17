@@ -1,4 +1,4 @@
-package com.aura.blog.pojo.response;
+package com.aura.blog.dto.response;
 
 import lombok.Data;
 

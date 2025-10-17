@@ -91,20 +91,20 @@
                 url: "/blog/getBlogDetail" + location.search,
                 success: function (result) {
                     if (result.code == 200 && result.data != null) {
-                        let blogInfo = result.data;
-                        $(".title").text(blogInfo.title);
-                        $(".date").text(blogInfo.createTime);
+                        let blog = result.data;
+                        $(".title").text(blog.title);
+                        $(".date").text(blog.createTime);
                     
                         editormd.markdownToHTML("detail", {
-                            markdown: blogInfo.content,
+                            markdown: blog.content,
                         });
                         //编辑和删除按钮是否显示
                         let loginUserId = localStorage.getItem("loginUserId");
-                        if(loginUserId==blogInfo.userId){
+                        if(loginUserId==blog.userId){
                             let finalHtml = '';
                             finalHtml +='<div class="operating">';
-                            finalHtml +='<button onclick="window.location.href=\'blog_update.html?blogId='+blogInfo.id+'\'">编辑</button>';
-                            finalHtml +='<button onclick="deleteBlog('+blogInfo.id+')">删除</button>';
+                            finalHtml +='<button onclick="window.location.href=\'blog_update.html?blogId='+blog.id+'\'">编辑</button>';
+                            finalHtml +='<button onclick="deleteBlog('+blog.id+')">删除</button>';
                             finalHtml +='</div>';
                             $(".right .content").append(finalHtml);
                         }

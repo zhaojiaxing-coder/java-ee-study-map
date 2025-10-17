@@ -4,7 +4,7 @@ import lombok.Getter;
 
 /**
  * 自定义博客异常类
- * 继承自RuntimeException，用于处理博客系统中的业务异常
+ * 继承自 RuntimeException，用于处理博客系统中的业务异常
  */
 @Getter
 public class BlogException extends RuntimeException{

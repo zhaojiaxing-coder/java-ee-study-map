@@ -12,17 +12,15 @@ import org.springframework.web.servlet.HandlerInterceptor;
 /**
  * 登录拦截器
  * 用于拦截需要认证的请求，验证用户是否已登录
- * 
- * @Slf4j: Lombok注解，提供日志记录功能
  */
 @Slf4j
 public class LoginInterceptor implements HandlerInterceptor {
     /**
      * 在请求处理之前进行调用
-     * 
-     * @param request 当前HTTP请求
+     *
+     * @param request  当前HTTP请求
      * @param response 当前HTTP响应
-     * @param handler 被调用的处理器对象
+     * @param handler  被调用的处理器对象
      * @return true表示继续流程，false表示中断流程
      * @throws Exception 异常
      */

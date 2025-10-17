@@ -1,8 +1,8 @@
 package com.aura.blog.controller;
 
-import com.aura.blog.pojo.request.UserLoginRequest;
-import com.aura.blog.pojo.response.UserInfoResponse;
-import com.aura.blog.pojo.response.UserLoginResponse;
+import com.aura.blog.dto.request.UserLoginRequest;
+import com.aura.blog.dto.response.UserInfoResponse;
+import com.aura.blog.dto.response.UserLoginResponse;
 import com.aura.blog.service.UserService;
 import jakarta.annotation.Resource;
 import jakarta.validation.constraints.NotNull;
