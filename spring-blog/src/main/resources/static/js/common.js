@@ -46,7 +46,7 @@ function getUserInfo(url) {
                 $(".left .card a").attr("href", "#");
             }
         },
-        error: function(error) {
+        error: function (error) {
             console.error("获取用户信息时发生错误:", error);
             // 在页面上显示错误信息
             $(".left .card h3").text("网络错误");
