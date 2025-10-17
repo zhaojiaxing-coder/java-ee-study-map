@@ -1,0 +1,6 @@
+spring:
+  profiles:
+    active: @profileName@
+logging:
+  file:
+    name: spring-blog.log
