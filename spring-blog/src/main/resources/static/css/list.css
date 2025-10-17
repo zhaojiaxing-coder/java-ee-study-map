@@ -1,18 +1,29 @@
-.right>.blog>.title{
+/* 
+ * 博客列表页面专用样式
+ * 包含博客列表项的样式设置
+ */
+
+/* 博客标题样式 */
+.right > .blog > .title {
     text-align: center;
     font-weight: 700;
     margin: 10px;
 }
 
-.right>.blog>.date{
+/* 博客日期样式 */
+.right > .blog > .date {
     text-align: center;
     color: green;
     margin: 10px;
 }
-.right>.blog>.desc{
+
+/* 博客摘要样式 */
+.right > .blog > .desc {
     text-indent: 2em;
 }
-.right>.blog>.detail{
+
+/* 查看详情链接样式 */
+.right > .blog > .detail {
     display: block;
     width: 120px;
     height: 30px;
@@ -22,5 +33,4 @@
     line-height: 30px;
     text-decoration: none;
     color: black;
-    /* margin-bottom: 20px; */
 }

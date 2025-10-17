@@ -1,96 +1,137 @@
+/* 
+ * 公共样式文件
+ * 包含整个博客系统的通用样式设置
+ */
+
+/* 重置默认样式 */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-html,body{
+
+/* 页面基础设置 */
+html, body {
     width: 100%;
     height: 100%;
+    /* 设置背景图片 */
     background-image: url(../pic/cat.jpg);
     background-size: cover;
     background-position: center center;
 }
-.nav{
+
+/* 顶部导航栏样式 */
+.nav {
     height: 50px;
     width: 100%;
     color: white;
     background-color: rgba(144, 141, 141, 0.5);
-
+    
+    /* 使用Flexbox布局实现居中对齐 */
     display: flex;
     justify-content: center;
     align-items: center;
 }
-.nav>img{
+
+/* 导航栏Logo图片样式 */
+.nav > img {
     width: 40px;
     height: 40px;
-    border-radius:50%;
-    margin:5px 10px ;
+    border-radius: 50%;
+    margin: 5px 10px;
 }
-.nav>.space{
+
+/* 导航栏占位元素，用于调整布局 */
+.nav > .space {
     width: 60%;
     display: inline;
 }
-.nav>.blog-title{
+
+/* 博客标题样式 */
+.nav > .blog-title {
     width: 120px;
 }
-.nav>.nav-span{
+
+/* 导航链接样式 */
+.nav > .nav-span {
     width: 80px;
     text-decoration: none;
     color: white;
 }
-.container{
-    /* border: 1px solid red; */
+
+/* 主容器样式 */
+.container {
+    /* border: 1px solid red; */ /* 调试用边框 */
     width: 800px;
     height: calc(100% - 50px);
     margin: 0 auto;
-
+    
+    /* 使用Flexbox布局实现左右区域分布 */
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
-.container>.left{
+
+/* 左侧区域样式 */
+.container > .left {
     width: 20%;
     height: 100%;
-    /* border: 1px solid green; */
+    /* border: 1px solid green; */ /* 调试用边框 */
 }
-.container>.right{
+
+/* 右侧区域样式 */
+.container > .right {
     width: 79%;
     height: 100%;
-    background-color: rgba(255,255,255,0.6);
+    /* 半透明白色背景 */
+    background-color: rgba(255, 255, 255, 0.6);
     padding: 20px;
     border-radius: 10px;
     overflow-y: auto;
-    /* border: 1px solid green; */
+    /* border: 1px solid green; */ /* 调试用边框 */
 }
 
-.container>.left>.card{
+/* 左侧卡片样式 */
+.container > .left > .card {
     width: 100%;
     height: 330px;
-    background-color: rgba(255,255,255,0.6);
+    /* 半透明白色背景 */
+    background-color: rgba(255, 255, 255, 0.6);
     padding: 20px;
     text-align: center;
     border-radius: 10px;
 }
-.left>.card>img{
+
+/* 用户头像样式 */
+.left > .card > img {
     width: 100px;
     height: 100px;
     border-radius: 50%;
     margin-bottom: 10px;
 }
-.left>.card>h3{
+
+/* 用户名标题样式 */
+.left > .card > h3 {
     margin: 10px 0;
 }
-.left>.card>a{
+
+/* GitHub链接样式 */
+.left > .card > a {
     color: gray;
     text-decoration: none;
 }
-.left>.card>.row {
+
+/* 用户信息行样式 */
+.left > .card > .row {
     width: 100px;
     height: 30px;
     margin: 10px 0;
+    /* 使用Flexbox布局实现左右分布 */
     display: flex;
     justify-content: space-between;
 }
-.left>.card>.row>span{
+
+/* 用户信息项样式 */
+.left > .card > .row > span {
     width: 50px;
 }

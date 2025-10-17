@@ -1,34 +1,46 @@
-.container-login{
+/* 
+ * 登录页面专用样式
+ * 包含登录表单的布局和样式设置
+ */
+
+/* 登录容器样式 */
+.container-login {
     width: 100%;
     height: calc(100% - 50px);
+    /* 使用Flexbox布局实现垂直和水平居中 */
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.login-dialog{
+/* 登录对话框样式 */
+.login-dialog {
     width: 350px;
     height: 300px;
-    background-color:rgba(255,255,255,0.8);
+    /* 半透明白色背景 */
+    background-color: rgba(255, 255, 255, 0.8);
     padding-top: 20px;
     border-radius: 10px;
-    
 }
-.login-dialog h3{
+
+/* 登录标题样式 */
+.login-dialog h3 {
     text-align: center;
-    
 }
-.login-dialog .row{
+
+/* 表单行样式 */
+.login-dialog .row {
     width: 280px;
     height: 40px;
     margin: 10px auto;
+    /* 使用Flexbox布局实现标签和输入框分布 */
     display: flex;
     justify-content: space-between;
     align-items: center;
-
 }
 
-.login-dialog .row>input{
+/* 输入框样式 */
+.login-dialog .row > input {
     width: 220px;
     height: 35px;
     border-radius: 5px;
@@ -36,7 +48,9 @@
     outline: none;
     padding-left: 10px;
 }
-.login-dialog #submit{
+
+/* 提交按钮样式 */
+.login-dialog #submit {
     width: 280px;
     height: 40px;
     background-color: green;
