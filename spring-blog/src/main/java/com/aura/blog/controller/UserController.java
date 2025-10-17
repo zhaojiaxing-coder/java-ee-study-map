@@ -4,6 +4,9 @@ import com.aura.blog.dto.request.UserLoginRequest;
 import com.aura.blog.dto.response.UserInfoResponse;
 import com.aura.blog.dto.response.UserLoginResponse;
 import com.aura.blog.service.UserService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
@@ -13,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 @Slf4j
 @RestController
 @RequestMapping("/user")
+@Tag(name = "用户管理", description = "用户相关接口")
 public class UserController {
 
     @Resource(name = "userServiceImpl")
@@ -25,6 +29,7 @@ public class UserController {
      * @return 用户登录响应对象，包含用户信息和认证令牌
      */
     @PostMapping("/login")
+    @Operation(summary = "用户登录", description = "用户通过用户名和密码进行登录认证")
     public UserLoginResponse login(@Validated @RequestBody UserLoginRequest loginRequest) {
         log.info("用户登录, userName: {}", loginRequest.getUserName());
         return userService.check(loginRequest);
@@ -37,7 +42,8 @@ public class UserController {
      * @return 用户信息响应对象
      */
     @GetMapping("/getUserInfo")
-    public UserInfoResponse getUserInfo(@NotNull Integer userId) {
+    @Operation(summary = "获取用户信息", description = "根据用户ID获取用户详细信息")
+    public UserInfoResponse getUserInfo(@Parameter(description = "用户ID") @NotNull Integer userId) {
         log.info("获取用户信息, userId:{}", userId);
         return userService.getUserInfo(userId);
     }
@@ -49,7 +55,8 @@ public class UserController {
      * @return 博客作者的信息响应对象
      */
     @GetMapping("/getAuthorInfo")
-    public UserInfoResponse getAuthorInfo(@NotNull Integer blogId) {
+    @Operation(summary = "获取博客作者信息", description = "根据博客ID获取该博客的作者信息")
+    public UserInfoResponse getAuthorInfo(@Parameter(description = "博客ID") @NotNull Integer blogId) {
         log.info("获取博客的作者信息, blogId:" + blogId);
         return userService.getAuthorInfo(blogId);
     }

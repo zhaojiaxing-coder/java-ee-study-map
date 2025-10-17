@@ -4,3 +4,15 @@ spring:
 logging:
   file:
     name: spring-blog.log
+
+# SpringDoc配置
+springdoc:
+  group-configs:
+    - group: 'default'
+      packages-to-scan: com.aura.blog.controller
+
+# Knife4j配置
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn

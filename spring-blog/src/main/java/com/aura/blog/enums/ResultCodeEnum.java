@@ -1,6 +1,7 @@
 package com.aura.blog.enums;
 
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -9,6 +10,7 @@ import lombok.Getter;
  * 定义系统中使用的响应状态码
  */
 @AllArgsConstructor
+@Schema(description = "响应结果码枚举类")
 public enum ResultCodeEnum {
     /**
      * 业务处理成功
@@ -29,6 +31,7 @@ public enum ResultCodeEnum {
      * 状态码
      */
     @Getter
+    @Schema(description = "状态码")
     private final int code;
 
 }

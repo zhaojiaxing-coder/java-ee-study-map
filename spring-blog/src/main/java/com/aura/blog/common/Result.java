@@ -1,6 +1,7 @@
 package com.aura.blog.common;
 
 import com.aura.blog.enums.ResultCodeEnum;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -10,14 +11,18 @@ import lombok.Data;
  * @param <T> 响应数据的类型
  */
 @Data
+@Schema(description = "统一响应结果封装类")
 public class Result<T> {
     /** 响应码 */
+    @Schema(description = "响应码")
     private int code;
     
     /** 错误信息 */
+    @Schema(description = "错误信息")
     private String errMsg;
     
     /** 响应数据 */
+    @Schema(description = "响应数据")
     private T data;
 
     /**

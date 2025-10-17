@@ -6,6 +6,9 @@ import com.aura.blog.dto.request.AddBlogRequest;
 import com.aura.blog.dto.request.UpdateBlogRequest;
 import com.aura.blog.dto.response.BlogInfoResponse;
 import com.aura.blog.service.BlogService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
@@ -17,6 +20,7 @@ import java.util.List;
 @Slf4j
 @RestController
 @RequestMapping("/blog")
+@Tag(name = "博客管理", description = "博客相关接口")
 public class BlogController {
     @Resource(name = "blogServiceImpl")
     private BlogService blogService;
@@ -27,6 +31,7 @@ public class BlogController {
      * @return 博客信息响应列表
      */
     @GetMapping("/getList")
+    @Operation(summary = "获取博客列表", description = "获取所有未删除的博客列表，按更新时间倒序排列")
     public List<BlogInfoResponse> getList() {
         return blogService.getList();
     }
@@ -38,7 +43,8 @@ public class BlogController {
      * @return 博客信息响应对象
      */
     @GetMapping("/getBlogDetail")
-    public BlogInfoResponse getBlogDetail(@NotNull(message = "blogId 不能为null") Integer blogId) {
+    @Operation(summary = "获取博客详情", description = "根据博客ID获取博客详细信息")
+    public BlogInfoResponse getBlogDetail(@Parameter(description = "博客ID") @NotNull(message = "blogId 不能为null") Integer blogId) {
         log.info("查询博客详情, blogId:{}", blogId);
         return blogService.getBlogDetail(blogId);
     }
@@ -50,6 +56,7 @@ public class BlogController {
      * @return 操作结果
      */
     @PostMapping("/add")
+    @Operation(summary = "添加博客", description = "发布新的博客文章")
     public Result addBlog(@Validated @RequestBody AddBlogRequest addBlogRequest) {
         log.info("发布博客, request:{}", addBlogRequest);
         return Result.ok(blogService.addBlog(addBlogRequest));
@@ -62,6 +69,7 @@ public class BlogController {
      * @return 是否更新成功
      */
     @PostMapping("/update")
+    @Operation(summary = "更新博客", description = "更新已存在的博客文章")
     public Boolean updateBlog(@Validated @RequestBody UpdateBlogRequest updateBlogRequest) {
         log.info("修改博客, request:{}", updateBlogRequest);
         return blogService.updateBlog(updateBlogRequest);
@@ -74,7 +82,8 @@ public class BlogController {
      * @return 是否删除成功
      */
     @PostMapping("/delete")
-    public Boolean deleteBlog(@NotNull Integer blogId) {
+    @Operation(summary = "删除博客", description = "逻辑删除指定的博客文章")
+    public Boolean deleteBlog(@Parameter(description = "博客ID") @NotNull Integer blogId) {
         log.info("删除博客, blogId:{}", blogId);
         return blogService.deleteBlog(blogId);
     }
