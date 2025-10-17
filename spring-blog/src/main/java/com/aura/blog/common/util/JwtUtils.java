@@ -1,10 +1,14 @@
 package com.aura.blog.common.util;
 
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtParser;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.MalformedJwtException;
 import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.UnsupportedJwtException;
 import io.jsonwebtoken.security.Keys;
+import io.jsonwebtoken.security.SignatureException;
 import org.springframework.util.StringUtils;
 
 import java.nio.charset.StandardCharsets;
@@ -56,11 +60,45 @@ public class JwtUtils {
         if (!StringUtils.hasLength(token)) {
             return false;
         }
-        JwtParser build = Jwts.parserBuilder().setSigningKey(key).build();
+        
+        JwtParser jwtParser = Jwts.parserBuilder().setSigningKey(key).build();
+        
         try {
-            Claims body = build.parseClaimsJws(token).getBody();
+            // 解析令牌并获取声明
+            Claims claims = jwtParser.parseClaimsJws(token).getBody();
+            
+            // 检查令牌是否过期
+            Date expiration = claims.getExpiration();
+            if (expiration != null && expiration.before(new Date())) {
+                // 令牌已过期
+                return false;
+            }
+            
+            // 如果能成功解析且未过期，则认为令牌有效
             return true;
+        } catch (SignatureException e) {
+            // 签名异常（令牌被篡改）
+            System.err.println("JWT签名验证失败: " + e.getMessage());
+            return false;
+        } catch (MalformedJwtException e) {
+            // 令牌格式错误
+            System.err.println("JWT格式错误: " + e.getMessage());
+            return false;
+        } catch (ExpiredJwtException e) {
+            // 令牌已过期
+            System.err.println("JWT已过期: " + e.getMessage());
+            return false;
+        } catch (UnsupportedJwtException e) {
+            // 不支持的令牌
+            System.err.println("不支持的JWT: " + e.getMessage());
+            return false;
+        } catch (IllegalArgumentException e) {
+            // 空令牌
+            System.err.println("JWT字符串为空: " + e.getMessage());
+            return false;
         } catch (Exception e) {
+            // 其他异常
+            System.err.println("JWT验证过程中发生未知错误: " + e.getMessage());
             return false;
         }
     }

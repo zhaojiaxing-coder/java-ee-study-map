@@ -45,7 +45,7 @@ public class ExceptionAdvice {
     }
 
     /**
-     * 处理HandlerMethodValidationException异常
+     * 处理 HandlerMethodValidationException异常
      *
      * @param e HandlerMethodValidationException异常对象
      * @return 错误响应结果
