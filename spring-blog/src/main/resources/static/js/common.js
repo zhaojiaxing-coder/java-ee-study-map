@@ -39,12 +39,18 @@ function getUserInfo(url) {
                 $(".left .card h3").text(result.data.userName);
                 $(".left .card a").attr("href", result.data.githubUrl);
             } else {
-                // TODO: 自己完成错误处理
+                // 处理获取用户信息失败的情况
                 console.error("获取用户信息失败:", result.errMsg);
+                // 在页面上显示错误信息
+                $(".left .card h3").text("获取用户信息失败");
+                $(".left .card a").attr("href", "#");
             }
         },
         error: function(error) {
             console.error("获取用户信息时发生错误:", error);
+            // 在页面上显示错误信息
+            $(".left .card h3").text("网络错误");
+            $(".left .card a").attr("href", "#");
         }
     });
 }
