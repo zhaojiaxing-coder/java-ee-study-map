@@ -9,9 +9,11 @@ import org.hibernate.validator.constraints.Length;
 public class AddBlogRequest {
     @NotNull(message = "作者不能为空")
     private Integer userId;
+
     @NotBlank(message = "标题不能为空")
     @Length(max = 20, message = "标题不能超过20")
     private String title;
+
     @NotBlank(message = "内容不能为空")
     private String content;
 }

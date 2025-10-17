@@ -25,7 +25,6 @@ public class BlogController {
      * 获取博客列表
      *
      * @return 博客信息响应列表
-     * @GetMapping: 映射GET请求到 /blog/getList
      */
     @GetMapping("/getList")
     public List<BlogInfoResponse> getList() {
@@ -41,7 +40,6 @@ public class BlogController {
     @GetMapping("/getBlogDetail")
     public BlogInfoResponse getBlogDetail(@NotNull(message = "blogId 不能为null") Integer blogId) {
         log.info("查询博客详情, blogId:{}", blogId);
-
         return blogService.getBlogDetail(blogId);
     }
 
@@ -50,9 +48,6 @@ public class BlogController {
      *
      * @param addBlogRequest 添加博客请求对象，包含博客标题、内容等信息
      * @return 操作结果
-     * @PostMapping: 映射POST请求到 /blog/add
-     * @Validated: 启用参数验证
-     * @RequestBody: 将请求体中的JSON数据绑定到Java对象
      */
     @PostMapping("/add")
     public Result addBlog(@Validated @RequestBody AddBlogRequest addBlogRequest) {
@@ -65,9 +60,6 @@ public class BlogController {
      *
      * @param updateBlogRequest 更新博客请求对象，包含要更新的博客信息
      * @return 是否更新成功
-     * @PostMapping: 映射POST请求到 /blog/update
-     * @Validated: 启用参数验证
-     * @RequestBody: 将请求体中的JSON数据绑定到Java对象
      */
     @PostMapping("/update")
     public Boolean updateBlog(@Validated @RequestBody UpdateBlogRequest updateBlogRequest) {
@@ -80,13 +72,10 @@ public class BlogController {
      *
      * @param blogId 要删除的博客ID
      * @return 是否删除成功
-     * @PostMapping: 映射POST请求到 /blog/delete
      */
     @PostMapping("/delete")
     public Boolean deleteBlog(@NotNull Integer blogId) {
         log.info("删除博客, blogId:{}", blogId);
         return blogService.deleteBlog(blogId);
     }
-
-
 }

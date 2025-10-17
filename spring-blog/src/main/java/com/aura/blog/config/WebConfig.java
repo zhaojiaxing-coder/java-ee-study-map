@@ -10,12 +10,12 @@ import java.util.List;
 /**
  * Web配置类
  * 配置拦截器、资源处理器等Web相关组件
- * 
- * @Configuration: 标记该类为配置类
  */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
-    /** 不需要登录验证的路径列表 */
+    /**
+     * 不需要登录验证的路径列表
+     */
     List<String> excludePath = List.of(
             "/user/login",           // 用户登录接口
             "/**/**.html",           // 所有HTML页面
@@ -28,7 +28,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     /**
      * 添加拦截器
-     * 
+     *
      * @param registry 拦截器注册器
      */
     @Override

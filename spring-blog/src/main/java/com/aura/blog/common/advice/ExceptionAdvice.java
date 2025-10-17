@@ -14,7 +14,7 @@ import java.util.List;
 
 /**
  * 全局异常处理器
- * 使用@ControllerAdvice注解统一处理控制器层的异常
+ * 使用 @ControllerAdvice注解统一处理控制器层的异常
  */
 @ResponseBody
 @Slf4j

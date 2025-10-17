@@ -7,6 +7,8 @@ import lombok.Data;
 public class UpdateBlogRequest {
     @NotNull(message = "博客Id不能为空")
     private Integer id;
+
     private String title;
+
     private String content;
 }
