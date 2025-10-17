@@ -16,10 +16,13 @@ import java.util.regex.Pattern;
 public class SimpleDB {
     // 数据存储目录：所有表的数据文件（.dat）存放在此目录下
     private static final String DATA_DIR = "data";
+
     // 元数据文件：存储所有表的结构信息（表名→列名+类型的映射）
     private static final String METADATA_FILE = "metadata.properties";
+
     // 元数据容器：内存中缓存表结构，key=表名，value=列定义字符串（如"id,INT,name,STRING"）
     private Properties metadata;
+
     // 表数据容器：内存中缓存表的所有数据，key=表名，value=行数据列表（每行用Map<列名,值>存储）
     private Map<String, List<Map<String, Object>>> storage;
 
@@ -79,7 +82,6 @@ public class SimpleDB {
     /**
      * 加载表数据：根据元数据中的表名，从data目录读取对应.dat文件到内存storage容器
      * 核心逻辑：按表名匹配数据文件，逐行解析数据并转换为对应类型
-     * 【修复点1】添加字段数校验，解决下标越界问题
      */
     private void loadStorage() {
         File dataDir = new File(DATA_DIR);
@@ -114,7 +116,6 @@ public class SimpleDB {
                         // 元数据columns数组长度是"列数×2"（每个列包含名称和类型），因此列数=长度/2
                         int expectedColCount = columns.length / 2;
                         if (values.length != expectedColCount) {
-                            // 抛出自定义异常，明确提示错误原因（避免模糊的下标越界）
                             throw new RuntimeException(
                                     "表[" + tableName + "]数据格式错误：" +
                                             "预期" + expectedColCount + "个字段，实际" + values.length + "个字段（行内容：" + line + "）"
@@ -246,11 +247,11 @@ public class SimpleDB {
                     dropTable(sql);      // 删除表
                 } else if (sql.startsWith("SELECT * FROM")) {
                     displayTable(sql);   // 显示表结构和数据
-                } else if (sql.equalsIgnoreCase("SHOW TABLES")) {
-                    showAllTables();     // 显示所有表名（新增功能）
+                } else if (sql.trim().replaceAll(";", "").equalsIgnoreCase("SHOW TABLES")) {
+                    showAllTables();     // 显示所有表名
                 } else {
                     // 不支持的命令，提示用户
-                    System.out.println("Unsupported command: " + sql);
+                    System.out.println("不支持的命令:  " + sql);
                 }
             } catch (Exception e) {
                 // 打印异常信息（如语法错误、表不存在等）
@@ -274,9 +275,8 @@ public class SimpleDB {
     // ======================== 核心SQL操作实现 ========================
 
     /**
-     * 处理CREATE TABLE命令：创建新表并定义结构
+     * 处理 CREATE TABLE命令：创建新表并定义结构
      * 语法示例：CREATE TABLE student (id INT, name STRING, age INT);
-     * 【修复点2】修复元数据末尾多逗号问题，避免解析时数组长度异常
      */
     private void createTable(String sql) {
         // 正则表达式：匹配表名和列定义（忽略大小写）
@@ -301,7 +301,6 @@ public class SimpleDB {
             // 构建元数据字符串（格式："列名1,类型1,列名2,类型2"）
             StringBuilder metaBuilder = new StringBuilder();
 
-            // 【关键修改】用普通for循环遍历，控制末尾不添加逗号
             // 原增强for循环会在最后一列后也加逗号，导致元数据格式错误（如"id,INT,"）
             for (int i = 0; i < columns.length; i++) {
                 String col = columns[i].trim();  // 去除列定义的前后空格（如" name STRING"→"name STRING"）
@@ -336,7 +335,7 @@ public class SimpleDB {
     }
 
     /**
-     * 处理INSERT INTO命令：向表中插入一条记录
+     * 处理 INSERT INTO命令：向表中插入一条记录
      * 语法示例：INSERT INTO student (id, name, age) VALUES (1, '张三', 20);
      */
     private void insertData(String sql) {
@@ -389,7 +388,7 @@ public class SimpleDB {
     }
 
     /**
-     * 处理ALTER TABLE命令：为表添加新列（仅支持添加列操作）
+     * 处理 ALTER TABLE命令：为表添加新列（仅支持添加列操作）
      * 语法示例：ALTER TABLE student ADD gender STRING;
      */
     private void alterTable(String sql) {
@@ -431,7 +430,7 @@ public class SimpleDB {
     }
 
     /**
-     * 处理DELETE FROM命令：删除表中符合条件的记录（支持WHERE子句或删除所有）
+     * 处理 DELETE FROM命令：删除表中符合条件的记录（支持WHERE子句或删除所有）
      * 语法示例：DELETE FROM student WHERE age < 20;（带条件）或DELETE FROM student;（删除所有）
      */
     private void deleteData(String sql) {
@@ -529,13 +528,13 @@ public class SimpleDB {
     }
 
     /**
-     * 处理UPDATE命令：更新表中符合条件的记录（支持WHERE子句或更新所有）
+     * 处理 UPDATE命令：更新表中符合条件的记录（支持WHERE子句或更新所有）
      * 语法示例：UPDATE student SET age=19 WHERE id=2;（带条件）或UPDATE student SET age=19;（更新所有）
      */
     private void updateData(String sql) {
         // 正则表达式：匹配表名、修改列、新值、可选的WHERE条件
         Pattern pattern = Pattern.compile(
-                "UPDATE (\\w+) SET (\\w+)=(\\w+)( WHERE (.+))?",
+                "UPDATE (\\w+) SET (\\w+)\\s*=\\s*([^,]+?)( WHERE (.+))?",
                 Pattern.CASE_INSENSITIVE
         );
         Matcher matcher = pattern.matcher(sql);
@@ -645,7 +644,7 @@ public class SimpleDB {
     }
 
     /**
-     * 处理DROP TABLE命令：删除表（包括结构和数据）
+     * 处理 DROP TABLE命令：删除表（包括结构和数据）
      * 语法示例：DROP TABLE student;
      */
     private void dropTable(String sql) {
@@ -678,7 +677,7 @@ public class SimpleDB {
     }
 
     /**
-     * 处理SELECT * FROM命令：显示表的结构和所有数据
+     * 处理 SELECT * FROM命令：显示表的结构和所有数据
      * 语法示例：SELECT * FROM student;
      */
     private void displayTable(String sql) {
@@ -730,7 +729,7 @@ public class SimpleDB {
     }
 
     /**
-     * 显示所有表名（补充SHOW TABLES功能）
+     * 显示所有表名（SHOW TABLES功能）
      * 语法示例：SHOW TABLES;
      */
     private void showAllTables() {
@@ -747,3 +746,27 @@ public class SimpleDB {
         }
     }
 }
+
+/*
+ *  删除
+ * INSERT INTO test_delete (id, name, score) VALUES (1, 'Alice', 85);
+INSERT INTO test_delete (id, name, score) VALUES (2, 'Bob', 60);
+INSERT INTO test_delete (id, name, score) VALUES (3, 'Charlie', 90);
+*
+* DELETE FROM test_delete;
+*
+* DELETE FROM test_delete WHERE score > 80;
+*
+*
+* 更新
+* INSERT INTO test_update (id, product, price) VALUES (1, 'Apple', 5);
+INSERT INTO test_update (id, product, price) VALUES (2, 'Banana', 3);
+*
+* UPDATE test_update SET product = 'Grape' WHERE id = 1;
+*
+* alter
+*INSERT INTO test_alter_insert (id, name) VALUES (1, 'Tom');
+* ALTER TABLE test_alter_insert ADD age INT;
+* INSERT INTO test_alter_insert (id, name, age) VALUES (2, 'Jerry', 20);
+* SELECT * FROM test_alter_insert;
+ */
