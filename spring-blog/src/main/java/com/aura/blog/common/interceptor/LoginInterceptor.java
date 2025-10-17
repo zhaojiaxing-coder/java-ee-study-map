@@ -26,19 +26,14 @@ public class LoginInterceptor implements HandlerInterceptor {
      */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
-        /**
-         * 1. 获取token
-         * 2. 校验token
-         * 3. 返回
-         */
         String userToken = request.getHeader(Constants.HEADER_USER_TOKEN_KEY);
         log.info("从header中获取到token. url:{}, userToken:{}", request.getRequestURI(), userToken);
-        Boolean check = JwtUtils.check(userToken);
-        if (check) {
-            return true;
+        Boolean checkToken = JwtUtils.check(userToken);
+        if (!checkToken) {
+            log.error("token校验失败, token:{}", userToken);
+            response.setStatus(HttpStatus.UNAUTHORIZED.value());
+            return false;
         }
-        log.error("token校验失败, token:{}", userToken);
-        response.setStatus(HttpStatus.UNAUTHORIZED.value());
-        return false;
+        return true;
     }
 }

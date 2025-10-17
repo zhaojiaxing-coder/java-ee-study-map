@@ -35,6 +35,5 @@ public class Md5Utils {
         String secretPassword = DigestUtils.md5DigestAsHex((salt + inputPassword).getBytes(StandardCharsets.UTF_8));
 
         return sqlPassword.equals(salt + secretPassword);
-
     }
 }

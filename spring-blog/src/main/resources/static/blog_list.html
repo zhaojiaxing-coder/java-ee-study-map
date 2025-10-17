@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
+<!-- 博客列表页面：展示所有博客文章列表和用户信息 -->
 
 <head>
     <meta charset="UTF-8">
@@ -7,91 +8,98 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>博客列表页</title>
 
+    <!-- 引入公共样式和列表页面专用样式 -->
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/list.css">
-
 </head>
 
 <body>
-<div class="nav">
-    <img src="pic/logo2.jpg" alt="">
-    <span class="blog-title">我的博客系统</span>
-    <div class="space"></div>
-    <a class="nav-span" href="blog_list.html">主页</a>
-    <a class="nav-span" href="blog_edit.html">写博客</a>
-    <a class="nav-span" href="#" onclick="logout()">注销</a>
-</div>
+    <!-- 顶部导航栏 -->
+    <div class="nav">
+        <img src="pic/logo2.jpg" alt="博客系统Logo">
+        <span class="blog-title">我的博客系统</span>
+        <div class="space"></div>
+        <a class="nav-span" href="blog_list.html">主页</a>
+        <a class="nav-span" href="blog_edit.html">写博客</a>
+        <!-- 注销功能 -->
+        <a class="nav-span" href="#" onclick="logout()">注销</a>
+    </div>
 
-<div class="container">
-    <div class="left">
-        <div class="card">
-            <img src="pic/doge.jpg" alt="">
-            <h3></h3>
-            <a href="#">GitHub 地址</a>
-            <div class="row">
-                <span>文章</span>
-                <span>分类</span>
-            </div>
-            <div class="row">
-                <span>2</span>
-                <span>1</span>
+    <!-- 页面主体内容 -->
+    <div class="container">
+        <!-- 左侧用户信息区域 -->
+        <div class="left">
+            <div class="card">
+                <img src="pic/doge.jpg" alt="用户头像">
+                <!-- 用户名将通过JavaScript动态填充 -->
+                <h3></h3>
+                <!-- GitHub链接将通过JavaScript动态填充 -->
+                <a href="#" target="_blank">GitHub 地址</a>
+                <div class="row">
+                    <span>文章</span>
+                    <span>分类</span>
+                </div>
+                <div class="row">
+                    <span>2</span>
+                    <span>1</span>
+                </div>
             </div>
         </div>
+        
+        <!-- 右侧博客列表区域 -->
+        <div class="right">
+            <!-- 博客列表将通过JavaScript动态生成 -->
+        </div>
     </div>
-    <div class="right">
 
-    </div>
-</div>
-<script src="js/jquery.min.js"></script>
-<script src="js/common.js"></script>
-<script>
-    getBlogList();
-    getUserInfo("/user/getUserInfo?userId=" + localStorage.getItem("loginUserId"));
-    // function getUserInfo(){
-    //     $.ajax({
-    //         type:"get",
-    //         url: "/user/getUserInfo?userId="+ localStorage.getItem("loginUserId"),
-    //         success:function(result){
-    //             if(result.code==200 && result.data!=null){
-    //                 $(".left .card h3").text(result.data.userName);
-    //                 $(".left .card a").attr("href", result.data.githubUrl);
-    //             }else{
-    //                 //TODO  自己完成
-    //             }
-    //         }
-    //     });
-    // }
-    function getBlogList() {
-        $.ajax({
-            type: "get",
-            url: "/blog/getList",
-            success: function (result) {
-                if (result.code == 200 && result.data != null) {
-                    let blogs = result.data;
-                    let finalHtml = "";
-                    for (let blog of blogs) {
-                        finalHtml += '<div class="blog">';
-                        finalHtml += '<div class="title">' + blog.title + '</div>';
-                        finalHtml += '<div class="date">' + blog.createTime + '</div>';
-                        finalHtml += '<div class="desc">' + blog.content + '</div>';
-                        finalHtml += '<a class="detail" href="blog_detail.html?blogId=' + blog.id + '">查看全文&gt;&gt;</a>';
-                        finalHtml += '</div>';
+    <!-- 引入jQuery库和公共JavaScript文件 -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/common.js"></script>
+    <script>
+        // 页面加载时获取博客列表和用户信息
+        getBlogList();
+        getUserInfo("/user/getUserInfo?userId=" + localStorage.getItem("loginUserId"));
+
+        /**
+         * 获取博客列表
+         * 通过Ajax从后端获取所有博客文章并动态渲染到页面
+         */
+        function getBlogList() {
+            $.ajax({
+                type: "get",
+                url: "/blog/getList",
+                success: function (result) {
+                    if (result.code == 200 && result.data != null) {
+                        // 成功获取博客列表数据
+                        let blogs = result.data;
+                        let finalHtml = "";
+                        
+                        // 遍历博客列表，为每篇博客生成HTML元素
+                        for (let blog of blogs) {
+                            finalHtml += '<div class="blog">';
+                            finalHtml += '<div class="title">' + blog.title + '</div>';
+                            finalHtml += '<div class="date">' + blog.createTime + '</div>';
+                            finalHtml += '<div class="desc">' + blog.content + '</div>';
+                            finalHtml += '<a class="detail" href="blog_detail.html?blogId=' + blog.id + '">查看全文&gt;&gt;</a>';
+                            finalHtml += '</div>';
+                        }
+                        
+                        // 将生成的HTML插入到右侧区域
+                        $(".right").html(finalHtml);
+                    } else {
+                        // 获取博客列表失败的处理
+                        console.error("获取博客列表失败:", result.errMsg);
                     }
-                    $(".right").html(finalHtml);
-                } else {
-                    //TODO 自行添加
+                },
+                error: function (error) {
+                    // 处理HTTP错误状态码（如401未授权）
+                    if (error.status == 401) {
+                        location.href = "blog_login.html";
+                    }
                 }
-            },
-            error: function (error) {
-                if (error.status == 401) {
-                    location.href = "blog_login.html";
-                }
-
-            }
-        });
-    }
-
-</script>
+            });
+        }
+    </script>
 </body>
 
 </html>

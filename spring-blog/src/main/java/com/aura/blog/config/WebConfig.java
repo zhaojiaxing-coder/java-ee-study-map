@@ -14,7 +14,7 @@ import java.util.List;
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
     /**
-     * 不需要登录验证的路径列表
+     * 过滤路径列表
      */
     List<String> excludePath = List.of(
             "/user/login",           // 用户登录接口
