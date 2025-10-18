@@ -1,18 +1,20 @@
 spring:
-  profiles:
-    active: dev
+  application:
+    name: spring-blog
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/java_blog_spring?characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+server:
+  port: 9090
+
 logging:
   file:
     name: spring-blog.log
 
-# SpringDoc配置
-springdoc:
-  group-configs:
-    - group: 'default'
-      packages-to-scan: com.aura.blog.controller
-
-# Knife4j配置
-knife4j:
-  enable: true
-  setting:
-    language: zh_cn

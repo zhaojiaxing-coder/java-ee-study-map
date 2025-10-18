@@ -33,7 +33,7 @@ public class BlogServiceImpl implements BlogService {
                 new LambdaQueryWrapper<Blog>().eq(Blog::getDeleteFlag, Constants.NOT_DELETE)
                         .orderByDesc(Blog::getUpdateTime)
         );
-        return blogs.stream().map(blogInfo -> BeanTransUtils.trans(blogInfo))
+        return blogs.stream().map(BeanTransUtils::trans)
                 .collect(Collectors.toList());
     }
 

@@ -55,6 +55,13 @@ public class ResponseAdvice implements ResponseBodyAdvice {
     @Override
     public Object beforeBodyWrite(Object body, MethodParameter returnType, MediaType selectedContentType, Class selectedConverterType, ServerHttpRequest request, ServerHttpResponse response) {
         // 如果已经是Result类型，直接返回
+        String path = request.getURI().getPath();
+
+        // 放行swagger
+        if (path.startsWith("/v3/api-docs") || path.startsWith("/swagger-ui") || path.startsWith("/swagger-resources")) {
+            return body;
+        }
+
         if (body instanceof Result<?>) {
             return body;
         }

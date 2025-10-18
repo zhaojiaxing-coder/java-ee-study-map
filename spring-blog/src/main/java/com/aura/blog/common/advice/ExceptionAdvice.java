@@ -7,10 +7,6 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.method.annotation.HandlerMethodValidationException;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * 全局异常处理器
@@ -44,20 +40,6 @@ public class ExceptionAdvice {
         return Result.error(e.getMessage());
     }
 
-    /**
-     * 处理 HandlerMethodValidationException异常
-     *
-     * @param e HandlerMethodValidationException异常对象
-     * @return 错误响应结果
-     */
-    @ExceptionHandler
-    public Result error(HandlerMethodValidationException e) {
-        log.error("发生异常, e:", e);
-        List<String> errors = new ArrayList<>();
-        e.getAllErrors().forEach(error ->
-                errors.add(error.getDefaultMessage()));
-        return Result.error(errors.toString());
-    }
 
     /**
      * 处理方法参数验证异常
@@ -65,7 +47,6 @@ public class ExceptionAdvice {
      * @param e 方法参数验证异常对象
      * @return 错误响应结果
      */
-    //    @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler
     public Result error(MethodArgumentNotValidException e) {
         log.error("发生异常, e:", e);

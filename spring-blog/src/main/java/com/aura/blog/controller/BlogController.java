@@ -9,6 +9,8 @@ import com.aura.blog.service.BlogService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.annotation.Resource;
 import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
@@ -32,6 +34,10 @@ public class BlogController {
      */
     @GetMapping("/getList")
     @Operation(summary = "获取博客列表", description = "获取所有未删除的博客列表，按更新时间倒序排列")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "获取成功"),
+        @ApiResponse(responseCode = "401", description = "未认证")
+    })
     public List<BlogInfoResponse> getList() {
         return blogService.getList();
     }
@@ -44,6 +50,12 @@ public class BlogController {
      */
     @GetMapping("/getBlogDetail")
     @Operation(summary = "获取博客详情", description = "根据博客ID获取博客详细信息")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "获取成功"),
+        @ApiResponse(responseCode = "400", description = "请求参数错误"),
+        @ApiResponse(responseCode = "401", description = "未认证"),
+        @ApiResponse(responseCode = "404", description = "博客不存在")
+    })
     public BlogInfoResponse getBlogDetail(@Parameter(description = "博客ID") @NotNull(message = "blogId 不能为null") Integer blogId) {
         log.info("查询博客详情, blogId:{}", blogId);
         return blogService.getBlogDetail(blogId);
@@ -57,6 +69,11 @@ public class BlogController {
      */
     @PostMapping("/add")
     @Operation(summary = "添加博客", description = "发布新的博客文章")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "发布成功"),
+        @ApiResponse(responseCode = "400", description = "请求参数错误"),
+        @ApiResponse(responseCode = "401", description = "未认证")
+    })
     public Result addBlog(@Validated @RequestBody AddBlogRequest addBlogRequest) {
         log.info("发布博客, request:{}", addBlogRequest);
         return Result.ok(blogService.addBlog(addBlogRequest));
@@ -70,6 +87,12 @@ public class BlogController {
      */
     @PostMapping("/update")
     @Operation(summary = "更新博客", description = "更新已存在的博客文章")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "更新成功"),
+        @ApiResponse(responseCode = "400", description = "请求参数错误"),
+        @ApiResponse(responseCode = "401", description = "未认证"),
+        @ApiResponse(responseCode = "404", description = "博客不存在")
+    })
     public Boolean updateBlog(@Validated @RequestBody UpdateBlogRequest updateBlogRequest) {
         log.info("修改博客, request:{}", updateBlogRequest);
         return blogService.updateBlog(updateBlogRequest);
@@ -83,6 +106,12 @@ public class BlogController {
      */
     @PostMapping("/delete")
     @Operation(summary = "删除博客", description = "逻辑删除指定的博客文章")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "删除成功"),
+        @ApiResponse(responseCode = "400", description = "请求参数错误"),
+        @ApiResponse(responseCode = "401", description = "未认证"),
+        @ApiResponse(responseCode = "404", description = "博客不存在")
+    })
     public Boolean deleteBlog(@Parameter(description = "博客ID") @NotNull Integer blogId) {
         log.info("删除博客, blogId:{}", blogId);
         return blogService.deleteBlog(blogId);
