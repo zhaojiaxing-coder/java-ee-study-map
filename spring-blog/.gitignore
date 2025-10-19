@@ -36,4 +36,4 @@ build/
 
 ### Mac OS ###
 .DS_Store
-/spring-blog.log
+/spring-blogInfo.log
