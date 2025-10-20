@@ -23,38 +23,36 @@ CREATE TABLE IF NOT EXISTS `book_category` (
                                                `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
                                                `name` varchar(50) NOT NULL COMMENT '分类名称',
                                                `description` varchar(200) DEFAULT NULL COMMENT '分类描述',
+                                               `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+                                               `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
                                                PRIMARY KEY (`id`),
                                                UNIQUE KEY `uk_name` (`name`) COMMENT '分类名称唯一'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='图书分类表';
 
--- 3. 图书表（book）
+-- 3. 图书表（book）【已删除外键，修正语法】
 CREATE TABLE IF NOT EXISTS `book` (
                                       `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
                                       `title` varchar(100) NOT NULL COMMENT '图书标题',
                                       `author` varchar(100) NOT NULL COMMENT '作者',
                                       `isbn` varchar(20) NOT NULL COMMENT 'ISBN编号',
-                                      `category_id` bigint NOT NULL COMMENT '所属分类ID',
+                                      `category_id` bigint NOT NULL COMMENT '所属分类ID（关联book_category.id）',
                                       `stock` int NOT NULL DEFAULT 0 COMMENT '库存数量',
                                       `description` text COMMENT '图书简介',
                                       `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
                                       `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
                                       PRIMARY KEY (`id`),
-                                      UNIQUE KEY `uk_isbn` (`isbn`) COMMENT 'ISBN唯一',
-                                      KEY `fk_book_category` (`category_id`),
-                                      CONSTRAINT `fk_book_category` FOREIGN KEY (`category_id`) REFERENCES `book_category` (`id`) COMMENT '关联图书分类表'
+                                      UNIQUE KEY `uk_isbn` (`isbn`) COMMENT 'ISBN唯一'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='图书表';
 
--- 4. 借阅记录表（borrow_record）
+-- 4. 借阅记录表（borrow_record）【已删除外键，修正语法】
 CREATE TABLE IF NOT EXISTS `borrow_record` (
                                                `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
-                                               `user_id` bigint NOT NULL COMMENT '借阅人ID',
-                                               `book_id` bigint NOT NULL COMMENT '图书ID',
+                                               `user_id` bigint NOT NULL COMMENT '借阅人ID（关联user.id）',
+                                               `book_id` bigint NOT NULL COMMENT '图书ID（关联book.id）',
                                                `borrow_time` datetime NOT NULL COMMENT '借阅时间',
                                                `return_time` datetime DEFAULT NULL COMMENT '归还时间（null表示未归还）',
                                                `status` tinyint NOT NULL DEFAULT 0 COMMENT '状态（0-未归还，1-已归还）',
-                                               PRIMARY KEY (`id`),
-                                               KEY `fk_borrow_user` (`user_id`),
-                                               KEY `fk_borrow_book` (`book_id`),
-                                               CONSTRAINT `fk_borrow_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) COMMENT '关联用户表',
-                                               CONSTRAINT `fk_borrow_book` FOREIGN KEY (`book_id`) REFERENCES `book` (`id`) COMMENT '关联图书表'
+                                               `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+                                               `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+                                               PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='借阅记录表';
