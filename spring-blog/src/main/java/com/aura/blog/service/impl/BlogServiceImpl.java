@@ -3,7 +3,7 @@ package com.aura.blog.service.impl;
 import com.aura.blog.dto.request.AddBlogRequest;
 import com.aura.blog.dto.request.UpdateBlogRequest;
 import com.aura.blog.dto.response.BlogInfoResponse;
-import com.aura.blog.entity.Blog;
+import com.aura.blog.entity.BlogInfo;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.aura.blog.common.constant.Constants;
 import com.aura.blog.common.exception.BlogException;
@@ -29,11 +29,11 @@ public class BlogServiceImpl implements BlogService {
      */
     @Override
     public List<BlogInfoResponse> getList() {
-        List<Blog> blogs = blogInfoMapper.selectList(
-                new LambdaQueryWrapper<Blog>().eq(Blog::getDeleteFlag, Constants.NOT_DELETE)
-                        .orderByDesc(Blog::getUpdateTime)
+        List<BlogInfo> blogInfos = blogInfoMapper.selectList(
+                new LambdaQueryWrapper<BlogInfo>().eq(BlogInfo::getDeleteFlag, Constants.NOT_DELETE)
+                        .orderByDesc(BlogInfo::getUpdateTime)
         );
-        return blogs.stream().map(BeanTransUtils::trans)
+        return blogInfos.stream().map(BeanTransUtils::trans)
                 .collect(Collectors.toList());
     }
 
@@ -55,10 +55,10 @@ public class BlogServiceImpl implements BlogService {
      * @return 博客信息对象
      */
     @Override
-    public Blog getBlogInfo(Integer blogId){
+    public BlogInfo getBlogInfo(Integer blogId){
         return blogInfoMapper.selectOne(
-                new LambdaQueryWrapper<Blog>().eq(Blog::getDeleteFlag, Constants.NOT_DELETE)
-                        .eq(Blog::getId, blogId));
+                new LambdaQueryWrapper<BlogInfo>().eq(BlogInfo::getDeleteFlag, Constants.NOT_DELETE)
+                        .eq(BlogInfo::getId, blogId));
     }
 
     /**
@@ -69,9 +69,9 @@ public class BlogServiceImpl implements BlogService {
      */
     @Override
     public Boolean addBlog(AddBlogRequest addBlogRequest) {
-        Blog blog = BeanTransUtils.transBlogInfo(addBlogRequest);
+        BlogInfo blogInfo = BeanTransUtils.transBlogInfo(addBlogRequest);
         try {
-            blogInfoMapper.insert(blog);
+            blogInfoMapper.insert(blogInfo);
             return true;
         }catch (Exception e){
             throw new BlogException("博客发布失败");
@@ -86,9 +86,9 @@ public class BlogServiceImpl implements BlogService {
      */
     @Override
     public Boolean updateBlog(UpdateBlogRequest updateBlogRequest) {
-        Blog blog = BeanTransUtils.transBlogInfo(updateBlogRequest);
+        BlogInfo blogInfo = BeanTransUtils.transBlogInfo(updateBlogRequest);
         try {
-            int i = blogInfoMapper.updateById(blog);
+            int i = blogInfoMapper.updateById(blogInfo);
             return i==1;
         }catch (Exception e){
             throw new BlogException("博客更新失败");
@@ -103,14 +103,50 @@ public class BlogServiceImpl implements BlogService {
      */
     @Override
     public Boolean deleteBlog(Integer blogId) {
-        Blog blog = new Blog();
-        blog.setId(blogId);
-        blog.setDeleteFlag(Constants.IS_DELETE);
+        BlogInfo blogInfo = new BlogInfo();
+        blogInfo.setId(blogId);
+        blogInfo.setDeleteFlag(Constants.IS_DELETE);
         try {
-            int i = blogInfoMapper.updateById(blog);
+            int i = blogInfoMapper.updateById(blogInfo);
             return i==1;
         }catch (Exception e){
             throw new BlogException("博客更新失败");
         }
+    }
+    
+    /**
+     * 根据用户ID获取该用户的所有博客列表
+     * 
+     * @param userId 用户ID
+     * @return 博客信息响应列表
+     */
+    @Override
+    public List<BlogInfoResponse> getBlogsByUserId(Integer userId) {
+        List<BlogInfo> blogInfos = blogInfoMapper.selectList(
+                new LambdaQueryWrapper<BlogInfo>()
+                        .eq(BlogInfo::getUserId, userId)
+                        .eq(BlogInfo::getDeleteFlag, Constants.NOT_DELETE)
+                        .orderByDesc(BlogInfo::getUpdateTime)
+        );
+        return blogInfos.stream().map(BeanTransUtils::trans)
+                .collect(Collectors.toList());
+    }
+    
+    /**
+     * 搜索博客（根据标题关键字）
+     * 
+     * @param keyword 搜索关键字
+     * @return 博客信息响应列表
+     */
+    @Override
+    public List<BlogInfoResponse> searchBlogs(String keyword) {
+        List<BlogInfo> blogInfos = blogInfoMapper.selectList(
+                new LambdaQueryWrapper<BlogInfo>()
+                        .like(BlogInfo::getTitle, keyword)
+                        .eq(BlogInfo::getDeleteFlag, Constants.NOT_DELETE)
+                        .orderByDesc(BlogInfo::getUpdateTime)
+        );
+        return blogInfos.stream().map(BeanTransUtils::trans)
+                .collect(Collectors.toList());
     }
 }

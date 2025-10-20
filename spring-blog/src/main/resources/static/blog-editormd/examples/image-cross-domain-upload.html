@@ -32,10 +32,10 @@
 
 #### 跨域上传示例 PHP 版
 
-当前域名：blog.xxx.com/post.php
+当前域名：blogInfo.xxx.com/post.php
 
 ```html
-&lt;form method="post" target="upload-iframe" enctype="multipart/form-data" action="http://static.xxx.com/uploader.php?callback=http://blog.xxx.com/upload-callback.html"&gt;
+&lt;form method="post" target="upload-iframe" enctype="multipart/form-data" action="http://static.xxx.com/uploader.php?callback=http://blogInfo.xxx.com/upload-callback.html"&gt;
     &lt;input type="file" name="file" accept="image/*" /&gt;
     &lt;input type="submit" id="submit" value="开始上传" /&gt;
 &lt;/form&gt;
@@ -59,7 +59,7 @@ exit;
 ?&gt;
 ```
 
-当前域名：blog.xxx.com/upload-callback.html
+当前域名：blogInfo.xxx.com/upload-callback.html
 
 ```html
 &lt;script type="text/javascript"&gt; 

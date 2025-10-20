@@ -17,7 +17,7 @@
     <!-- 顶部导航栏 -->
     <div class="nav">
         <img src="pic/logo2.jpg" alt="博客系统Logo">
-        <span class="blog-title">我的博客系统</span>
+        <span class="blogInfo-title">我的博客系统</span>
         <div class="space"></div>
         <a class="nav-span" href="blog_list.html">主页</a>
         <a class="nav-span" href="blog_edit.html">写博客</a>
@@ -60,15 +60,15 @@
     </div>
 
     <!-- 引入 editor.md 的依赖 -->
-    <link rel="stylesheet" href="blog-editormd/css/editormd.css" />
+    <link rel="stylesheet" href="blogInfo-editormd/css/editormd.css" />
     <script src="js/jquery.min.js"></script>
-    <script src="blog-editormd/lib/marked.min.js"></script>
-    <script src="blog-editormd/lib/prettify.min.js"></script>
-    <script src="blog-editormd/editormd.js"></script>
+    <script src="blogInfo-editormd/lib/marked.min.js"></script>
+    <script src="blogInfo-editormd/lib/prettify.min.js"></script>
+    <script src="blogInfo-editormd/editormd.js"></script>
     <script src="js/common.js"></script>
     <script>
         // 页面加载时获取作者信息和博客详情
-        getUserInfo("/user/getAuthorInfo" + location.search);
+        getUserInfo("/userInfo/getAuthorInfo" + location.search);
         getBlogDetail();
 
         /**
@@ -83,7 +83,7 @@
             
             $.ajax({
                 type: "post",
-                url: "/blog/delete?blogId=" + id,
+                url: "/blogInfo/delete?blogId=" + id,
                 success: function(result){
                     if(result.code == 200 && result.data){
                         // 删除成功，提示用户并跳转到博客列表页
@@ -108,29 +108,29 @@
         function getBlogDetail() {
             $.ajax({
                 type: "get",
-                url: "/blog/getBlogDetail" + location.search,
+                url: "/blogInfo/getBlogDetail" + location.search,
                 success: function (result) {
                     if (result.code == 200 && result.data != null) {
                         // 成功获取博客详情数据
-                        let blog = result.data;
+                        let blogInfo = result.data;
                         
                         // 填充博客标题和创建时间
-                        $(".title").text(blog.title);
-                        $(".date").text(blog.createTime);
+                        $(".title").text(blogInfo.title);
+                        $(".date").text(blogInfo.createTime);
                         
                         // 使用editor.md将markdown内容转换为HTML并显示
                         editormd.markdownToHTML("detail", {
-                            markdown: blog.content,
+                            markdown: blogInfo.content,
                         });
                         
                         // 检查当前用户是否为博客作者，如果是则显示编辑和删除按钮
                         let loginUserId = localStorage.getItem("loginUserId");
-                        if(loginUserId == blog.userId){
+                        if(loginUserId == blogInfo.userId){
                             // 构造操作按钮HTML
                             let finalHtml = '';
                             finalHtml += '<div class="operating">';
-                            finalHtml += '<button onclick="window.location.href=\'blog_update.html?blogId='+blog.id+'\'">编辑</button>';
-                            finalHtml += '<button onclick="deleteBlog('+blog.id+')">删除</button>';
+                            finalHtml += '<button onclick="window.location.href=\'blog_update.html?blogId='+blogInfo.id+'\'">编辑</button>';
+                            finalHtml += '<button onclick="deleteBlog('+blogInfo.id+')">删除</button>';
                             finalHtml += '</div>';
                             
                             // 将操作按钮添加到内容区域

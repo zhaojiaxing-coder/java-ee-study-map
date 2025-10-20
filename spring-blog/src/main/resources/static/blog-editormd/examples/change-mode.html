@@ -153,7 +153,7 @@ puts "I still need " +
     $app = new Phalcon\Mvc\Micro();
 
     //Set a route with the name "show-post"
-    $app->get('/blog/{year}/{title}', function ($year, $title) use ($app) {
+    $app->get('/blogInfo/{year}/{title}', function ($year, $title) use ($app) {
 
         //.. show the post here
         return $year.$title;
@@ -221,7 +221,7 @@ int main(int argc, char *argv[])
 
     return a.exec();
 }</textarea>
-<textarea id="java-code">package com.demo.blog;
+<textarea id="java-code">package com.demo.blogInfo;
 
 import com.jfinal.aop.Before;
 import com.jfinal.core.Controller;
@@ -230,7 +230,7 @@ import com.jfinal.core.Controller;
 public class BlogController extends Controller {
 	public void index() {
 		setAttr("blogPage", Blog.me.paginate(getParaToInt(0, 1), 10));
-		render("blog.html");
+		render("blogInfo.html");
 	}
 
 	public void add() {
@@ -239,22 +239,22 @@ public class BlogController extends Controller {
 	@Before(BlogValidator.class)
 	public void save() {
 		getModel(Blog.class).save();
-		redirect("/blog");
+		redirect("/blogInfo");
 	}
 
 	public void edit() {
-		setAttr("blog", Blog.me.findById(getParaToInt()));
+		setAttr("blogInfo", Blog.me.findById(getParaToInt()));
 	}
 
 	@Before(BlogValidator.class)
 	public void update() {
 		getModel(Blog.class).update();
-		redirect("/blog");
+		redirect("/blogInfo");
 	}
 
 	public void delete() {
 		Blog.me.deleteById(getParaToInt());
-		redirect("/blog");
+		redirect("/blogInfo");
 	}
 }
 </textarea>

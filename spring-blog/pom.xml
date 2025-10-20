@@ -10,7 +10,7 @@
     </parent>
 
     <groupId>com.aura</groupId>
-    <artifactId>spring-blog</artifactId>
+    <artifactId>spring-blogInfo</artifactId>
     <version>1.0-SNAPSHOT</version>
     <description>Blog project for Spring Boot</description>
 
@@ -81,10 +81,6 @@
             <scope>runtime</scope>
             <optional>true</optional>
         </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
 
         <dependency>
             <groupId>org.springdoc</groupId>
@@ -116,6 +112,14 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
             </plugin>
         </plugins>
     </build>

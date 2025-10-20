@@ -3,6 +3,8 @@ package com.aura.blog.service.impl;
 import com.aura.blog.dto.request.UserLoginRequest;
 import com.aura.blog.dto.response.UserInfoResponse;
 import com.aura.blog.dto.response.UserLoginResponse;
+import com.aura.blog.entity.BlogInfo;
+import com.aura.blog.entity.UserInfo;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.aura.blog.common.constant.Constants;
 import com.aura.blog.common.exception.BlogException;
@@ -10,15 +12,16 @@ import com.aura.blog.common.util.BeanTransUtils;
 import com.aura.blog.common.util.JwtUtils;
 import com.aura.blog.common.util.Md5Utils;
 import com.aura.blog.mapper.UserInfoMapper;
-import com.aura.blog.entity.Blog;
-import com.aura.blog.entity.User;
 import com.aura.blog.service.BlogService;
 import com.aura.blog.service.UserService;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -34,8 +37,8 @@ public class UserServiceImpl implements UserService {
          * 1. 判断密码是否正确
          * 2. 如果正确, 返回token
          */
-        User user = selectUserInfoByName(loginRequest.getUserName());
-        if (user ==null){
+        UserInfo userInfo = selectUserInfoByName(loginRequest.getUserName());
+        if (userInfo ==null){
             //用户不存在
             throw new BlogException("用户不存在");
         }
@@ -43,16 +46,16 @@ public class UserServiceImpl implements UserService {
 //            //密码不正确
 //            throw new BlogException("密码不正确");
 //        }
-        if (!Md5Utils.verify(loginRequest.getPassword(), user.getPassword())){
+        if (!Md5Utils.verify(loginRequest.getPassword(), userInfo.getPassword())){
             //密码不正确
             throw new BlogException("密码不正确");
         }
         //密码正确
         Map<String, Object> map = new HashMap<>();
-        map.put("id", user.getId());
-        map.put("name", user.getUserName());
+        map.put("id", userInfo.getId());
+        map.put("name", userInfo.getUserName());
         String token = JwtUtils.genJwt(map);
-        return new UserLoginResponse(user.getId(), token);
+        return new UserLoginResponse(userInfo.getId(), token);
     }
 
     @Override
@@ -62,26 +65,89 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserInfoResponse getAuthorInfo(Integer blogId) {
-        Blog blog = blogService.getBlogInfo(blogId);
-        if (blog ==null){
+        BlogInfo blogInfo = blogService.getBlogInfo(blogId);
+        if (blogInfo ==null){
             throw new BlogException("博客不存在");
         }
-        return BeanTransUtils.transUser(selectUserInfoById(blog.getUserId()));
+        return BeanTransUtils.transUser(selectUserInfoById(blogInfo.getUserId()));
+    }
+    
+    @Override
+    public List<UserInfoResponse> getAllUsers() {
+        List<UserInfo> userInfos = userInfoMapper.selectList(
+                new LambdaQueryWrapper<UserInfo>().eq(UserInfo::getDeleteFlag, Constants.NOT_DELETE)
+                        .orderByDesc(UserInfo::getUpdateTime)
+        );
+        return userInfos.stream().map(BeanTransUtils::transUser)
+                .collect(Collectors.toList());
+    }
+    
+    @Override
+    public UserInfoResponse getUserDetail(Integer userId) {
+        return BeanTransUtils.transUser(selectUserInfoById(userId));
+    }
+    
+    @Override
+    public Boolean createUser(UserInfo userInfo) {
+        // 对密码进行MD5加密
+        if (userInfo.getPassword() != null) {
+            userInfo.setPassword(Md5Utils.enrypt(userInfo.getPassword()));
+        }
+        
+        // 设置创建时间和更新时间
+        userInfo.setCreateTime(new Date());
+        userInfo.setUpdateTime(new Date());
+        userInfo.setDeleteFlag(String.valueOf(Constants.NOT_DELETE));
+        
+        try {
+            userInfoMapper.insert(userInfo);
+            return true;
+        } catch (Exception e) {
+            throw new BlogException("用户创建失败");
+        }
+    }
+    
+    @Override
+    public Boolean updateUser(UserInfo userInfo) {
+        // 设置更新时间
+        userInfo.setUpdateTime(new Date());
+        
+        try {
+            int i = userInfoMapper.updateById(userInfo);
+            return i == 1;
+        } catch (Exception e) {
+            throw new BlogException("用户更新失败");
+        }
+    }
+    
+    @Override
+    public Boolean deleteUser(Integer userId) {
+        UserInfo userInfo = new UserInfo();
+        userInfo.setId(userId);
+        userInfo.setDeleteFlag(String.valueOf(Constants.IS_DELETE));
+        userInfo.setUpdateTime(new Date());
+        
+        try {
+            int i = userInfoMapper.updateById(userInfo);
+            return i == 1;
+        } catch (Exception e) {
+            throw new BlogException("用户删除失败");
+        }
     }
 
-    public User selectUserInfoByName(String userName){
+    public UserInfo selectUserInfoByName(String userName){
         return userInfoMapper.selectOne(
-                new LambdaQueryWrapper<User>()
-                        .eq(User::getUserName, userName)
-                        .eq(User::getDeleteFlag, Constants.NOT_DELETE)
+                new LambdaQueryWrapper<UserInfo>()
+                        .eq(UserInfo::getUserName, userName)
+                        .eq(UserInfo::getDeleteFlag, Constants.NOT_DELETE)
         );
     }
 
-    public User selectUserInfoById(Integer userId){
+    public UserInfo selectUserInfoById(Integer userId){
         return userInfoMapper.selectOne(
-                new LambdaQueryWrapper<User>()
-                        .eq(User::getId, userId)
-                        .eq(User::getDeleteFlag, Constants.NOT_DELETE)
+                new LambdaQueryWrapper<UserInfo>()
+                        .eq(UserInfo::getId, userId)
+                        .eq(UserInfo::getDeleteFlag, Constants.NOT_DELETE)
         );
     }
 }

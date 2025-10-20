@@ -13,4 +13,6 @@ public class Constants {
 
     /** HTTP请求头中用户令牌的键名 */
     public static final String HEADER_USER_TOKEN_KEY = "user_token";
+
+    //  http://127.0.0.1:9090/swagger-ui/index.html#/
 }

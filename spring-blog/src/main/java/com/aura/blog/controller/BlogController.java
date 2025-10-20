@@ -116,4 +116,40 @@ public class BlogController {
         log.info("删除博客, blogId:{}", blogId);
         return blogService.deleteBlog(blogId);
     }
+    
+    /**
+     * 根据用户ID获取博客列表
+     *
+     * @param userId 用户ID，不能为空
+     * @return 博客信息响应列表
+     */
+    @GetMapping("/getBlogsByUserId")
+    @Operation(summary = "根据用户ID获取博客列表", description = "根据用户ID获取该用户发布的所有博客列表")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "获取成功"),
+        @ApiResponse(responseCode = "400", description = "请求参数错误"),
+        @ApiResponse(responseCode = "401", description = "未认证")
+    })
+    public List<BlogInfoResponse> getBlogsByUserId(@Parameter(description = "用户ID") @NotNull Integer userId) {
+        log.info("根据用户ID获取博客列表, userId:{}", userId);
+        return blogService.getBlogsByUserId(userId);
+    }
+    
+    /**
+     * 搜索博客
+     *
+     * @param keyword 搜索关键字，不能为空
+     * @return 博客信息响应列表
+     */
+    @GetMapping("/search")
+    @Operation(summary = "搜索博客", description = "根据标题关键字搜索博客")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "搜索成功"),
+        @ApiResponse(responseCode = "400", description = "请求参数错误"),
+        @ApiResponse(responseCode = "401", description = "未认证")
+    })
+    public List<BlogInfoResponse> searchBlogs(@Parameter(description = "搜索关键字") @RequestParam String keyword) {
+        log.info("搜索博客, keyword:{}", keyword);
+        return blogService.searchBlogs(keyword);
+    }
 }

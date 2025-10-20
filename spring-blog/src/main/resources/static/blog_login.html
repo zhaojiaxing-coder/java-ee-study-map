@@ -17,7 +17,7 @@
     <!-- 顶部导航栏 -->
     <div class="nav">
         <img src="pic/logo2.jpg" alt="博客系统Logo">
-        <span class="blog-title">我的博客系统</span>
+        <span class="blogInfo-title">我的博客系统</span>
         <div class="space"></div>
         <a class="nav-span" href="blog_list.html">主页</a>
         <a class="nav-span" href="blog_edit.html">写博客</a>
@@ -54,7 +54,7 @@
         function login() {
             $.ajax({
                 type: "post",
-                url: "/user/login",
+                url: "/userInfo/login",
                 contentType: "application/json",
                 data: JSON.stringify({
                     userName: $("#username").val(),

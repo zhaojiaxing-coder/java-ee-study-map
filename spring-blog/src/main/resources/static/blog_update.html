@@ -11,14 +11,14 @@
     <!-- 引入公共样式、编辑页面专用样式和editor.md样式 -->
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/edit.css">
-    <link rel="stylesheet" href="blog-editormd/css/editormd.css"/>
+    <link rel="stylesheet" href="blogInfo-editormd/css/editormd.css"/>
 </head>
 
 <body>
     <!-- 顶部导航栏 -->
     <div class="nav">
         <img src="pic/logo2.jpg" alt="博客系统Logo">
-        <span class="blog-title">我的博客系统</span>
+        <span class="blogInfo-title">我的博客系统</span>
         <div class="space"></div>
         <a class="nav-span" href="blog_list.html">主页</a>
         <a class="nav-span" href="blog_edit.html">写博客</a>
@@ -45,7 +45,7 @@
 
     <!-- 引入jQuery库、editor.md库和公共JavaScript文件 -->
     <script src="js/jquery.min.js"></script>
-    <script src="blog-editormd/editormd.min.js"></script>
+    <script src="blogInfo-editormd/editormd.min.js"></script>
     <script src="js/common.js"></script>
     <script type="text/javascript">
         // 页面加载时获取博客信息并初始化编辑器
@@ -79,7 +79,7 @@
             
             $.ajax({
                 type: "post",
-                url: "/blog/update",
+                url: "/blogInfo/update",
                 contentType: "application/json",
                 data: JSON.stringify({
                     id: blogId,
@@ -110,24 +110,24 @@
         function getBlogInfo() {
             $.ajax({
                 type: "get",
-                url: "/blog/getBlogDetail" + location.search,
+                url: "/blogInfo/getBlogDetail" + location.search,
                 success: function (result) {
                     if (result.code == 200 && result.data != null) {
                         // 成功获取博客信息
-                        let blog = result.data;
+                        let blogInfo = result.data;
                         
                         // 填充博客ID、标题和内容
-                        $("#blogId").val(blog.id);
-                        $("#title").val(blog.title);
+                        $("#blogId").val(blogInfo.id);
+                        $("#title").val(blogInfo.title);
                         
                         // 初始化Markdown编辑器并设置内容
                         var editor = editormd("editor", {
                             width: "100%",
                             height: "550px",
-                            path: "blog-editormd/lib/",
+                            path: "blogInfo-editormd/lib/",
                             onload: function () {
                                 this.watch();
-                                this.setMarkdown(blog.content);
+                                this.setMarkdown(blogInfo.content);
                             }
                         });
                     } else {

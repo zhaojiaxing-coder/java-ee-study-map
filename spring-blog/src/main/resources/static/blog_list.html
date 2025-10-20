@@ -17,7 +17,7 @@
     <!-- 顶部导航栏 -->
     <div class="nav">
         <img src="pic/logo2.jpg" alt="博客系统Logo">
-        <span class="blog-title">我的博客系统</span>
+        <span class="blogInfo-title">我的博客系统</span>
         <div class="space"></div>
         <a class="nav-span" href="blog_list.html">主页</a>
         <a class="nav-span" href="blog_edit.html">写博客</a>
@@ -58,7 +58,7 @@
     <script>
         // 页面加载时获取博客列表和用户信息
         getBlogList();
-        getUserInfo("/user/getUserInfo?userId=" + localStorage.getItem("loginUserId"));
+        getUserInfo("/userInfo/getUserInfo?userId=" + localStorage.getItem("loginUserId"));
 
         /**
          * 获取博客列表
@@ -67,20 +67,20 @@
         function getBlogList() {
             $.ajax({
                 type: "get",
-                url: "/blog/getList",
+                url: "/blogInfo/getList",
                 success: function (result) {
                     if (result.code == 200 && result.data != null) {
                         // 成功获取博客列表数据
-                        let blogs = result.data;
+                        let blogInfos = result.data;
                         let finalHtml = "";
                         
                         // 遍历博客列表，为每篇博客生成HTML元素
-                        for (let blog of blogs) {
-                            finalHtml += '<div class="blog">';
-                            finalHtml += '<div class="title">' + blog.title + '</div>';
-                            finalHtml += '<div class="date">' + blog.createTime + '</div>';
-                            finalHtml += '<div class="desc">' + blog.content + '</div>';
-                            finalHtml += '<a class="detail" href="blog_detail.html?blogId=' + blog.id + '">查看全文&gt;&gt;</a>';
+                        for (let blogInfo of blogInfos) {
+                            finalHtml += '<div class="blogInfo">';
+                            finalHtml += '<div class="title">' + blogInfo.title + '</div>';
+                            finalHtml += '<div class="date">' + blogInfo.createTime + '</div>';
+                            finalHtml += '<div class="desc">' + blogInfo.content + '</div>';
+                            finalHtml += '<a class="detail" href="blog_detail.html?blogId=' + blogInfo.id + '">查看全文&gt;&gt;</a>';
                             finalHtml += '</div>';
                         }
                         

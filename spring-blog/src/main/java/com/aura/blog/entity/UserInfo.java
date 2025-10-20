@@ -13,7 +13,7 @@ import java.util.Date;
  */
 @Data
 @Schema(description = "用户信息实体类")
-public class User {
+public class UserInfo {
     
     @Schema(description = "用户ID")
     @TableId(type = IdType.AUTO)

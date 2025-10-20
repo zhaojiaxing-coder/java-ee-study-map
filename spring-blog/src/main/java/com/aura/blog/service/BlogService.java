@@ -4,7 +4,8 @@ package com.aura.blog.service;
 import com.aura.blog.dto.request.AddBlogRequest;
 import com.aura.blog.dto.request.UpdateBlogRequest;
 import com.aura.blog.dto.response.BlogInfoResponse;
-import com.aura.blog.entity.Blog;
+import com.aura.blog.entity.BlogInfo;
+
 import java.util.List;
 
 public interface BlogService {
@@ -29,7 +30,7 @@ public interface BlogService {
      * @param blogId 博客ID
      * @return 博客信息对象
      */
-    Blog getBlogInfo(Integer blogId);
+    BlogInfo getBlogInfo(Integer blogId);
 
     /**
      * 添加博客
@@ -54,4 +55,20 @@ public interface BlogService {
      * @return 是否删除成功
      */
     Boolean deleteBlog(Integer blogId);
+    
+    /**
+     * 根据用户ID获取该用户的所有博客列表
+     * 
+     * @param userId 用户ID
+     * @return 博客信息响应列表
+     */
+    List<BlogInfoResponse> getBlogsByUserId(Integer userId);
+    
+    /**
+     * 搜索博客（根据标题关键字）
+     * 
+     * @param keyword 搜索关键字
+     * @return 博客信息响应列表
+     */
+    List<BlogInfoResponse> searchBlogs(String keyword);
 }

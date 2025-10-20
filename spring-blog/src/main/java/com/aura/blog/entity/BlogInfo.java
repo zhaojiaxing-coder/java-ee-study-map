@@ -13,7 +13,7 @@ import java.util.Date;
  */
 @Data
 @Schema(description = "博客信息实体类")
-public class Blog {
+public class BlogInfo {
     /**
      * 博客ID，使用数据库自增策略
      */

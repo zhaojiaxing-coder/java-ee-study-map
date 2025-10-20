@@ -1,9 +1,9 @@
 package com.aura.blog.mapper;
 
-import com.aura.blog.entity.Blog;
+import com.aura.blog.entity.BlogInfo;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
-public interface BlogInfoMapper extends BaseMapper<Blog> {
+public interface BlogInfoMapper extends BaseMapper<BlogInfo> {
 }
