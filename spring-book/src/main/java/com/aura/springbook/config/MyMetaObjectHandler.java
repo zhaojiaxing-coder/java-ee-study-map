@@ -1,4 +1,4 @@
-package com.aura.springbook.model;
+package com.aura.springbook.config;
 
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
 import org.apache.ibatis.reflection.MetaObject;

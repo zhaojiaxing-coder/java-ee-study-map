@@ -1,5 +1,6 @@
 package com.aura.springbook.model;
 
+import com.aura.springbook.common.enums.BorrowStatusEnum;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 import java.time.LocalDateTime;
@@ -59,4 +60,20 @@ public class BorrowRecord {
      */
     @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
+    
+    /**
+     * 获取借阅状态枚举
+     * @return 借阅状态枚举
+     */
+    public BorrowStatusEnum getStatusEnum() {
+        return BorrowStatusEnum.fromCode(this.status);
+    }
+    
+    /**
+     * 设置借阅状态
+     * @param statusEnum 借阅状态枚举
+     */
+    public void setStatusEnum(BorrowStatusEnum statusEnum) {
+        this.status = statusEnum.getCode();
+    }
 }

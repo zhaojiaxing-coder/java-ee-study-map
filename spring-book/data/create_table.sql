@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS `book_category` (
                                                UNIQUE KEY `uk_name` (`name`) COMMENT '分类名称唯一'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='图书分类表';
 
--- 3. 图书表（book）【已删除外键，修正语法】
+-- 3. 图书表（book）
 CREATE TABLE IF NOT EXISTS `book` (
                                       `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
                                       `title` varchar(100) NOT NULL COMMENT '图书标题',
@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS `book` (
                                       UNIQUE KEY `uk_isbn` (`isbn`) COMMENT 'ISBN唯一'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='图书表';
 
--- 4. 借阅记录表（borrow_record）【已删除外键，修正语法】
+-- 4. 借阅记录表（borrow_record）
 CREATE TABLE IF NOT EXISTS `borrow_record` (
                                                `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
                                                `user_id` bigint NOT NULL COMMENT '借阅人ID（关联user.id）',

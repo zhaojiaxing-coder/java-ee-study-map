@@ -14,7 +14,7 @@ import java.io.Serializable;
 public class R<T> implements Serializable {
 
     /**
-     * 状态码（参考ResultCode）
+     * 状态码
      */
     private int code;
 
