@@ -10,8 +10,8 @@ import lombok.Getter;
  * - USER: 普通用户，可以借阅图书、查看个人信息等
  * - ADMIN: 管理员，拥有普通用户的所有权限，还可以管理图书、分类、用户等
  */
-@AllArgsConstructor
 @Getter
+@AllArgsConstructor
 public enum UserRoleEnum {
     /**
      * 普通用户
