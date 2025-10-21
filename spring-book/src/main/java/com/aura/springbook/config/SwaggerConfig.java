@@ -8,20 +8,37 @@ import io.swagger.v3.oas.models.info.License;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * Swagger配置类
+ * 
+ * 配置OpenAPI 3.0文档生成，提供API接口的在线文档和测试功能
+ * 
+ * 配置说明：
+ * - API文档标题、描述、版本
+ * - 联系信息
+ * - 许可证信息
+ */
 @Configuration
 public class SwaggerConfig {
 
+    /**
+     * 自定义OpenAPI配置
+     * 
+     * 配置API文档的基本信息，包括标题、描述、版本、联系人和许可证
+     * 
+     * @return OpenAPI配置对象
+     */
     @Bean
     public OpenAPI customOpenAPI() {
         return new OpenAPI()
                 .components(new Components())
                 .info(new Info()
-                        .title("图书管理系统API文档")
-                        .description("基于Spring Boot的图书管理系统API接口文档")
+                        .title("图书借阅系统API文档")
+                        .description("基于Spring Boot的图书借阅系统API接口文档")
                         .version("1.0")
                         .contact(new Contact()
                                 .name("开发者")
-                                .url("https://github.com")
+                                .url("https://gitee.com/have-a-cup-of-java11")
                                 .email("developer@example.com"))
                         .license(new License()
                                 .name("Apache 2.0")

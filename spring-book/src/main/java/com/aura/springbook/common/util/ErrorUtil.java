@@ -1,7 +1,7 @@
 package com.aura.springbook.common.util;
 
 import com.aura.springbook.common.R;
-import com.aura.springbook.exception.ResultCode;
+import com.aura.springbook.common.exception.ResultCode;
 import org.slf4j.Logger;
 
 /**

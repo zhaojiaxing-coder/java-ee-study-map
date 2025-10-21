@@ -50,7 +50,7 @@ public class BorrowRecordController {
             data.put("id", recordId);
             return ResponseUtil.success(data);
         } catch (Exception e) {
-            return ResponseUtil.fail(com.aura.springbook.exception.ResultCode.BOOK_STOCK_EMPTY, e.getMessage());
+            return ResponseUtil.fail(com.aura.springbook.common.exception.ResultCode.BOOK_STOCK_EMPTY, e.getMessage());
         }
     }
     
@@ -71,10 +71,10 @@ public class BorrowRecordController {
             if (result) {
                 return ResponseUtil.success(BookConstants.MSG_BOOK_RETURN_SUCCESS);
             } else {
-                return ResponseUtil.fail(com.aura.springbook.exception.ResultCode.RETURN_FAIL);
+                return ResponseUtil.fail(com.aura.springbook.common.exception.ResultCode.RETURN_FAIL);
             }
         } catch (Exception e) {
-            return ResponseUtil.fail(com.aura.springbook.exception.ResultCode.RETURN_FAIL, e.getMessage());
+            return ResponseUtil.fail(com.aura.springbook.common.exception.ResultCode.RETURN_FAIL, e.getMessage());
         }
     }
     

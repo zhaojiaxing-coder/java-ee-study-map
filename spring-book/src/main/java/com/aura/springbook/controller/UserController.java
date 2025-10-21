@@ -1,7 +1,7 @@
 package com.aura.springbook.controller;
 
 import com.aura.springbook.common.R;
-import com.aura.springbook.common.util.ApiResponseUtil;
+import com.aura.springbook.common.util.ResponseUtil;
 import com.aura.springbook.model.User;
 import com.aura.springbook.model.request.ChangePasswordRequest;
 import com.aura.springbook.model.request.UserLoginRequest;
@@ -58,10 +58,10 @@ public class UserController {
             Long userId = userService.register(user);
             Map<String, Object> data = new HashMap<>();
             data.put("id", userId);
-            return ApiResponseUtil.success(data);
+            return ResponseUtil.success(data);
         } catch (Exception e) {
             logger.error("用户注册失败：{}", e.getMessage(), e);
-            return ApiResponseUtil.fail(com.aura.springbook.exception.ResultCode.USER_EXIST, e.getMessage());
+            return ResponseUtil.fail(com.aura.springbook.common.exception.ResultCode.USER_EXIST, e.getMessage());
         }
     }
     
@@ -87,9 +87,9 @@ public class UserController {
             data.put("realName", user.getRealName());
             data.put("phone", user.getPhone());
             data.put("role", user.getRole()); // 添加角色信息
-            return ApiResponseUtil.success(data);
+            return ResponseUtil.success(data);
         } else {
-            return ApiResponseUtil.fail(com.aura.springbook.exception.ResultCode.LOGIN_FAIL);
+            return ResponseUtil.fail(com.aura.springbook.common.exception.ResultCode.LOGIN_FAIL);
         }
     }
     
@@ -107,9 +107,9 @@ public class UserController {
         User user = userService.getUserById(id);
         if (user != null) {
             UserVO userVO = UserVO.fromUser(user);
-            return ApiResponseUtil.success(userVO);
+            return ResponseUtil.success(userVO);
         } else {
-            return ApiResponseUtil.notFound();
+            return ResponseUtil.notFound();
         }
     }
     
@@ -132,9 +132,9 @@ public class UserController {
         
         boolean result = userService.updateUserInfo(id, user);
         if (result) {
-            return ApiResponseUtil.success("修改成功");
+            return ResponseUtil.success("修改成功");
         } else {
-            return ApiResponseUtil.notFound();
+            return ResponseUtil.notFound();
         }
     }
     
@@ -154,9 +154,9 @@ public class UserController {
     public R<String> changePassword(@PathVariable Long id, @RequestBody ChangePasswordRequest changePasswordRequest) {
         boolean result = userService.changePassword(id, changePasswordRequest.getNewPassword());
         if (result) {
-            return ApiResponseUtil.success("密码修改成功");
+            return ResponseUtil.success("密码修改成功");
         } else {
-            return ApiResponseUtil.fail(com.aura.springbook.exception.ResultCode.PARAM_ERROR, "新密码与旧密码相同");
+            return ResponseUtil.fail(com.aura.springbook.common.exception.ResultCode.PARAM_ERROR, "新密码与旧密码相同");
         }
     }
     
@@ -172,9 +172,9 @@ public class UserController {
     public R<Boolean> isAdmin(@PathVariable Long id) {
         User user = userService.getUserById(id);
         if (user != null) {
-            return ApiResponseUtil.success(user.isAdmin());
+            return ResponseUtil.success(user.isAdmin());
         } else {
-            return ApiResponseUtil.notFound();
+            return ResponseUtil.notFound();
         }
     }
     
@@ -189,15 +189,15 @@ public class UserController {
     public R<Boolean> isCurrentAdmin(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
         if (session == null) {
-            return ApiResponseUtil.success(false);
+            return ResponseUtil.success(false);
         }
         
         Long userId = (Long) session.getAttribute("userId");
         if (userId == null) {
-            return ApiResponseUtil.success(false);
+            return ResponseUtil.success(false);
         }
         
         User user = userService.getUserById(userId);
-        return ApiResponseUtil.success(user != null && user.isAdmin());
+        return ResponseUtil.success(user != null && user.isAdmin());
     }
 }

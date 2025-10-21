@@ -18,6 +18,17 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
+/**
+ * 借阅记录服务实现类
+ * 
+ * 继承MyBatis-Plus的ServiceImpl，实现BorrowRecordService接口
+ * 提供借阅记录相关的业务逻辑实现
+ * 
+ * 主要功能：
+ * 1. 借阅图书（创建借阅记录，减少图书库存）
+ * 2. 归还图书（更新借阅记录，增加图书库存）
+ * 3. 查询借阅记录
+ */
 @Service
 public class BorrowRecordServiceImpl extends ServiceImpl<BorrowRecordMapper, BorrowRecord> implements BorrowRecordService {
     
@@ -27,6 +38,17 @@ public class BorrowRecordServiceImpl extends ServiceImpl<BorrowRecordMapper, Bor
     @Autowired
     private BookMapper bookMapper;
     
+    /**
+     * 借阅图书
+     * 
+     * 创建借阅记录并减少图书库存
+     * 使用@Transactional注解保证数据一致性
+     * 
+     * @param userId 用户ID
+     * @param bookId 图书ID
+     * @return 借阅记录ID
+     * @throws RuntimeException 当图书库存不足时抛出异常
+     */
     @Override
     @Transactional
     public Long borrowBook(Long userId, Long bookId) {
@@ -53,6 +75,16 @@ public class BorrowRecordServiceImpl extends ServiceImpl<BorrowRecordMapper, Bor
         return borrowRecord.getId();
     }
     
+    /**
+     * 归还图书
+     * 
+     * 更新借阅记录状态并增加图书库存
+     * 使用@Transactional注解保证数据一致性
+     * 
+     * @param recordId 借阅记录ID
+     * @return 是否归还成功
+     * @throws RuntimeException 当借阅记录不存在或已归还时抛出异常
+     */
     @Override
     @Transactional
     public boolean returnBook(Long recordId) {
@@ -72,6 +104,16 @@ public class BorrowRecordServiceImpl extends ServiceImpl<BorrowRecordMapper, Bor
         return result > 0;
     }
     
+    /**
+     * 分页查询用户的借阅记录
+     * 
+     * 按用户ID查询借阅记录，按借阅时间倒序排列
+     * 
+     * @param userId 用户ID
+     * @param current 当前页
+     * @param size 每页大小
+     * @return 借阅记录分页数据
+     */
     @Override
     public IPage<BorrowRecord> getBorrowRecordsByUser(Long userId, int current, int size) {
         Page<BorrowRecord> page = new Page<>(current, size);
@@ -81,6 +123,14 @@ public class BorrowRecordServiceImpl extends ServiceImpl<BorrowRecordMapper, Bor
         return borrowRecordMapper.selectPage(page, queryWrapper);
     }
     
+    /**
+     * 根据ID获取借阅记录详情
+     * 
+     * 直接调用Mapper根据ID查询借阅记录
+     * 
+     * @param id 借阅记录ID
+     * @return 借阅记录详情
+     */
     @Override
     public BorrowRecord getBorrowRecordDetail(Long id) {
         return borrowRecordMapper.selectById(id);

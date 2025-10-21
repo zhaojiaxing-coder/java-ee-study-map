@@ -2,8 +2,8 @@ package com.aura.springbook.controller;
 
 import com.aura.springbook.common.R;
 import com.aura.springbook.common.annotation.AdminRequired;
-import com.aura.springbook.common.util.ApiResponseUtil;
-import com.aura.springbook.exception.ResultCode;
+import com.aura.springbook.common.util.ResponseUtil;
+import com.aura.springbook.common.exception.ResultCode;
 import com.aura.springbook.model.Book;
 import com.aura.springbook.model.BookCategory;
 import com.aura.springbook.model.User;
@@ -48,9 +48,9 @@ public class AdminController {
     public R<String> createCategory(@RequestBody BookCategory category) {
         try {
             boolean result = adminService.createCategory(category);
-            return ApiResponseUtil.operationResult(result, "分类创建成功", "分类创建失败");
+            return ResponseUtil.operationResult(result, "分类创建成功", "分类创建失败");
         } catch (Exception e) {
-            return ApiResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
         }
     }
     
@@ -71,9 +71,9 @@ public class AdminController {
         category.setId(id);
         try {
             boolean result = adminService.updateCategory(category);
-            return ApiResponseUtil.operationResult(result, "分类更新成功", "分类更新失败");
+            return ResponseUtil.operationResult(result, "分类更新成功", "分类更新失败");
         } catch (Exception e) {
-            return ApiResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
         }
     }
     
@@ -90,9 +90,9 @@ public class AdminController {
     public R<String> deleteCategory(@PathVariable Long id) {
         try {
             boolean result = adminService.deleteCategory(id);
-            return ApiResponseUtil.operationResult(result, "分类删除成功", "分类删除失败，可能该分类下还有图书");
+            return ResponseUtil.operationResult(result, "分类删除成功", "分类删除失败，可能该分类下还有图书");
         } catch (Exception e) {
-            return ApiResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
         }
     }
     
@@ -107,7 +107,7 @@ public class AdminController {
     })
     public R<List<BookCategory>> getAllCategories() {
         List<BookCategory> categories = adminService.getAllCategories();
-        return ApiResponseUtil.success(categories);
+        return ResponseUtil.success(categories);
     }
     
     /**
@@ -122,9 +122,9 @@ public class AdminController {
     public R<String> createBook(@RequestBody Book book) {
         try {
             boolean result = adminService.createBook(book);
-            return ApiResponseUtil.operationResult(result, "图书创建成功", "图书创建失败");
+            return ResponseUtil.operationResult(result, "图书创建成功", "图书创建失败");
         } catch (Exception e) {
-            return ApiResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
         }
     }
     
@@ -145,9 +145,9 @@ public class AdminController {
         book.setId(id);
         try {
             boolean result = adminService.updateBook(book);
-            return ApiResponseUtil.operationResult(result, "图书更新成功", "图书更新失败");
+            return ResponseUtil.operationResult(result, "图书更新成功", "图书更新失败");
         } catch (Exception e) {
-            return ApiResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
         }
     }
     
@@ -164,9 +164,9 @@ public class AdminController {
     public R<String> deleteBook(@PathVariable Long id) {
         try {
             boolean result = adminService.deleteBook(id);
-            return ApiResponseUtil.operationResult(result, "图书删除成功", "图书删除失败，可能还有未归还的借阅记录");
+            return ResponseUtil.operationResult(result, "图书删除成功", "图书删除失败，可能还有未归还的借阅记录");
         } catch (Exception e) {
-            return ApiResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
         }
     }
     
@@ -186,14 +186,14 @@ public class AdminController {
     })
     public R<String> updateBookStock(@PathVariable Long id, @RequestParam int stock) {
         if (stock < 0) {
-            return ApiResponseUtil.paramError("库存不能为负数");
+            return ResponseUtil.paramError("库存不能为负数");
         }
         
         try {
             boolean result = adminService.updateBookStock(id, stock);
-            return ApiResponseUtil.operationResult(result, "库存更新成功", "库存更新失败");
+            return ResponseUtil.operationResult(result, "库存更新成功", "库存更新失败");
         } catch (Exception e) {
-            return ApiResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
         }
     }
     
@@ -208,7 +208,7 @@ public class AdminController {
     })
     public R<List<User>> getAllUsers() {
         List<User> users = adminService.getAllUsers();
-        return ApiResponseUtil.success(users);
+        return ResponseUtil.success(users);
     }
     
     /**
@@ -227,9 +227,9 @@ public class AdminController {
     public R<String> updateUserRole(@PathVariable Long id, @RequestParam String role) {
         try {
             boolean result = adminService.updateUserRole(id, role);
-            return ApiResponseUtil.operationResult(result, "用户角色更新成功", "用户角色更新失败");
+            return ResponseUtil.operationResult(result, "用户角色更新成功", "用户角色更新失败");
         } catch (Exception e) {
-            return ApiResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
         }
     }
 }

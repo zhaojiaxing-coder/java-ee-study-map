@@ -3,10 +3,28 @@ package com.aura.springbook.service;
 import com.aura.springbook.model.User;
 import com.baomidou.mybatisplus.extension.service.IService;
 
+/**
+ * 用户服务接口
+ * 
+ * 继承MyBatis-Plus的IService，提供基本的CRUD操作
+ * 同时定义了一些自定义的业务方法
+ * 
+ * 提供以下功能：
+ * 1. 基本的增删改查操作（继承自IService）
+ * 2. 用户注册
+ * 3. 用户登录
+ * 4. 根据ID查询用户信息
+ * 5. 更新用户信息
+ * 6. 检查用户名是否存在
+ * 7. 修改用户密码
+ */
 public interface UserService extends IService<User> {
     
     /**
      * 用户注册
+     * 
+     * 注册新用户，检查用户名是否已存在，对密码进行加密存储
+     * 
      * @param user 用户信息
      * @return 注册成功的用户ID
      */
@@ -14,6 +32,9 @@ public interface UserService extends IService<User> {
     
     /**
      * 用户登录
+     * 
+     * 验证用户名和密码，返回登录成功的用户信息
+     * 
      * @param username 用户名
      * @param password 密码
      * @return 登录成功的用户信息
@@ -22,6 +43,9 @@ public interface UserService extends IService<User> {
     
     /**
      * 根据ID查询用户信息
+     * 
+     * 根据用户ID查询用户详细信息
+     * 
      * @param id 用户ID
      * @return 用户信息
      */
@@ -29,6 +53,9 @@ public interface UserService extends IService<User> {
     
     /**
      * 更新用户信息
+     * 
+     * 更新用户的个人信息（真实姓名、联系电话等）
+     * 
      * @param id 用户ID
      * @param user 更新的用户信息
      * @return 是否更新成功
@@ -37,6 +64,9 @@ public interface UserService extends IService<User> {
     
     /**
      * 检查用户名是否存在
+     * 
+     * 检查指定用户名是否已被其他用户使用
+     * 
      * @param username 用户名
      * @return 是否存在
      */
@@ -44,6 +74,9 @@ public interface UserService extends IService<User> {
     
     /**
      * 修改用户密码
+     * 
+     * 修改用户登录密码，新密码不能与旧密码相同
+     * 
      * @param id 用户ID
      * @param newPassword 新密码
      * @return 是否修改成功，如果新密码与旧密码相同则返回false

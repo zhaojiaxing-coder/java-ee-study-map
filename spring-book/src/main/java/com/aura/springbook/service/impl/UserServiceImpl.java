@@ -9,12 +9,33 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+/**
+ * 用户服务实现类
+ * 
+ * 继承MyBatis-Plus的ServiceImpl，实现UserService接口
+ * 提供用户相关的业务逻辑实现
+ * 
+ * 主要功能：
+ * 1. 用户注册（用户名检查、密码加密）
+ * 2. 用户登录（密码验证）
+ * 3. 用户信息管理（查询、更新）
+ * 4. 密码修改
+ */
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
     
     @Autowired
     private UserMapper userMapper;
     
+    /**
+     * 用户注册
+     * 
+     * 注册新用户，检查用户名是否已存在，对密码进行加密存储
+     * 
+     * @param user 用户信息
+     * @return 注册成功的用户ID
+     * @throws RuntimeException 当用户名已存在时抛出异常
+     */
     @Override
     public Long register(User user) {
         // 检查用户名是否已存在
@@ -30,6 +51,15 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         return user.getId();
     }
     
+    /**
+     * 用户登录
+     * 
+     * 验证用户名和密码，返回登录成功的用户信息
+     * 
+     * @param username 用户名
+     * @param password 密码
+     * @return 登录成功的用户信息，登录失败返回null
+     */
     @Override
     public User login(String username, String password) {
         // 根据用户名查询用户
@@ -45,11 +75,29 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         return null;
     }
     
+    /**
+     * 根据ID查询用户信息
+     * 
+     * 直接调用Mapper根据ID查询用户记录
+     * 
+     * @param id 用户ID
+     * @return 用户信息
+     */
     @Override
     public User getUserById(Long id) {
         return userMapper.selectById(id);
     }
     
+    /**
+     * 更新用户信息
+     * 
+     * 更新用户的个人信息（真实姓名、联系电话等）
+     * 只更新非空字段，避免覆盖原有数据
+     * 
+     * @param id 用户ID
+     * @param user 更新的用户信息
+     * @return 是否更新成功
+     */
     @Override
     public boolean updateUserInfo(Long id, User user) {
         User existingUser = userMapper.selectById(id);
@@ -68,6 +116,14 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         return userMapper.updateById(existingUser) > 0;
     }
     
+    /**
+     * 检查用户名是否存在
+     * 
+     * 检查指定用户名是否已被其他用户使用
+     * 
+     * @param username 用户名
+     * @return 是否存在
+     */
     @Override
     public boolean isUsernameExists(String username) {
         QueryWrapper<User> queryWrapper = new QueryWrapper<>();
@@ -75,6 +131,15 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         return userMapper.selectCount(queryWrapper) > 0;
     }
     
+    /**
+     * 修改用户密码
+     * 
+     * 修改用户登录密码，新密码不能与旧密码相同
+     * 
+     * @param id 用户ID
+     * @param newPassword 新密码
+     * @return 是否修改成功，如果新密码与旧密码相同则返回false
+     */
     @Override
     public boolean changePassword(Long id, String newPassword) {
         User user = userMapper.selectById(id);
