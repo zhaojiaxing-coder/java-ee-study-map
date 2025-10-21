@@ -12,9 +12,9 @@ import java.io.Serializable;
  * <p>
  * 响应格式：
  * {
- * "code": 状态码,
- * "message": 提示信息,
- * "data": 响应数据
+ *  "code": 状态码,
+ *  "message": 提示信息,
+ *  "data": 响应数据
  * }
  * <p>
  * 使用示例：
