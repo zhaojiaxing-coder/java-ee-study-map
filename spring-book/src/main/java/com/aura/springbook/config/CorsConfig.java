@@ -6,9 +6,9 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * CORS配置类
- * 
+ * <p>
  * 配置跨域资源共享（CORS）策略，允许前端应用访问后端API
- * 
+ * <p>
  * 配置说明：
  * - 允许所有路径的跨域请求
  * - 允许携带凭证信息（如Cookie）
@@ -21,9 +21,9 @@ public class CorsConfig implements WebMvcConfigurer {
 
     /**
      * 添加CORS映射配置
-     * 
+     * <p>
      * 配置跨域请求的处理策略
-     * 
+     *
      * @param registry CORS注册器
      */
     @Override
