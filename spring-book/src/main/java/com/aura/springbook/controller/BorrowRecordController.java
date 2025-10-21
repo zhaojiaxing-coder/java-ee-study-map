@@ -10,6 +10,12 @@ import com.aura.springbook.model.vo.BorrowRecordVO;
 import com.aura.springbook.service.BookService;
 import com.aura.springbook.service.BorrowRecordService;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,6 +24,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/borrows")
+@Tag(name = "借阅记录接口", description = "图书借阅相关操作接口")
 public class BorrowRecordController {
     
     @Autowired
@@ -30,6 +37,12 @@ public class BorrowRecordController {
      * 借阅图书（创建记录）
      */
     @PostMapping
+    @Operation(summary = "借阅图书", description = "创建图书借阅记录")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "借阅成功"),
+        @ApiResponse(responseCode = "400", description = "图书库存不足"),
+        @ApiResponse(responseCode = "500", description = "系统错误")
+    })
     public R<Map<String, Object>> borrowBook(@RequestBody BorrowRequest borrowRequest) {
         try {
             Long recordId = borrowRecordService.borrowBook(borrowRequest.getUserId(), borrowRequest.getBookId());
@@ -45,6 +58,13 @@ public class BorrowRecordController {
      * 归还图书（更新记录）
      */
     @PutMapping("/{id}/return")
+    @Operation(summary = "归还图书", description = "更新图书借阅记录为已归还状态")
+    @Parameter(name = "id", description = "借阅记录ID", required = true)
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "归还成功"),
+        @ApiResponse(responseCode = "400", description = "归还失败"),
+        @ApiResponse(responseCode = "500", description = "系统错误")
+    })
     public R<String> returnBook(@PathVariable Long id) {
         try {
             boolean result = borrowRecordService.returnBook(id);
@@ -62,6 +82,16 @@ public class BorrowRecordController {
      * 查询我的借阅记录（分页）
      */
     @GetMapping("/user/{uid}")
+    @Operation(summary = "查询用户借阅记录", description = "根据用户ID分页查询借阅记录")
+    @Parameters({
+        @Parameter(name = "uid", description = "用户ID", required = true),
+        @Parameter(name = "page", description = "页码，默认为1"),
+        @Parameter(name = "size", description = "每页大小，默认为10")
+    })
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "查询成功"),
+        @ApiResponse(responseCode = "400", description = "分页参数不合法")
+    })
     public R<IPage<BorrowRecordVO>> getBorrowRecordsByUser(
             @PathVariable Long uid,
             @RequestParam(defaultValue = "1") int page,
@@ -102,6 +132,12 @@ public class BorrowRecordController {
      * 查询单个借阅记录
      */
     @GetMapping("/{id}")
+    @Operation(summary = "查询借阅记录详情", description = "根据借阅记录ID查询详细信息")
+    @Parameter(name = "id", description = "借阅记录ID", required = true)
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "查询成功"),
+        @ApiResponse(responseCode = "404", description = "记录不存在")
+    })
     public R<BorrowRecord> getBorrowRecordDetail(@PathVariable Long id) {
         BorrowRecord record = borrowRecordService.getBorrowRecordDetail(id);
         if (record != null) {

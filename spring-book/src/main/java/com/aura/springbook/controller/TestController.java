@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/")
+@RequestMapping("/api")  // Changed from "/" to "/api" to avoid conflicting with static resources
 public class TestController {
 
     /**

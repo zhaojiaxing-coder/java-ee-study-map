@@ -6,8 +6,8 @@ import lombok.Getter;
 /**
  * 状态码枚举
  */
-@AllArgsConstructor
 @Getter
+@AllArgsConstructor
 public enum ResultCode {
 
     // 通用成功

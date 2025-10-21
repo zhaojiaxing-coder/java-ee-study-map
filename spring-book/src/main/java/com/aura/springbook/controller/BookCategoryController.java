@@ -4,6 +4,11 @@ import com.aura.springbook.common.R;
 import com.aura.springbook.common.util.ResponseUtil;
 import com.aura.springbook.model.BookCategory;
 import com.aura.springbook.service.BookCategoryService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -14,6 +19,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/categories")
+@Tag(name = "图书分类接口", description = "图书分类相关操作接口")
 public class BookCategoryController {
     
     @Autowired
@@ -23,6 +29,10 @@ public class BookCategoryController {
      * 查询所有分类
      */
     @GetMapping
+    @Operation(summary = "查询所有分类", description = "查询所有图书分类")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "查询成功")
+    })
     public R<List<BookCategory>> getAllCategories() {
         List<BookCategory> categories = bookCategoryService.getAllCategories();
         return ResponseUtil.success(categories);
@@ -32,6 +42,12 @@ public class BookCategoryController {
      * 查询单个分类
      */
     @GetMapping("/{id}")
+    @Operation(summary = "查询分类详情", description = "根据分类ID查询分类详细信息")
+    @Parameter(name = "id", description = "分类ID", required = true)
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "查询成功"),
+        @ApiResponse(responseCode = "404", description = "分类不存在")
+    })
     public R<BookCategory> getCategoryById(@PathVariable Long id) {
         BookCategory category = bookCategoryService.getCategoryById(id);
         if (category != null) {

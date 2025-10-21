@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS `user` (
                                       `password` varchar(100) NOT NULL COMMENT '密码（建议加密存储）',
                                       `real_name` varchar(50) NOT NULL COMMENT '真实姓名',
                                       `phone` varchar(20) DEFAULT NULL COMMENT '联系电话',
+                                      `role` varchar(20) NOT NULL DEFAULT 'USER' COMMENT '用户角色（USER-普通用户，ADMIN-管理员）',
                                       `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
                                       `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
                                       PRIMARY KEY (`id`),

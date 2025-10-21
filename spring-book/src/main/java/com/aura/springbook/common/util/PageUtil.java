@@ -1,5 +1,6 @@
 package com.aura.springbook.common.util;
 
+import com.aura.springbook.common.constant.BookConstants;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 
@@ -9,6 +10,7 @@ import java.util.stream.Collectors;
 
 /**
  * 分页工具类
+ * 提供分页相关的通用方法
  */
 public class PageUtil {
     
@@ -37,7 +39,7 @@ public class PageUtil {
      * @return 是否有效
      */
     public static boolean validatePageParams(int page, int size) {
-        return page > 0 && size > 0 && size <= 100; // 限制每页最大100条记录
+        return page > 0 && size > 0 && size <= BookConstants.MAX_PAGE_SIZE; // 使用常量限制每页最大记录数
     }
     
     /**
@@ -46,7 +48,7 @@ public class PageUtil {
      * @return 有效页码
      */
     public static int getDefaultPage(int page) {
-        return page > 0 ? page : 1;
+        return page > 0 ? page : BookConstants.DEFAULT_PAGE;
     }
     
     /**
@@ -55,6 +57,17 @@ public class PageUtil {
      * @return 有效每页大小
      */
     public static int getDefaultSize(int size) {
-        return size > 0 && size <= 100 ? size : 10;
+        return size > 0 && size <= BookConstants.MAX_PAGE_SIZE ? size : BookConstants.DEFAULT_PAGE_SIZE;
+    }
+    
+    /**
+     * 创建空的分页对象
+     * @param page 页码
+     * @param size 每页大小
+     * @param <T> 数据类型
+     * @return 空的分页对象
+     */
+    public static <T> IPage<T> emptyPage(int page, int size) {
+        return new Page<>(page, size, 0);
     }
 }

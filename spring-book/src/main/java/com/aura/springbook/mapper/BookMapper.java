@@ -24,4 +24,20 @@ public interface BookMapper extends BaseMapper<Book> {
      */
     @Select("SELECT * FROM book WHERE title LIKE CONCAT('%', #{keyword}, '%') OR author LIKE CONCAT('%', #{keyword}, '%')")
     List<Book> selectByKeyword(@Param("keyword") String keyword);
+    
+    /**
+     * 根据分类ID统计图书数量
+     * @param categoryId 分类ID
+     * @return 图书数量
+     */
+    @Select("SELECT COUNT(*) FROM book WHERE category_id = #{categoryId}")
+    int selectCountByCategoryId(@Param("categoryId") Long categoryId);
+    
+    /**
+     * 根据图书ID统计未归还的借阅记录数量
+     * @param bookId 图书ID
+     * @return 未归还的借阅记录数量
+     */
+    @Select("SELECT COUNT(*) FROM borrow_record WHERE book_id = #{bookId} AND status = 0")
+    int selectUnreturnedCountByBookId(@Param("bookId") Long bookId);
 }
