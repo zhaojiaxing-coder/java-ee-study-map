@@ -10,13 +10,6 @@ import org.springframework.context.annotation.Configuration;
 
 /**
  * Swagger配置类
- * <p>
- * 配置OpenAPI 3.0文档生成，提供API接口的在线文档和测试功能
- * <p>
- * 配置说明：
- * - API文档标题、描述、版本
- * - 联系信息
- * - 许可证信息
  */
 @Configuration
 public class SwaggerConfig {

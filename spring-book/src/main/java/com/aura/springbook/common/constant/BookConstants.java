@@ -57,4 +57,8 @@ public class BookConstants {
     public static final String ROLE_USER = "USER";
     public static final String ROLE_ADMIN = "ADMIN";
 
+    /**
+     * 用于分页
+     */
+    public static final String SORT_ORDER = "descend";
 }

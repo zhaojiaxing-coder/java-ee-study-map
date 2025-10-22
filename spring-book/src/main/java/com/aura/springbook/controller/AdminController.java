@@ -27,23 +27,20 @@ import java.util.List;
 @AdminRequired
 @Tag(name = "管理员接口", description = "管理员相关操作接口")
 public class AdminController {
-    
+
     @Autowired
     private AdminService adminService;
-    
-    @Autowired
-    private UserService userService;
-    
+
     /**
      * 创建图书分类
      */
     @PostMapping("/categories")
     @Operation(summary = "创建图书分类", description = "管理员创建新的图书分类")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "创建成功", 
-            content = @Content(mediaType = "application/json", 
-                schema = @Schema(implementation = R.class))),
-        @ApiResponse(responseCode = "500", description = "系统错误")
+            @ApiResponse(responseCode = "200", description = "创建成功",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = R.class))),
+            @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> createCategory(@RequestBody BookCategory category) {
         try {
@@ -53,19 +50,19 @@ public class AdminController {
             return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
         }
     }
-    
+
     /**
      * 更新图书分类
      */
     @PutMapping("/categories/{id}")
     @Operation(summary = "更新图书分类", description = "管理员更新图书分类信息")
     @Parameters({
-        @Parameter(name = "id", description = "分类ID", required = true),
-        @Parameter(name = "category", description = "分类信息", required = true)
+            @Parameter(name = "id", description = "分类ID", required = true),
+            @Parameter(name = "category", description = "分类信息", required = true)
     })
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "更新成功"),
-        @ApiResponse(responseCode = "500", description = "系统错误")
+            @ApiResponse(responseCode = "200", description = "更新成功"),
+            @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> updateCategory(@PathVariable Long id, @RequestBody BookCategory category) {
         category.setId(id);
@@ -76,7 +73,7 @@ public class AdminController {
             return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
         }
     }
-    
+
     /**
      * 删除图书分类
      */
@@ -84,8 +81,8 @@ public class AdminController {
     @Operation(summary = "删除图书分类", description = "管理员删除图书分类")
     @Parameter(name = "id", description = "分类ID", required = true)
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "删除成功"),
-        @ApiResponse(responseCode = "500", description = "系统错误")
+            @ApiResponse(responseCode = "200", description = "删除成功"),
+            @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> deleteCategory(@PathVariable Long id) {
         try {
@@ -95,29 +92,29 @@ public class AdminController {
             return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
         }
     }
-    
+
     /**
      * 获取所有图书分类
      */
     @GetMapping("/categories")
     @Operation(summary = "获取所有图书分类", description = "管理员获取所有图书分类列表")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "查询成功"),
-        @ApiResponse(responseCode = "500", description = "系统错误")
+            @ApiResponse(responseCode = "200", description = "查询成功"),
+            @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<List<BookCategory>> getAllCategories() {
         List<BookCategory> categories = adminService.getAllCategories();
         return ResponseUtil.success(categories);
     }
-    
+
     /**
      * 创建图书
      */
     @PostMapping("/books")
     @Operation(summary = "创建图书", description = "管理员创建新的图书")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "创建成功"),
-        @ApiResponse(responseCode = "500", description = "系统错误")
+            @ApiResponse(responseCode = "200", description = "创建成功"),
+            @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> createBook(@RequestBody Book book) {
         try {
@@ -127,19 +124,19 @@ public class AdminController {
             return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
         }
     }
-    
+
     /**
      * 更新图书
      */
     @PutMapping("/books/{id}")
     @Operation(summary = "更新图书", description = "管理员更新图书信息")
     @Parameters({
-        @Parameter(name = "id", description = "图书ID", required = true),
-        @Parameter(name = "book", description = "图书信息", required = true)
+            @Parameter(name = "id", description = "图书ID", required = true),
+            @Parameter(name = "book", description = "图书信息", required = true)
     })
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "更新成功"),
-        @ApiResponse(responseCode = "500", description = "系统错误")
+            @ApiResponse(responseCode = "200", description = "更新成功"),
+            @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> updateBook(@PathVariable Long id, @RequestBody Book book) {
         book.setId(id);
@@ -150,7 +147,7 @@ public class AdminController {
             return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
         }
     }
-    
+
     /**
      * 删除图书
      */
@@ -158,8 +155,8 @@ public class AdminController {
     @Operation(summary = "删除图书", description = "管理员删除图书")
     @Parameter(name = "id", description = "图书ID", required = true)
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "删除成功"),
-        @ApiResponse(responseCode = "500", description = "系统错误")
+            @ApiResponse(responseCode = "200", description = "删除成功"),
+            @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> deleteBook(@PathVariable Long id) {
         try {
@@ -169,26 +166,26 @@ public class AdminController {
             return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
         }
     }
-    
+
     /**
      * 更新图书库存
      */
     @PutMapping("/books/{id}/stock")
     @Operation(summary = "更新图书库存", description = "管理员更新图书库存数量")
     @Parameters({
-        @Parameter(name = "id", description = "图书ID", required = true),
-        @Parameter(name = "stock", description = "库存数量", required = true)
+            @Parameter(name = "id", description = "图书ID", required = true),
+            @Parameter(name = "stock", description = "库存数量", required = true)
     })
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "更新成功"),
-        @ApiResponse(responseCode = "400", description = "参数错误"),
-        @ApiResponse(responseCode = "500", description = "系统错误")
+            @ApiResponse(responseCode = "200", description = "更新成功"),
+            @ApiResponse(responseCode = "400", description = "参数错误"),
+            @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> updateBookStock(@PathVariable Long id, @RequestParam int stock) {
         if (stock < 0) {
             return ResponseUtil.paramError("库存不能为负数");
         }
-        
+
         try {
             boolean result = adminService.updateBookStock(id, stock);
             return ResponseUtil.operationResult(result, "库存更新成功", "库存更新失败");
@@ -196,33 +193,33 @@ public class AdminController {
             return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
         }
     }
-    
+
     /**
      * 获取所有用户
      */
     @GetMapping("/users")
     @Operation(summary = "获取所有用户", description = "管理员获取所有用户列表")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "查询成功"),
-        @ApiResponse(responseCode = "500", description = "系统错误")
+            @ApiResponse(responseCode = "200", description = "查询成功"),
+            @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<List<User>> getAllUsers() {
         List<User> users = adminService.getAllUsers();
         return ResponseUtil.success(users);
     }
-    
+
     /**
      * 更新用户角色
      */
     @PutMapping("/users/{id}/role")
     @Operation(summary = "更新用户角色", description = "管理员更新用户角色（普通用户/管理员）")
     @Parameters({
-        @Parameter(name = "id", description = "用户ID", required = true),
-        @Parameter(name = "role", description = "用户角色（USER/ADMIN）", required = true)
+            @Parameter(name = "id", description = "用户ID", required = true),
+            @Parameter(name = "role", description = "用户角色（USER/ADMIN）", required = true)
     })
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "更新成功"),
-        @ApiResponse(responseCode = "500", description = "系统错误")
+            @ApiResponse(responseCode = "200", description = "更新成功"),
+            @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> updateUserRole(@PathVariable Long id, @RequestParam String role) {
         try {

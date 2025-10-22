@@ -10,10 +10,6 @@ import java.util.List;
 
 /**
  * 借阅记录Mapper接口
- * <p>
- * 继承MyBatis-Plus的BaseMapper，提供基本的CRUD操作
- * 同时定义了一些自定义的查询和更新方法
- * <p>
  * 提供以下功能：
  * 1. 基本的增删改查操作（继承自BaseMapper）
  * 2. 根据用户ID查询借阅记录

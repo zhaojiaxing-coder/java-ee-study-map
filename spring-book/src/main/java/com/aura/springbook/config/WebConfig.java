@@ -9,12 +9,6 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * Web配置类
- * <p>
- * 负责配置Spring MVC的相关组件，包括：
- * 1. 拦截器注册
- * 2. 静态资源处理
- * 3. 视图解析器配置
- * <p>
  * 当前主要配置了管理员权限检查拦截器
  */
 @Configuration
