@@ -11,11 +11,12 @@ import java.util.Stack;
  */
 
 public class quickSorting {
-    public static void quickSort(int[] array){
-        quick(array,0,array.length-1);
+    public static void quickSort(int[] array) {
+        quick(array, 0, array.length - 1);
     }
-    private static void quick(int[] array,int start,int end){
-        if (start >= end){
+
+    private static void quick(int[] array, int start, int end) {
+        if (start >= end) {
             return;
         }
 
@@ -23,21 +24,21 @@ public class quickSorting {
         int i = start;
         int j = end;
 
-        while(i < j){
-            while(i < j && array[j] >= pivot){
+        while (i < j) {
+            while (i < j && array[j] >= pivot) {
                 j--;
             }
-            while (i < j && array[i] <= pivot){
+            while (i < j && array[i] <= pivot) {
                 i++;
             }
-            swap(array,i,j);
+            swap(array, i, j);
         }
 
         // 最后把 pivot 放到正确的位置，即 i 和 j 相遇的位置
         swap(array, start, i);
 
-        quick(array,start,i-1);
-        quick(array,i+1,end);
+        quick(array, start, i - 1);
+        quick(array, i + 1, end);
 
     }
 
@@ -100,9 +101,9 @@ public class quickSorting {
         return mid; // 返回中位数的索引
     }
 
-//    挖坑快排法
+    //    挖坑快排法
     public static void pitFillQuickSort(int[] array, int start, int end) {
-        if (start >= end){
+        if (start >= end) {
             return;
         }
 
@@ -111,28 +112,28 @@ public class quickSorting {
         int right = end;
 
 
-        while(left < right){
-            while(left < right && array[right] >= pivot){
+        while (left < right) {
+            while (left < right && array[right] >= pivot) {
                 right--;
             }
 
             array[left] = array[right];
-            while(left < right && array[left] <= pivot){
+            while (left < right && array[left] <= pivot) {
                 left++;
             }
             array[right] = array[left];
         }
         array[left] = pivot;
 
-        pitFillQuickSort(array,start,left-1);
-        pitFillQuickSort(array,left+1,end);
+        pitFillQuickSort(array, start, left - 1);
+        pitFillQuickSort(array, left + 1, end);
     }
 
-    public static void nonRecursiveQuickSort(int[] arr){
+    public static void nonRecursiveQuickSort(int[] arr) {
         int start = 0;
         int end = arr.length - 1;
 
-        int pivot = partition(arr,start,end);
+        int pivot = partition(arr, start, end);
 
     }
 
@@ -160,8 +161,6 @@ public class quickSorting {
         swap(arr, low, j);
         return j;  // 返回基准元素的位置
     }
-
-
 
 
 }
