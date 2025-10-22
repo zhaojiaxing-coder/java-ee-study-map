@@ -19,7 +19,7 @@ public class PasswordUtil {
     /**
      * 加密密码
      * <p>
-     * 使用PBKDF2算法对明文密码进行加密，生成包含随机盐值的加密字符串
+     * 使用 PBKDF2算法对明文密码进行加密，生成包含随机盐值的加密字符串
      *
      * @param password 明文密码
      * @return 加密后的密码（格式：盐值:哈希值，均为Base64编码）
