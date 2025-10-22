@@ -7,21 +7,6 @@ import java.io.Serializable;
 
 /**
  * 通用响应结果封装类
- * <p>
- * 用于统一API响应格式，确保前后端交互的一致性
- * <p>
- * 响应格式：
- * {
- *  "code": 状态码,
- *  "message": 提示信息,
- *  "data": 响应数据
- * }
- * <p>
- * 使用示例：
- * - 成功响应：R.ok(data) 或 R.ok()
- * - 失败响应：R.fail(ResultCode.PARAM_ERROR) 或 R.fail(ResultCode.PARAM_ERROR, "自定义消息")
- *
- * @param <T> 响应数据类型
  */
 @Data
 public class R<T> implements Serializable {

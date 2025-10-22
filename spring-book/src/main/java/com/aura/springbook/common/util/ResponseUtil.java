@@ -5,16 +5,6 @@ import com.aura.springbook.common.exception.ResultCode;
 
 /**
  * 响应工具类
- * <p>
- * 提供统一的API响应构建方法，确保响应格式的一致性
- * 所有控制器都应该使用此类来构建响应对象
- * <p>
- * 响应格式遵循标准结构：
- * {
- * "code": 状态码,
- * "message": 提示信息,
- * "data": 响应数据
- * }
  */
 public class ResponseUtil {
 
@@ -99,9 +89,9 @@ public class ResponseUtil {
      * <p>
      * 根据操作成功与否返回相应的响应
      *
-     * @param success         是否成功
-     * @param successMessage  成功消息
-     * @param failMessage     失败消息
+     * @param success        是否成功
+     * @param successMessage 成功消息
+     * @param failMessage    失败消息
      * @return 响应对象
      */
     public static R<String> operationResult(boolean success, String successMessage, String failMessage) {

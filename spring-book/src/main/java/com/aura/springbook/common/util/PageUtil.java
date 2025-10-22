@@ -10,13 +10,6 @@ import java.util.stream.Collectors;
 
 /**
  * 分页工具类
- * <p>
- * 提供分页相关的通用方法，包括：
- * 1. 分页参数验证和默认值处理
- * 2. 分页对象转换
- * 3. 空分页对象创建
- * <p>
- * 使用BookConstants中的常量来限制分页参数的合理范围
  */
 public class PageUtil {
 
