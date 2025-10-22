@@ -30,22 +30,28 @@
     <!-- 主体内容区 -->
     <main class="main-content">
         <div class="container">
+            <!-- 登录表单区域 -->
             <section class="login-section">
                 <div class="login-card">
                     <h2>用户登录</h2>
+                    <!-- 登录表单 -->
                     <form id="loginForm">
+                        <!-- 用户名输入框 -->
                         <div class="form-group">
                             <label for="username">用户名</label>
                             <input type="text" id="username" placeholder="请输入用户名">
                             <span class="error-message" id="usernameError"></span>
                         </div>
+                        <!-- 密码输入框 -->
                         <div class="form-group">
                             <label for="password">密码</label>
                             <input type="password" id="password" placeholder="请输入密码">
                             <span class="error-message" id="passwordError"></span>
                         </div>
+                        <!-- 登录按钮 -->
                         <button type="submit" class="btn btn-primary btn-block">登录</button>
                     </form>
+                    <!-- 表单底部链接 -->
                     <div class="form-footer">
                         <p>还没有账号？<a href="register.html">立即注册</a></p>
                     </div>
@@ -62,6 +68,7 @@
         </div>
     </footer>
 
+    <!-- 引入JavaScript文件 -->
     <script src="js/script.js"></script>
 </body>
 </html>

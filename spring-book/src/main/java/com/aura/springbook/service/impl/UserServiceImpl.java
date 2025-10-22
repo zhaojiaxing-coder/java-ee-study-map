@@ -11,10 +11,7 @@ import org.springframework.stereotype.Service;
 
 /**
  * 用户服务实现类
- * 
- * 继承MyBatis-Plus的ServiceImpl，实现UserService接口
- * 提供用户相关的业务逻辑实现
- * 
+ * <p>
  * 主要功能：
  * 1. 用户注册（用户名检查、密码加密）
  * 2. 用户登录（密码验证）
@@ -23,15 +20,15 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
-    
+
     @Autowired
     private UserMapper userMapper;
-    
+
     /**
      * 用户注册
-     * 
+     * <p>
      * 注册新用户，检查用户名是否已存在，对密码进行加密存储
-     * 
+     *
      * @param user 用户信息
      * @return 注册成功的用户ID
      * @throws RuntimeException 当用户名已存在时抛出异常
@@ -42,20 +39,20 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         if (isUsernameExists(user.getUsername())) {
             throw new RuntimeException("用户名已存在");
         }
-        
+
         // 密码加密
         user.setPassword(PasswordUtil.encrypt(user.getPassword()));
-        
+
         // 保存用户
         userMapper.insert(user);
         return user.getId();
     }
-    
+
     /**
      * 用户登录
-     * 
+     * <p>
      * 验证用户名和密码，返回登录成功的用户信息
-     * 
+     *
      * @param username 用户名
      * @param password 密码
      * @return 登录成功的用户信息，登录失败返回null
@@ -66,20 +63,18 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         QueryWrapper<User> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("username", username);
         User user = userMapper.selectOne(queryWrapper);
-        
+
         // 验证用户是否存在以及密码是否正确
         if (user != null && PasswordUtil.verify(password, user.getPassword())) {
             return user;
         }
-        
+
         return null;
     }
-    
+
     /**
      * 根据ID查询用户信息
-     * 
-     * 直接调用Mapper根据ID查询用户记录
-     * 
+     *
      * @param id 用户ID
      * @return 用户信息
      */
@@ -87,14 +82,14 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     public User getUserById(Long id) {
         return userMapper.selectById(id);
     }
-    
+
     /**
      * 更新用户信息
-     * 
+     * <p>
      * 更新用户的个人信息（真实姓名、联系电话等）
      * 只更新非空字段，避免覆盖原有数据
-     * 
-     * @param id 用户ID
+     *
+     * @param id   用户ID
      * @param user 更新的用户信息
      * @return 是否更新成功
      */
@@ -104,7 +99,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         if (existingUser == null) {
             return false;
         }
-        
+
         // 只更新允许修改的字段
         if (user.getRealName() != null) {
             existingUser.setRealName(user.getRealName());
@@ -112,15 +107,13 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         if (user.getPhone() != null) {
             existingUser.setPhone(user.getPhone());
         }
-        
+
         return userMapper.updateById(existingUser) > 0;
     }
-    
+
     /**
-     * 检查用户名是否存在
-     * 
      * 检查指定用户名是否已被其他用户使用
-     * 
+     *
      * @param username 用户名
      * @return 是否存在
      */
@@ -130,13 +123,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         queryWrapper.eq("username", username);
         return userMapper.selectCount(queryWrapper) > 0;
     }
-    
+
     /**
-     * 修改用户密码
-     * 
      * 修改用户登录密码，新密码不能与旧密码相同
-     * 
-     * @param id 用户ID
+     *
+     * @param id          用户ID
      * @param newPassword 新密码
      * @return 是否修改成功，如果新密码与旧密码相同则返回false
      */
@@ -146,12 +137,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         if (user == null) {
             return false;
         }
-        
+
         // 验证新密码是否与旧密码相同
         if (PasswordUtil.verify(newPassword, user.getPassword())) {
             return false; // 新密码与旧密码相同
         }
-        
+
         // 更新密码
         user.setPassword(PasswordUtil.encrypt(newPassword));
         return userMapper.updateById(user) > 0;

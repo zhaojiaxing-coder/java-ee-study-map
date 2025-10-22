@@ -30,56 +30,72 @@
     <!-- 主体内容区 -->
     <main class="main-content">
         <div class="container">
+            <!-- 个人中心区域 -->
             <section class="profile-section">
                 <h2>个人中心</h2>
                 
+                <!-- 个人信息卡片 -->
                 <div class="profile-card">
                     <h3>个人信息</h3>
+                    <!-- 个人信息表单 -->
                     <form id="profileForm">
+                        <!-- 用户名输入框（只读） -->
                         <div class="form-group">
                             <label for="username">用户名</label>
                             <input type="text" id="username" readonly>
                         </div>
+                        <!-- 真实姓名输入框 -->
                         <div class="form-group">
                             <label for="realName">真实姓名</label>
                             <input type="text" id="realName">
                             <span class="error-message" id="realNameError"></span>
                         </div>
+                        <!-- 联系电话输入框 -->
                         <div class="form-group">
                             <label for="phone">联系电话</label>
                             <input type="text" id="phone">
                             <span class="error-message" id="phoneError"></span>
                         </div>
+                        <!-- 保存信息按钮 -->
                         <button type="submit" class="btn btn-primary">保存信息</button>
                     </form>
                 </div>
                 
+                <!-- 修改密码卡片 -->
                 <div class="profile-card">
                     <h3>修改密码</h3>
+                    <!-- 修改密码表单 -->
                     <form id="passwordForm">
+                        <!-- 新密码输入框 -->
                         <div class="form-group">
                             <label for="newPassword">新密码</label>
                             <input type="password" id="newPassword">
                             <span class="error-message" id="newPasswordError"></span>
                         </div>
+                        <!-- 确认密码输入框 -->
                         <div class="form-group">
                             <label for="confirmPassword">确认密码</label>
                             <input type="password" id="confirmPassword">
                             <span class="error-message" id="confirmPasswordError"></span>
                         </div>
+                        <!-- 修改密码按钮 -->
                         <button type="submit" class="btn btn-primary">修改密码</button>
                     </form>
                 </div>
                 
+                <!-- 借阅记录卡片 -->
                 <div class="profile-card">
                     <h3>借阅记录</h3>
+                    <!-- 借阅记录搜索栏 -->
                     <div class="search-bar">
                         <input type="text" id="borrowSearchInput" placeholder="搜索借阅记录...">
                         <button id="borrowSearchBtn" class="btn btn-primary">搜索</button>
                     </div>
+                    <!-- 借阅记录展示区域 -->
                     <div class="borrow-records" id="borrowRecordsContainer">
                         <!-- 借阅记录将通过JavaScript动态加载 -->
                     </div>
+                    <!-- 借阅记录分页控件 -->
                     <div class="pagination" id="borrowPagination">
                         <!-- 分页将通过JavaScript动态生成 -->
                     </div>
@@ -96,6 +112,7 @@
         </div>
     </footer>
 
+    <!-- 引入JavaScript文件 -->
     <script src="js/script.js"></script>
 </body>
 </html>

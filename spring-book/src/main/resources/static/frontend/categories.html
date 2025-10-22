@@ -30,25 +30,31 @@
     <!-- 主体内容区 -->
     <main class="main-content">
         <div class="container">
+            <!-- 图书分类区域 -->
             <section class="categories-section">
                 <h2>图书分类</h2>
+                <!-- 分类展示区域 -->
                 <div class="categories-grid" id="categoriesContainer">
                     <!-- 分类将通过JavaScript动态加载 -->
                 </div>
                 
-                <!-- 分类下的图书 -->
+                <!-- 分类下的图书区域 -->
                 <div id="categoryBooksSection" class="category-books-section" style="display: none;">
                     <h3 id="categoryTitle">分类下的图书</h3>
+                    <!-- 返回分类列表按钮 -->
                     <div class="back-to-categories">
                         <button id="backToCategoriesBtn" class="btn btn-secondary">返回分类列表</button>
                     </div>
+                    <!-- 分类下图书搜索栏 -->
                     <div class="search-bar">
                         <input type="text" id="categorySearchInput" placeholder="搜索图书...">
                         <button id="categorySearchBtn" class="btn btn-primary">搜索</button>
                     </div>
+                    <!-- 分类下图书展示区域 -->
                     <div class="books-grid" id="categoryBooksContainer">
                         <!-- 分类下的图书将通过JavaScript动态加载 -->
                     </div>
+                    <!-- 分类下图书分页控件 -->
                     <div class="pagination" id="categoryBooksPagination">
                         <!-- 分页将通过JavaScript动态生成 -->
                     </div>
@@ -65,6 +71,7 @@
         </div>
     </footer>
 
+    <!-- 引入JavaScript文件 -->
     <script src="js/script.js"></script>
 </body>
 </html>
