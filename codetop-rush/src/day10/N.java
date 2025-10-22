@@ -28,7 +28,7 @@ public class N {
     public static void main(String[] args) {
         int[] i = {3, 2, 1, 5, 6, 4};
         N n = new N();
-        n.findKthLargest(i, 2);
+        System.out.println(n.findKthLargest(i, 2));
     }
 }
 
