@@ -3,15 +3,9 @@ package com.aura.springbook.common.enums;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
-/**
- * 借阅状态枚举
- * <p>
- * 定义图书借阅记录的状态类型：
- * - NOT_RETURNED: 未归还，图书仍在借阅中
- * - RETURNED: 已归还，图书已归还到图书馆
- */
-@AllArgsConstructor
+
 @Getter
+@AllArgsConstructor
 public enum BorrowStatusEnum {
     /**
      * 未归还

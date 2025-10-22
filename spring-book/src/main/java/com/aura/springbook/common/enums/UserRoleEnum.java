@@ -3,13 +3,7 @@ package com.aura.springbook.common.enums;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
-/**
- * 用户角色枚举
- * <p>
- * 定义系统中的用户角色类型：
- * - USER: 普通用户，可以借阅图书、查看个人信息等
- * - ADMIN: 管理员，拥有普通用户的所有权限，还可以管理图书、分类、用户等
- */
+
 @Getter
 @AllArgsConstructor
 public enum UserRoleEnum {
