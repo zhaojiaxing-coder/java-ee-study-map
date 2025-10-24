@@ -5,8 +5,8 @@ import java.util.Map;
 
 public class Bridge {
     private String name;                         // 网桥名称（如B1、B2）
-    private Map<String, TableEntry> forwardingTable; // 转发表：键=源地址，值=条目
-    private int[] interfaces;                    // 网桥的接口列表（编号从1开始）
+    private final Map<String, TableEntry> forwardingTable; // 转发表：键=源地址，值=条目
+    private final int[] interfaces;                    // 网桥的接口列表（编号从1开始）
 
     public Bridge(String name, int numInterfaces) {
         this.name = name;
