@@ -26,13 +26,11 @@ public class SimpleDB {
     // 表数据容器：内存中缓存表的所有数据，key=表名，value=行数据列表（每行用Map<列名,值>存储）
     private Map<String, List<Map<String, Object>>> storage;
 
-    /**
-     * 程序入口：初始化数据库并启动命令行交互
-     */
+
     public static void main(String[] args) {
         SimpleDB db = new SimpleDB();
-        db.init();          // 初始化：加载元数据和表数据到内存
-        db.commandLoop();   // 启动命令行交互，接收并执行SQL命令
+        db.init();
+        db.commandLoop();
     }
 
     /**
@@ -40,13 +38,11 @@ public class SimpleDB {
      * 流程：先加载表结构（元数据），再根据元数据加载对应的数据文件
      */
     private void init() {
-        // 初始化元数据容器（Properties是Java自带的键值对存储类，适合存储配置）
         metadata = new Properties();
-        // 初始化表数据容器（HashMap存储表名到数据的映射，ArrayList存储行数据）
         storage = new HashMap<>();
 
-        loadMetadata();  // 从metadata.properties加载表结构
-        loadStorage();   // 从data目录加载表数据（依赖元数据，必须在后面执行）
+        loadMetadata();
+        loadStorage();
     }
 
     /**
@@ -58,9 +54,8 @@ public class SimpleDB {
         // 仅当文件存在时才加载（避免首次运行报错）
         if (metaFile.exists()) {
             try (InputStream input = new FileInputStream(metaFile)) {
-                metadata.load(input);  // 读取文件内容到metadata（键值对格式）
+                metadata.load(input);
             } catch (IOException e) {
-                // 捕获文件读取异常（如文件损坏），打印错误信息
                 e.printStackTrace();
             }
         }
@@ -260,7 +255,7 @@ public class SimpleDB {
         }
         // 退出前保存所有变更（元数据和数据）
         saveChanges();
-        scanner.close();  // 关闭输入流
+        scanner.close();
     }
 
     /**
@@ -301,7 +296,6 @@ public class SimpleDB {
             // 构建元数据字符串（格式："列名1,类型1,列名2,类型2"）
             StringBuilder metaBuilder = new StringBuilder();
 
-            // 原增强for循环会在最后一列后也加逗号，导致元数据格式错误（如"id,INT,"）
             for (int i = 0; i < columns.length; i++) {
                 String col = columns[i].trim();  // 去除列定义的前后空格（如" name STRING"→"name STRING"）
                 // 按空格分割列名和类型（支持多个空格，如"id   INT"→["id", "INT"]）
@@ -418,7 +412,13 @@ public class SimpleDB {
             // 为现有数据添加新列的默认值（避免数据缺失）
             List<Map<String, Object>> tableData = storage.get(tableName);
             for (Map<String, Object> row : tableData) {
-                row.put(colName, "DEFAULT");  // 默认值为"DEFAULT"
+                if ("INT".equalsIgnoreCase(colType)) {
+                    // 若新列是INT类型，默认值设为0（整数类型）
+                    row.put(colName, 0);
+                } else {
+                    // 若新列是STRING类型，默认值设为"DEFAULT"（字符串类型）
+                    row.put(colName, "DEFAULT");
+                }
             }
 
             // 保存更新后的数据
@@ -497,17 +497,12 @@ public class SimpleDB {
                     } else {
                         // String类型：直接按字符串比较（字典序）
                         String rowStr = (String) rowVal;
-                        switch (operator) {
-                            case "=":
-                                match = rowStr.equals(condVal);
-                                break;
-                            case "<":
-                                match = rowStr.compareTo(condVal) < 0;
-                                break;
-                            case ">":
-                                match = rowStr.compareTo(condVal) > 0;
-                                break;
-                        }
+                        match = switch (operator) {
+                            case "=" -> rowStr.equals(condVal);
+                            case "<" -> rowStr.compareTo(condVal) < 0;
+                            case ">" -> rowStr.compareTo(condVal) > 0;
+                            default -> false;
+                        };
                     }
 
                     // 不匹配条件→保留该行
@@ -532,114 +527,125 @@ public class SimpleDB {
      * 语法示例：UPDATE student SET age=19 WHERE id=2;（带条件）或UPDATE student SET age=19;（更新所有）
      */
     private void updateData(String sql) {
-        // 正则表达式：匹配表名、修改列、新值、可选的WHERE条件
+        // 修复主正则：条件部分用贪婪匹配 (.+)，确保捕获完整条件
         Pattern pattern = Pattern.compile(
-                "UPDATE (\\w+) SET (\\w+)\\s*=\\s*([^,]+?)( WHERE (.+))?",
+                "UPDATE\\s+(\\w+)\\s+SET\\s+(\\w+)\\s*=\\s*(\\d+|'[^']*')(?:\\s+WHERE\\s+(.+))?;?",
                 Pattern.CASE_INSENSITIVE
         );
         Matcher matcher = pattern.matcher(sql);
 
         if (matcher.find()) {
-            String tableName = matcher.group(1);   // 表名
-            String colName = matcher.group(2);     // 要修改的列名
-            // 新值：去除首尾单引号（如"'男'"→"男"）
-            String newValue = matcher.group(3).replaceAll("^'|'$", "");
-            String condition = matcher.group(5);   // WHERE条件（null表示更新所有）
+            String tableName = matcher.group(1).trim();
+            String colName = matcher.group(2).trim();
+
+            // 提取新值
+            String rawNewValue = matcher.group(3);
+            if (rawNewValue == null || rawNewValue.trim().isEmpty()) {
+                throw new IllegalArgumentException("更新失败：新值不能为空");
+            }
+            String newValue = rawNewValue.trim().replaceAll("^'|'$", "");
+
+            // 提取并预处理条件
+            String condition = matcher.group(4);
+            if (condition != null) {
+                condition = condition.trim().replaceAll(";$", ""); // 去除末尾分号
+                if (condition.isEmpty()) {
+                    throw new IllegalArgumentException("更新失败：WHERE子句后缺少条件");
+                }
+            }
 
             // 语义检查：表是否存在
             if (!metadata.containsKey(tableName)) {
-                throw new IllegalArgumentException("Table not exists: " + tableName);
+                throw new IllegalArgumentException("更新失败：表不存在 - " + tableName);
             }
 
-            // 语义检查：修改的列是否存在
+            // 语义检查：列是否存在并获取类型
             String[] columnDefs = metadata.getProperty(tableName).split(",");
             boolean colExists = false;
-            String colType = "";  // 记录列类型，用于转换新值
+            String colType = "";
             for (int i = 0; i < columnDefs.length; i += 2) {
                 if (columnDefs[i].equals(colName)) {
                     colExists = true;
-                    colType = columnDefs[i + 1];  // 获取列类型
+                    colType = columnDefs[i + 1].trim();
                     break;
                 }
             }
             if (!colExists) {
-                throw new IllegalArgumentException("Column not exists: " + colName);
+                throw new IllegalArgumentException("更新失败：列不存在 - " + colName);
             }
 
-            // 转换新值为列定义的类型（确保类型一致，如INT列不能赋值字符串）
-            Object convertedValue = convertValue(newValue, colType);
+            // 转换新值类型
+            Object convertedValue;
+            try {
+                convertedValue = convertValue(newValue, colType);
+            } catch (RuntimeException e) {
+                throw new IllegalArgumentException("更新失败：新值类型不匹配 - " + e.getMessage());
+            }
 
+            // 执行更新
             List<Map<String, Object>> tableData = storage.get(tableName);
-            // 情况1：无WHERE条件→更新所有记录
             if (condition == null) {
+                // 无条件：更新所有
                 for (Map<String, Object> row : tableData) {
                     row.put(colName, convertedValue);
                 }
-            }
-            // 情况2：有WHERE条件→更新符合条件的记录
-            else {
-                // 解析条件（同DELETE的条件解析逻辑）
+            } else {
+                // 解析条件
                 Pattern condPattern = Pattern.compile(
-                        "(\\w+)\\s*(=|<|>)\\s*(\\w+)",
+                        "(\\w+)\\s*(=|<|>)\\s*('.*?'|\\d+|\\w+)",
                         Pattern.CASE_INSENSITIVE
                 );
                 Matcher condMatcher = condPattern.matcher(condition);
 
                 if (!condMatcher.find()) {
-                    throw new IllegalArgumentException("Invalid condition: " + condition);
+                    throw new IllegalArgumentException("更新失败：条件格式错误 - " + condition);
                 }
 
-                String condCol = condMatcher.group(1);    // 条件列名
-                String operator = condMatcher.group(2);   // 运算符
-                String condVal = condMatcher.group(3).replaceAll("^'|'$", "");  // 条件值
+                String condCol = condMatcher.group(1).trim();
+                String operator = condMatcher.group(2).trim();
+                String condVal = condMatcher.group(3).trim().replaceAll("^'|'$", "");
 
-                // 遍历所有行，更新符合条件的记录
+                // 遍历匹配更新
                 for (Map<String, Object> row : tableData) {
-                    Object rowVal = row.get(condCol);  // 当前行的条件列值
-                    boolean match = false;  // 是否匹配条件（匹配则更新）
+                    Object rowVal = row.get(condCol);
+                    if (rowVal == null) continue;
 
-                    // 分类型比较条件
+                    boolean match = false;
                     if (rowVal instanceof Integer) {
-                        int rowInt = (Integer) rowVal;
-                        int condInt = Integer.parseInt(condVal);
-                        switch (operator) {
-                            case "=":
-                                match = (rowInt == condInt);
-                                break;
-                            case "<":
-                                match = (rowInt < condInt);
-                                break;
-                            case ">":
-                                match = (rowInt > condInt);
-                                break;
+                        try {
+                            int rowInt = (Integer) rowVal;
+                            int condInt = Integer.parseInt(condVal);
+                            switch (operator) {
+                                case "=": match = (rowInt == condInt); break;
+                                case "<": match = (rowInt < condInt); break;
+                                case ">": match = (rowInt > condInt); break;
+                            }
+                        } catch (NumberFormatException e) {
+                            match = false;
                         }
                     } else {
-                        String rowStr = (String) rowVal;
+                        String rowStr = rowVal.toString();
                         switch (operator) {
-                            case "=":
-                                match = rowStr.equals(condVal);
-                                break;
-                            case "<":
-                                match = rowStr.compareTo(condVal) < 0;
-                                break;
-                            case ">":
-                                match = rowStr.compareTo(condVal) > 0;
-                                break;
+                            case "=": match = rowStr.equals(condVal); break;
+                            case "<": match = rowStr.compareTo(condVal) < 0; break;
+                            case ">": match = rowStr.compareTo(condVal) > 0; break;
                         }
                     }
 
-                    // 匹配条件→更新该列的值
                     if (match) {
                         row.put(colName, convertedValue);
                     }
                 }
             }
 
-            // 保存更新后的结果
             saveStorage();
             System.out.println("Data updated in " + tableName);
         } else {
-            throw new IllegalArgumentException("Invalid UPDATE syntax");
+            throw new IllegalArgumentException(
+                    "Invalid UPDATE syntax（正确示例：\n" +
+                            "1. UPDATE student SET age=18;\n" +
+                            "2. UPDATE student SET name='张三' WHERE id=1;）"
+            );
         }
     }
 
