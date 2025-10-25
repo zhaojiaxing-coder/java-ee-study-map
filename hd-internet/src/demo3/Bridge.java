@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Bridge {
-    private String name;                         // 网桥名称（如B1、B2）
+    private final String name;                         // 网桥名称（如B1、B2）
     private final Map<String, TableEntry> forwardingTable; // 转发表：键=源地址，值=条目
     private final int[] interfaces;                    // 网桥的接口列表（编号从1开始）
 
@@ -49,7 +49,7 @@ public class Bridge {
         printForwardingTable();
 
         // ========== 2. 转发过程 ==========
-        String dst = frame.getDst();
+        String dst = frame.getDest();
         if (forwardingTable.containsKey(dst)) {
             // 转发表有目的地址 → 按条目转发
             TableEntry dstEntry = forwardingTable.get(dst);

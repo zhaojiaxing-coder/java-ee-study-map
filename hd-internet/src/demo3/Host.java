@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Host {
-    private String name;                // 主机名称（如A、B、C）
-    private List<Bridge> connectedBridges; // 连接的网桥
-    private List<Integer> bridgeInterfaces; // 连接到网桥的接口ID
+    private final String name;                // 主机名称（如A、B、C）
+    private final List<Bridge> connectedBridges; // 连接的网桥
+    private final List<Integer> bridgeInterfaces; // 连接到网桥的接口ID
 
     public Host(String name) {
         this.name = name;
