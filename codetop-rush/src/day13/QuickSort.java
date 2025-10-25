@@ -1,6 +1,7 @@
 package day13;
 
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CyclicBarrier;
 import java.util.concurrent.locks.StampedLock;
 
 /**
@@ -13,6 +14,7 @@ public class QuickSort {
 
     private final StampedLock stampedLock = new StampedLock(); // 乐观读 适合读多写少
     private final ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap(); // 线程安全的hashmap
+    private final CyclicBarrier cyclicBarrier = new CyclicBarrier(12);
 
     public static void quickSort(int[] arr) {
         if (arr == null || arr.length <= 1) {
