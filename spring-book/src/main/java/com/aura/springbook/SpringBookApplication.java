@@ -23,7 +23,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * <p>
  * 启动后访问：
  * - API文档：http://localhost:9090/doc.html
- * - 健康检查：http://localhost:9090/actuator/health
  * -  前端  : http://127.0.0.1:9090/frontend/index.html
  */
 @SpringBootApplication
