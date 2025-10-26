@@ -48,17 +48,74 @@ public class Day03 {
         }
         nums[l] = pivot;
 
-        sort(nums,left,l-1);
-        sort(nums,l+1,right);
+        sort(nums, left, l - 1);
+        sort(nums, l + 1, right);
     }
+
+
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode dummy = new ListNode(-1);
+        ListNode cur = dummy;
+        while (list1 != null && list2 != null) {
+            if (list1.val >= list2.val) {
+                cur.next = list2;
+                list2 = list2.next;
+            } else {
+                cur.next = list1;
+                list1 = list1.next;
+            }
+            cur = cur.next;
+        }
+        cur.next = (list1 == null) ? list2 : list1;
+        return dummy.next;
+    }
+
+
+    public String addStrings(String num1, String num2) {
+        int i = num1.length() - 1;
+        int j = num2.length() - 1;
+        int carry = 0;
+        StringBuilder stringBuilder = new StringBuilder();
+        while (i >= 0 || j >= 0 || carry > 0) {
+            int x = (i >= 0) ? num1.charAt(i) - '0' : 0;
+            int y = (j >= 0) ? num2.charAt(j) - '0' : 0;
+            int sum = x + y + carry;
+            stringBuilder.append(sum % 10);
+            carry = sum / 10;
+            i--;
+            j--;
+        }
+        return stringBuilder.reverse().toString();
+    }
+
 
     public static void main(String[] args) {
         int[] arr = {3, 2, 1, 5, 6, 4};
         Day03 day03 = new Day03();
         day03.quick(arr);
-        for (int n : arr){
+        for (int n : arr) {
             System.out.print(n + " ");
         }
+    }
+
+
+}
+
+
+class ListNode {
+    int val;
+    ListNode next;
+
+    ListNode() {
+    }
+
+    ListNode(int val) {
+        this.val = val;
+    }
+
+    ListNode(int val, ListNode next) {
+        this.val = val;
+        this.next = next;
     }
 }
 
