@@ -2,14 +2,15 @@ package demo4;
 
 import java.io.*;
 import java.net.Socket;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
 
 public class RequestHandler implements Runnable {
-    private Socket clientSocket;
-    private String webRoot;
+    private final Socket clientSocket;
+    private final String webRoot;
 
     public RequestHandler(Socket socket, String webRoot) {
         this.clientSocket = socket;
@@ -129,21 +130,20 @@ public class RequestHandler implements Runnable {
 
         out.write(responseHeader.toString().getBytes());
 
-        // 在当前方法内声明fileIn，作用域仅限于此方法
-        FileInputStream fileIn = new FileInputStream(file); // 关键修改：此处声明fileIn
+        FileInputStream fileInput = new FileInputStream(file);
         byte[] buffer = new byte[1024];
         int len;
         int totalBytes = 0;
-        while ((len = fileIn.read(buffer)) != -1) {
+        while ((len = fileInput.read(buffer)) != -1) {
             out.write(buffer, 0, len);
             totalBytes += len;
         }
         out.flush();
-        fileIn.close(); // 在此方法内关闭，避免资源泄漏
+        fileInput.close();
         System.out.println("实际发送字节数：" + totalBytes);
     }
 
-    // 处理POST请求（不变）
+    // 处理POST请求
     private void handlePost(OutputStream out, BufferedReader in) throws IOException {
         StringBuilder postData = new StringBuilder();
         String line;
@@ -161,7 +161,7 @@ public class RequestHandler implements Runnable {
                 + "\r\n"
                 + responseBody;
 
-        out.write(response.getBytes("UTF-8"));
+        out.write(response.getBytes(StandardCharsets.UTF_8));
         out.flush();
     }
 
@@ -169,7 +169,7 @@ public class RequestHandler implements Runnable {
     private void sendError(OutputStream out, int code, String msg) throws IOException {
         System.out.println("发送错误响应：" + code + " " + msg);
         String responseBody = msg;
-        byte[] bodyBytes = responseBody.getBytes("UTF-8");
+        byte[] bodyBytes = responseBody.getBytes(StandardCharsets.UTF_8);
 
         String response = "HTTP/1.1 " + code + " " + msg + "\r\n"
                 + "Content-Type: text/plain; charset=UTF-8\r\n"
@@ -177,11 +177,11 @@ public class RequestHandler implements Runnable {
                 + "\r\n"
                 + responseBody;
 
-        out.write(response.getBytes("UTF-8"));
+        out.write(response.getBytes(StandardCharsets.UTF_8));
         out.flush();
     }
 
-    // 获取Content-Type（不变）
+    // 获取Content-Type
     private String getContentType(String fileName) {
         if (fileName.endsWith(".html") || fileName.endsWith(".htm")) {
             return "text/html; charset=UTF-8";

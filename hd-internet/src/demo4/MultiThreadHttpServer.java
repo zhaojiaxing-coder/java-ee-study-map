@@ -1,9 +1,8 @@
 package demo4;
 
+import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
 
 public class MultiThreadHttpServer {
     public static void main(String[] args) {
@@ -32,7 +31,7 @@ public class MultiThreadHttpServer {
                 System.out.println("服务器地址：" + clientSocket.getLocalAddress().getHostAddress() + ":" + clientSocket.getLocalPort());
                 System.out.println("连接建立时间：" + new java.util.Date());
                 
-                // 显示TCP连接信息（模拟）
+                // 显示TCP连接信息
                 System.out.println("TCP连接信息：");
                 System.out.println("  - 本地接收窗口大小：" + clientSocket.getReceiveBufferSize() + " 字节");
                 System.out.println("  - 远程发送窗口大小：" + clientSocket.getSendBufferSize() + " 字节");
