@@ -1,0 +1,135 @@
+package day16;
+
+import java.io.*;
+import java.util.Arrays;
+import java.util.HashSet;
+
+/**
+ * @author ZJX
+ * @version 1.0
+ * @descption
+ * @since 2025/10/27 14:47
+ */
+public class Week02 {
+    /*
+    https://www.nowcoder.com/practice/bd891093881d4ddf9e56e7cc8416562d?tpId=182&tqId=34785&ru=/exam/oj
+    字符串中连续最长的数字串
+     */
+//    public static void main(String[] args) throws IOException {
+//        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+//        PrintWriter out = new PrintWriter(System.out);
+//        String s = in.readLine().trim(); // 读取字符串
+//        int maxLen = 0;
+//        String maxStr = "";
+//        StringBuilder curStr = new StringBuilder();
+//        for (char ch : s.toCharArray()){
+//            if (Character.isDigit(ch)){
+//                curStr.append(ch);
+//            } else {
+//                if (curStr.length() > maxLen){
+//                    maxLen = curStr.length();
+//                    maxStr = curStr.toString();
+//                }
+//                curStr.setLength(0);
+//            }
+//        }
+//        if (curStr.length() > maxLen){
+//            maxStr = curStr.toString();
+//        }
+//        out.println(maxStr);
+//        out.close();
+//    }
+
+    //    岛屿数量
+//    public int numIslands(char[][] grid) {
+//        todo: 先学一下图论在做
+//    }
+
+    //    给出6根棍子，能否在选出3根拼成一个三角形的同时剩下的3根也能组成一个三角形？
+    public static void main(String[] args) throws IOException {
+        StreamTokenizer in = new StreamTokenizer(new BufferedReader(new InputStreamReader(System.in)));
+        PrintWriter out = new PrintWriter(System.out);
+        // 正确读取测试用例数量 t：先获取标记，再取值
+        in.nextToken(); // 移动到第一个标记（t的值）
+        int t = (int) in.nval; // 取出t的值
+        int[] arr = new int[6];
+        while (t-- > 0) {
+            for (int i = 0; i < 6; i++) {
+                in.nextToken();
+                arr[i] = (int) in.nval;
+            }
+            Arrays.sort(arr);
+            boolean valid = (arr[0] + arr[1] > arr[2] && arr[3] + arr[4] > arr[5])
+                    || (arr[0] + arr[2] > arr[3] && arr[1] + arr[4] > arr[5])
+                    || (arr[0] + arr[3] > arr[4] && arr[1] + arr[2] > arr[5])
+                    || (arr[0] + arr[4] > arr[5] && arr[1] + arr[2] > arr[3]);
+            out.println(valid ? "Yes" : "No");
+        }
+        out.close();
+    }
+
+    public int compareVersion(String version1, String version2) {
+        String[] v1 = version1.split("\\.");
+        String[] v2 = version2.split("\\.");
+        int len = Math.max(v1.length, v2.length);
+        for (int i = 0; i < len; i++) {
+            int m = i < v1.length ? Integer.parseInt(v1[i]) : 0;
+            int n = i < v2.length ? Integer.parseInt(v2[i]) : 0;
+            if (m > n) {
+                return 1;
+            }
+            if (m < n) {
+                return -1;
+            }
+        }
+        return 0;
+    }
+
+    //    最长连续序列
+    public int longestConsecutive(int[] nums) {
+        if (nums.length == 0 || nums.length == 1) {
+            return nums.length;
+        }
+        HashSet<Integer> set = new HashSet<>();
+        for (int n : nums) {
+            set.add(n);
+        }
+        int ret = 1;
+        for (int x : set) {
+//            如果不存在 x-1 说明x是起点
+            if (!set.contains(x - 1)) {
+                int curNum = x;
+                int curLen = 1;
+                while (set.contains(curNum + 1)) {
+                    curLen++;
+                    curNum++;
+                }
+                ret = Math.max(ret, curLen);
+            }
+        }
+        return ret;
+    }
+//    https://www.nowcoder.com/practice/9740ce2df0a04399a5ade1927d34c1e1?tpId=230&tqId=38954&ru=/exam/oj
+
+
+    public boolean checkDynasty(int[] places) {
+        Arrays.sort(places);
+        int zero = 0;
+        for (int i = 0; i < 5; i++) {
+            if (places[i] == 0) {
+                zero++;
+                continue;
+            }
+            if (i > 0 && places[i] == places[i - 1]) {
+                return false;
+            }
+        }
+        if (zero == 5) {
+            return true;
+        }
+        return places[4] - places[zero] < 5;
+    }
+
+}
+
+
