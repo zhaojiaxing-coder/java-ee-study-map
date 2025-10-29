@@ -46,27 +46,27 @@ public class Week02 {
 //    }
 
     //    给出6根棍子，能否在选出3根拼成一个三角形的同时剩下的3根也能组成一个三角形？
-    public static void main(String[] args) throws IOException {
-        StreamTokenizer in = new StreamTokenizer(new BufferedReader(new InputStreamReader(System.in)));
-        PrintWriter out = new PrintWriter(System.out);
-        // 正确读取测试用例数量 t：先获取标记，再取值
-        in.nextToken(); // 移动到第一个标记（t的值）
-        int t = (int) in.nval; // 取出t的值
-        int[] arr = new int[6];
-        while (t-- > 0) {
-            for (int i = 0; i < 6; i++) {
-                in.nextToken();
-                arr[i] = (int) in.nval;
-            }
-            Arrays.sort(arr);
-            boolean valid = (arr[0] + arr[1] > arr[2] && arr[3] + arr[4] > arr[5])
-                    || (arr[0] + arr[2] > arr[3] && arr[1] + arr[4] > arr[5])
-                    || (arr[0] + arr[3] > arr[4] && arr[1] + arr[2] > arr[5])
-                    || (arr[0] + arr[4] > arr[5] && arr[1] + arr[2] > arr[3]);
-            out.println(valid ? "Yes" : "No");
-        }
-        out.close();
-    }
+//    public static void main(String[] args) throws IOException {
+//        StreamTokenizer in = new StreamTokenizer(new BufferedReader(new InputStreamReader(System.in)));
+//        PrintWriter out = new PrintWriter(System.out);
+//        // 正确读取测试用例数量 t：先获取标记，再取值
+//        in.nextToken(); // 移动到第一个标记（t的值）
+//        int t = (int) in.nval; // 取出t的值
+//        int[] arr = new int[6];
+//        while (t-- > 0) {
+//            for (int i = 0; i < 6; i++) {
+//                in.nextToken();
+//                arr[i] = (int) in.nval;
+//            }
+//            Arrays.sort(arr);
+//            boolean valid = (arr[0] + arr[1] > arr[2] && arr[3] + arr[4] > arr[5])
+//                    || (arr[0] + arr[2] > arr[3] && arr[1] + arr[4] > arr[5])
+//                    || (arr[0] + arr[3] > arr[4] && arr[1] + arr[2] > arr[5])
+//                    || (arr[0] + arr[4] > arr[5] && arr[1] + arr[2] > arr[3]);
+//            out.println(valid ? "Yes" : "No");
+//        }
+//        out.close();
+//    }
 
     public int compareVersion(String version1, String version2) {
         String[] v1 = version1.split("\\.");
@@ -130,6 +130,63 @@ public class Week02 {
         return places[4] - places[zero] < 5;
     }
 
+//    public static void main(String[] args) throws IOException {
+//        // 添加逗号
+//        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+//        PrintWriter out = new PrintWriter(System.out);
+//
+//        String s = br.readLine().trim();
+//        StringBuilder sb = new StringBuilder(s);
+//        sb.reverse();
+//        for (int i = 3; i < sb.length(); i += 4) {
+//            sb.insert(i, ",");
+//        }
+//        out.println(sb.reverse().toString());
+//        out.close();
+//    }
+
+    // https://leetcode.cn/problems/longest-palindromic-substring/
+//    public String longestPalindrome(String s) {
+//          todo: 中心扩散法
+//    }
+
+//    public static void main(String[] args) throws IOException {
+//        StreamTokenizer in = new StreamTokenizer(new BufferedReader(new InputStreamReader(System.in)));
+//        PrintWriter out = new PrintWriter(System.out);
+//        in.nextToken();
+//        int n = (int) in.nval;
+//        int[] nums = new int[n];
+//        for (int i = 0; i < n; i++) {
+//            in.nextToken();
+//            nums[i] = (int) in.nval;
+//        }
+//        int profit = 0;
+//        int min = 100000;
+//        for (int i = 0; i < n; i++) {
+//            profit = Math.max(profit, nums[i] - min);
+//            min = Math.min(min, nums[i]);
+//        }
+//        out.println(profit);
+//        out.close();
+//    }
+
+    public static void main(String[] args) throws IOException {
+       BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        PrintWriter out = new PrintWriter(System.out);
+        String s = br.readLine();
+        String n = br.readLine();
+        HashSet<Character> set = new HashSet<>();
+        for (char ch : n.toCharArray()) {
+            set.add(ch);
+        }
+        for (int i = 0; i < s.length(); i++) {
+            if (!set.contains(s.charAt(i))) {
+                out.print(s.charAt(i));
+            }
+        }
+        out.close();
+    }
 }
+
 
 
