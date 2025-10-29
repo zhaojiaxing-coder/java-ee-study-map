@@ -147,7 +147,7 @@ public class Week02 {
 
     // https://leetcode.cn/problems/longest-palindromic-substring/
 //    public String longestPalindrome(String s) {
-//          todo: 中心扩散法
+//           todo: 中心扩散法
 //    }
 
 //    public static void main(String[] args) throws IOException {
