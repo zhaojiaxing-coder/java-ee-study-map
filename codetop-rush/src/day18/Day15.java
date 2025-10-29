@@ -1,6 +1,8 @@
 package day18;
 
 import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @author ZJX
@@ -32,7 +34,7 @@ public class Day15 {
             right += n;
         }
         while (right > left) {
-            int mid = left + (right - left)/2;
+            int mid = left + (right - left) / 2;
             if (canSplit(nums, k, mid)) {
                 right = mid;
             } else {
@@ -56,6 +58,19 @@ public class Day15 {
             }
         }
         return true;
+    }
+
+    public List<Integer> findDuplicates(int[] nums) {
+        List<Integer> ret = new ArrayList<>();
+        int[] table = new int[nums.length + 1];
+        for (int n : nums) {
+            if (table[n] == 0) {
+                table[n] = 1;
+            } else {
+                ret.add(n);
+            }
+        }
+        return ret;
     }
 }
 
