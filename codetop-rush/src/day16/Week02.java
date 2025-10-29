@@ -171,18 +171,23 @@ public class Week02 {
 //    }
 
     public static void main(String[] args) throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StreamTokenizer in = new StreamTokenizer(new BufferedReader(new InputStreamReader(System.in)));
         PrintWriter out = new PrintWriter(System.out);
-        String s = br.readLine();
-        String n = br.readLine();
-        HashSet<Character> set = new HashSet<>();
-        for (char ch : n.toCharArray()) {
-            set.add(ch);
-        }
-        for (int i = 0; i < s.length(); i++) {
-            if (!set.contains(s.charAt(i))) {
-                out.print(s.charAt(i));
-            }
+        in.nextToken();
+        int n = (int) in.nval;
+
+        while (n-- > 0) {
+            in.nextToken();
+            int y = (int) in.nval;
+            in.nextToken();
+            int o = (int) in.nval;
+            in.nextToken();
+            int u = (int) in.nval;
+
+            int youCount = Math.min(y, Math.min(o, u));
+            int remainingO = o - youCount;
+            int ooScore = Math.max(0, remainingO - 1);
+            out.println(youCount * 2 + ooScore);
         }
         out.close();
     }
