@@ -171,7 +171,7 @@ public class Week02 {
 //    }
 
     public static void main(String[] args) throws IOException {
-       BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         PrintWriter out = new PrintWriter(System.out);
         String s = br.readLine();
         String n = br.readLine();
