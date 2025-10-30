@@ -7,5 +7,6 @@ package day20;
  * @since 2025/10/29 21:35
  */
 public class Day17 {
+
 }
 
