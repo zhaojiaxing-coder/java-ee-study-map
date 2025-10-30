@@ -10,9 +10,34 @@ import java.io.*;
  */
 public class Day17 {
     //    字符串转整数
-//    public int myAtoi(String s) {
-//      todo
-//    }
+    public int myAtoi(String s) {
+        int i = 0;
+        int n = s.length();
+        // 跳过空格
+        while (i < n && s.charAt(i) == ' ') {
+            i++;
+        }
+
+        // 判断正负
+        int sign = 1;
+        if (i < n && s.charAt(i) == '-') {
+            sign = -1;
+            i++;
+        } else if (i < n && s.charAt(i) == '+') {
+            i++;
+        }
+        int result = 0;
+        while (i < n && Character.isDigit(s.charAt(i))) {
+            int digit = s.charAt(i) - '0';
+            if (result > (Integer.MAX_VALUE - digit) / 10) {
+                return sign == 1 ? Integer.MAX_VALUE : Integer.MIN_VALUE;
+            }
+            result = result * 10 + digit;
+            i++;
+        }
+        return result * sign;
+    }
+
 
 //    public static void main(String[] args) throws IOException {
 //       BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
