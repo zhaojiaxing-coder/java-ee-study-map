@@ -2,13 +2,14 @@ package com.aura.springbook.model;
 
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
+
 import java.time.LocalDateTime;
 
 /**
  * 图书分类实体类
- * 
+ * <p>
  * 对应数据库表：book_category
- * 
+ * <p>
  * 字段说明：
  * - id: 主键，自增
  * - name: 分类名称
@@ -19,31 +20,31 @@ import java.time.LocalDateTime;
 @Data
 @TableName("book_category")
 public class BookCategory {
-    
+
     /**
      * 数据库自增主键
      */
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
-    
+
     /**
      * 图书分类的名称，用于分类展示
      */
     @TableField("name")
     private String name;
-    
+
     /**
      * 图书分类的详细描述信息
      */
     @TableField("description")
     private String description;
-    
+
     /**
      * 记录分类的创建时间，由MyBatis-Plus自动填充
      */
     @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createTime;
-    
+
     /**
      * 记录分类的最后更新时间，由MyBatis-Plus自动填充
      */
