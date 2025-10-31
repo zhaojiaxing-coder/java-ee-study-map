@@ -1,5 +1,7 @@
 package day16;
 
+import day14.ListNode;
+
 import java.io.*;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -147,7 +149,7 @@ public class Week02 {
 
     // https://leetcode.cn/problems/longest-palindromic-substring/
     public String longestPalindrome(String s) {
-//           todo: 中心扩散法
+//           中心扩散法
         // (right - 1) - (left + 1) + 1 = right - left - 1
         if (s == null || s.isEmpty()) {
             return "";
@@ -199,26 +201,114 @@ public class Week02 {
 //        out.close();
 //    }
 
+//    public static void main(String[] args) throws IOException {
+//        StreamTokenizer in = new StreamTokenizer(new BufferedReader(new InputStreamReader(System.in)));
+//        PrintWriter out = new PrintWriter(System.out);
+//        in.nextToken();
+//        int n = (int) in.nval;
+//
+//        while (n-- > 0) {
+//            in.nextToken();
+//            int y = (int) in.nval;
+//            in.nextToken();
+//            int o = (int) in.nval;
+//            in.nextToken();
+//            int u = (int) in.nval;
+//
+//            int youCount = Math.min(y, Math.min(o, u));
+//            int remainingO = o - youCount;
+//            int ooScore = Math.max(0, remainingO - 1);
+//            out.println(youCount * 2 + ooScore);
+//        }
+//        out.close();
+//    }
+
+//    public static void main(String[] args) throws IOException {
+//        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+//        PrintWriter out = new PrintWriter(System.out);
+//        String[] s = br.readLine().split(" ");
+//        StringBuilder sb = new StringBuilder();
+//        for (int i = s.length - 1; i >= 0; i--) {
+//            if (i == 0) {
+//                sb.append(s[i]);
+//            } else {
+//                sb.append(s[i]).append(" ");
+//            }
+//        }
+//        out.println(sb);
+//        out.close();
+//    }
+
     public static void main(String[] args) throws IOException {
         StreamTokenizer in = new StreamTokenizer(new BufferedReader(new InputStreamReader(System.in)));
         PrintWriter out = new PrintWriter(System.out);
         in.nextToken();
         int n = (int) in.nval;
+        in.nextToken();
+        int m = (int) in.nval;
+        in.nextToken();
+        int x = (int) in.nval;
+        in.nextToken();
+        int y = (int) in.nval;
+        int[][] dp = new int[n + 1][m + 1]; // dp[i][j] 表示有效路径条数
 
-        while (n-- > 0) {
-            in.nextToken();
-            int y = (int) in.nval;
-            in.nextToken();
-            int o = (int) in.nval;
-            in.nextToken();
-            int u = (int) in.nval;
+    }
 
-            int youCount = Math.min(y, Math.min(o, u));
-            int remainingO = o - youCount;
-            int ooScore = Math.max(0, remainingO - 1);
-            out.println(youCount * 2 + ooScore);
+    private boolean isForbidden(int n, int m, int x, int y, int point1, int point2) {
+        if (point1 < 0 || point1 > n || point2 < 0 || point2 > m) {
+            return false;
         }
-        out.close();
+        if (n == x && y == m) {
+            return true;
+        }
+        int dx = Math.abs(x - n);
+        int dy = Math.abs(y - m);
+
+        return (dx + dy == 3) && (dx != 0) && (dy != 0);
+    }
+
+    public ListNode FindFirstCommonNode(ListNode pHead1, ListNode pHead2) {
+        if (pHead1 == null || pHead2 == null) {
+            return null;
+        }
+        ListNode cur1 = pHead1;
+        ListNode cur2 = pHead2;
+        int len1 = 0;
+        int len2 = 0;
+        while (cur1 != null) {
+            len1++;
+            cur1 = cur1.next;
+        }
+        while (cur2 != null) {
+            len2++;
+            cur2 = cur2.next;
+        }
+        cur1 = pHead1;
+        cur2 = pHead2;
+        int diff = Math.abs(len2 - len1);
+        if (len2 > len1) {
+            for (int i = 0; i < diff; i++) {
+                cur2 = cur2.next;
+            }
+        } else if (len1 > len2) {
+            for (int i = 0; i < diff; i++) {
+                cur1 = cur1.next;
+            }
+        }
+        while (cur1 != cur2){
+            cur1 = cur1.next;
+            cur2 = cur2.next;
+        }
+        return cur2;
+    }
+
+    class ListNode {
+        int val;
+        ListNode next = null;
+
+        ListNode(int val) {
+            this.val = val;
+        }
     }
 }
 
