@@ -112,7 +112,7 @@ public class SimpleDB {
             try (PrintWriter writer = new PrintWriter(tableFile)) {
                 for (Map<String, Object> row : storage.get(tableName)) {
                     List<String> values = new ArrayList<>();
-                    String[] columns = metadata.getProperty(tableName).split(",");
+                    String[] columns = metadata.getProperty(tableName).split(","); // 表结构（如["id","INT","name","STRING"]）
 
                     for (int i = 0; i < columns.length; i += 2) {
                         String columnName = columns[i];
@@ -207,10 +207,16 @@ public class SimpleDB {
 
     /**
      * 处理CREATE TABLE：创建表并持久化结构
+     * 核心流程：
+     * 1. 用正则解析SQL，提取表名和列定义
+     * 2. 校验表是否已存在（避免重复创建）
+     * 3. 解析列定义为"列名,类型"格式的元数据字符串
+     * 4. 保存表结构到内存metadata，并初始化空数据列表
+     * 5. 持久化元数据到磁盘文件
      */
-    // 1. 定义正则表达式，匹配"CREATE TABLE 表名 (列1 类型1, 列2 类型2...)"
-    // 分组1：表名（\w+匹配字母/数字/下划线）；分组2：括号内的列定义（.+?非贪婪匹配）
     private void createTable(String sql) {
+        // 正则匹配"CREATE TABLE 表名 (列1 类型1, 列2 类型2...)"
+        // 分组1：表名；分组2：括号内的列定义
         Pattern pattern = Pattern.compile(
                 "CREATE TABLE (\\w+) \\((.+?)\\)",
                 Pattern.CASE_INSENSITIVE
@@ -218,33 +224,40 @@ public class SimpleDB {
         Matcher matcher = pattern.matcher(sql);
 
         if (matcher.find()) {
-            String tableName = matcher.group(1);
-            String columnsDef = matcher.group(2);
+            String tableName = matcher.group(1);       // 提取表名（如"student"）
+            String columnsDef = matcher.group(2);      // 提取列定义（如"id INT, name STRING"）
 
+            // 校验：表已存在则抛异常
             if (metadata.containsKey(tableName)) {
                 throw new IllegalArgumentException("表已存在: " + tableName);
             }
 
+            // 拆分列定义为单个列（如["id INT", " name STRING"]）
             String[] columns = columnsDef.split(",");
-            StringBuilder metaBuilder = new StringBuilder();
+            StringBuilder metaBuilder = new StringBuilder();  // 用于构建元数据字符串
 
+            // 遍历解析每个列的"列名+类型"
             for (int i = 0; i < columns.length; i++) {
-                String col = columns[i].trim();
-                String[] parts = col.split("\\s+");
+                String col = columns[i].trim();  // 去除列前后空格
+                String[] parts = col.split("\\s+");  // 按空格分割列名和类型
 
+                // 校验：列定义必须包含列名和类型（如"id INT"）
                 if (parts.length < 2) {
                     throw new IllegalArgumentException("非法列定义: " + col);
                 }
 
+                // 拼接元数据格式："列名,类型"（如"id,INT"）
                 metaBuilder.append(parts[0]).append(",").append(parts[1]);
-                if (i != columns.length - 1) {
+                if (i != columns.length - 1) {  // 非最后一列加逗号分隔
                     metaBuilder.append(",");
                 }
             }
 
+            // 保存表结构到内存元数据
             metadata.setProperty(tableName, metaBuilder.toString());
+            // 初始化表数据存储（空列表）
             storage.put(tableName, new ArrayList<>());
-            saveMetadata();
+            saveMetadata();  // 持久化表结构到磁盘
             System.out.println("表创建成功: " + tableName);
         } else {
             throw new IllegalArgumentException("CREATE TABLE语法错误");
@@ -252,10 +265,17 @@ public class SimpleDB {
     }
 
     /**
-     * 处理INSERT INTO：插入记录并持久化
+     * 处理 INSERT INTO：插入记录并持久化
+     * 核心流程：
+     * 1. 用正则解析SQL，提取表名、列名列表、值列表
+     * 2. 校验表是否存在及列数是否匹配表结构
+     * 3. 转换值为列定义的类型（INT转Integer，STRING直接使用）
+     * 4. 保存记录到内存storage
+     * 5. 持久化数据到磁盘文件
      */
-    // 分组1：表名；分组2：列名列表；分组3：值列表
     private void insertData(String sql) {
+        // 正则匹配"INSERT INTO 表名 (列1,列2) VALUES (值1,值2)"
+        // 分组1：表名；分组2：列名列表；分组3：值列表
         Pattern pattern = Pattern.compile(
                 "INSERT INTO (\\w+)\\s*\\(([^)]+)\\)\\s*VALUES\\s*\\(([^)]+)\\)",
                 Pattern.CASE_INSENSITIVE
@@ -263,30 +283,36 @@ public class SimpleDB {
         Matcher matcher = pattern.matcher(sql);
 
         if (matcher.find()) {
-            String tableName = matcher.group(1);
-            String[] columns = matcher.group(2).split(",");
-            String[] values = matcher.group(3).split(",");
+            String tableName = matcher.group(1);       // 表名
+            String[] columns = matcher.group(2).split(",");  // 列名数组（如["id", "name"]）
+            String[] values = matcher.group(3).split(",");   // 值数组（如["1", "'张三'"]）
 
+            // 校验：表不存在则抛异常
             if (!metadata.containsKey(tableName)) {
                 throw new IllegalArgumentException("表不存在: " + tableName);
             }
 
+            // 从元数据获取表结构，校验插入列数是否匹配
             String[] columnDefs = metadata.getProperty(tableName).split(",");
-            int expectedColCount = columnDefs.length / 2;
+            int expectedColCount = columnDefs.length / 2;  // 表的实际列数（元数据长度/2）
             if (columns.length != expectedColCount) {
                 throw new IllegalArgumentException("列数不匹配：预期" + expectedColCount + "，实际" + columns.length);
             }
 
+            // 构建行数据Map（键：列名，值：转换后的数据）
             Map<String, Object> row = new HashMap<>();
             for (int i = 0; i < columns.length; i++) {
-                String colName = columns[i].trim();
-                String colType = columnDefs[i * 2 + 1].trim();
-                String val = values[i].trim().replaceAll("^'|'$", "");
+                String colName = columns[i].trim();    // 列名（去除空格）
+                String colType = columnDefs[i * 2 + 1].trim();  // 列类型（元数据中i*2+1位置）
+                String val = values[i].trim().replaceAll("^'|'$", "");  // 去除值的首尾单引号
+
+                // 转换值为列定义的类型并放入Map
                 row.put(colName, convertValue(val, colType));
             }
 
+            // 添加行数据到内存存储
             storage.get(tableName).add(row);
-            saveStorage();
+            saveStorage();  // 持久化数据到磁盘
             System.out.println("数据插入成功: " + tableName);
         } else {
             throw new IllegalArgumentException("INSERT语法错误");
@@ -294,9 +320,17 @@ public class SimpleDB {
     }
 
     /**
-     * 处理ALTER TABLE：为表添加新列（仅支持添加）
+     * 处理 ALTER TABLE：为表添加新列（仅支持添加）
+     * 核心流程：
+     * 1. 用正则解析SQL，提取表名、新列名、新列类型
+     * 2. 校验表是否存在
+     * 3. 更新元数据，在原有结构后追加新列定义
+     * 4. 为已有记录添加新列的默认值（INT默认0，STRING默认"DEFAULT"）
+     * 5. 持久化更新后的表结构和数据
      */
     private void alterTable(String sql) {
+        // 正则匹配"ALTER TABLE 表名 ADD 新列名 类型"
+        // 分组1：表名；分组2：新列名；分组3：新列类型
         Pattern pattern = Pattern.compile(
                 "ALTER TABLE (\\w+) ADD (\\w+) (\\w+)",
                 Pattern.CASE_INSENSITIVE
@@ -304,25 +338,29 @@ public class SimpleDB {
         Matcher matcher = pattern.matcher(sql);
 
         if (matcher.find()) {
-            String tableName = matcher.group(1);
-            String colName = matcher.group(2);
-            String colType = matcher.group(3);
+            String tableName = matcher.group(1);   // 表名
+            String colName = matcher.group(2);     // 新列名
+            String colType = matcher.group(3);     // 新列类型
 
+            // 校验：表不存在则抛异常
             if (!metadata.containsKey(tableName)) {
                 throw new IllegalArgumentException("表不存在: " + tableName);
             }
 
+            // 更新元数据：在原有结构后追加新列"列名,类型"
             String oldMeta = metadata.getProperty(tableName);
             String newMeta = oldMeta + "," + colName + "," + colType;
             metadata.setProperty(tableName, newMeta);
-            saveMetadata();
+            saveMetadata();  // 持久化更新后的表结构
 
+            // 为已有记录添加新列的默认值
             List<Map<String, Object>> tableData = storage.get(tableName);
             for (Map<String, Object> row : tableData) {
+                // INT类型默认0，其他类型（STRING）默认"DEFAULT"
                 row.put(colName, "INT".equalsIgnoreCase(colType) ? 0 : "DEFAULT");
             }
 
-            saveStorage();
+            saveStorage();  // 持久化更新后的数据
             System.out.println("列添加成功: " + tableName);
         } else {
             throw new IllegalArgumentException("ALTER TABLE语法错误");
@@ -330,10 +368,17 @@ public class SimpleDB {
     }
 
     /**
-     * 处理DELETE FROM：删除符合条件的记录（支持WHERE或删除所有）
+     * 处理 DELETE FROM：删除符合条件的记录（支持WHERE或删除所有）
+     * 核心流程：
+     * 1. 用正则解析SQL，提取表名和可选的WHERE条件
+     * 2. 校验表是否存在
+     * 3. 无WHERE条件：清空表中所有记录
+     * 4. 有WHERE条件：解析条件（列名、运算符、值），筛选不匹配的记录保留
+     * 5. 持久化删除后的数据
      */
-    // 分组1：表名；分组3：WHERE条件（可选，可能为null）
     private void deleteData(String sql) {
+        // 正则匹配"DELETE FROM 表名 [WHERE 条件]"
+        // 分组1：表名；分组3：WHERE条件（可为null）
         Pattern pattern = Pattern.compile(
                 "DELETE FROM (\\w+)( WHERE (.+))?",
                 Pattern.CASE_INSENSITIVE
@@ -341,17 +386,20 @@ public class SimpleDB {
         Matcher matcher = pattern.matcher(sql);
 
         if (matcher.find()) {
-            String tableName = matcher.group(1);
-            String condition = matcher.group(3);
+            String tableName = matcher.group(1);   // 表名
+            String condition = matcher.group(3);   // WHERE条件（如"age>18"）
 
+            // 校验：表不存在则抛异常
             if (!metadata.containsKey(tableName)) {
                 throw new IllegalArgumentException("表不存在: " + tableName);
             }
 
             List<Map<String, Object>> tableData = storage.get(tableName);
             if (condition == null) {
+                // 无WHERE条件：删除所有记录
                 tableData.clear();
             } else {
+                // 解析WHERE条件：提取列名、运算符、值
                 Pattern condPattern = Pattern.compile(
                         "(\\w+)\\s*(=|<|>)\\s*(\\w+)",
                         Pattern.CASE_INSENSITIVE
@@ -362,15 +410,17 @@ public class SimpleDB {
                     throw new IllegalArgumentException("非法条件: " + condition);
                 }
 
-                String colName = condMatcher.group(1);
-                String operator = condMatcher.group(2);
-                String condVal = condMatcher.group(3).replaceAll("^'|'$", "");
+                String colName = condMatcher.group(1);     // 条件列名（如"age"）
+                String operator = condMatcher.group(2);   // 运算符（如">"）
+                String condVal = condMatcher.group(3).replaceAll("^'|'$", "");  // 条件值（如"18"）
 
+                // 筛选不删除的记录（避免边遍历边删导致异常）
                 List<Map<String, Object>> newData = new ArrayList<>();
                 for (Map<String, Object> row : tableData) {
-                    Object rowVal = row.get(colName);
-                    boolean match = false;
+                    Object rowVal = row.get(colName);  // 当前记录的条件列值
+                    boolean match = false;  // 是否匹配条件（匹配则删除）
 
+                    // 分类型比较（INT比较数字，STRING比较字符串）
                     if (rowVal instanceof Integer) {
                         int rowInt = (Integer) rowVal;
                         int condInt = Integer.parseInt(condVal);
@@ -395,14 +445,16 @@ public class SimpleDB {
                         };
                     }
 
+                    // 不匹配条件的记录保留
                     if (!match) {
                         newData.add(row);
                     }
                 }
+                // 用新列表替换原数据（完成删除）
                 storage.put(tableName, newData);
             }
 
-            saveStorage();
+            saveStorage();  // 持久化删除后的数据
             System.out.println("数据删除成功: " + tableName);
         } else {
             throw new IllegalArgumentException("DELETE语法错误");
@@ -411,8 +463,15 @@ public class SimpleDB {
 
     /**
      * 处理UPDATE：更新符合条件的记录（支持WHERE或更新所有）
+     * 核心流程：
+     * 1. 用正则解析SQL，提取表名、更新列名、新值、可选WHERE条件
+     * 2. 校验表和列是否存在，新值类型是否匹配列类型
+     * 3. 无WHERE条件：更新所有记录的该列
+     * 4. 有WHERE条件：解析条件，匹配的记录更新列值
+     * 5. 持久化更新后的数据
      */
     private void updateData(String sql) {
+        // 正则匹配"UPDATE 表名 SET 列名=值 [WHERE 条件]"
         Pattern pattern = Pattern.compile(
                 "UPDATE\\s+(\\w+)\\s+SET\\s+(\\w+)\\s*=\\s*(\\d+|'[^']*')(?:\\s+WHERE\\s+(.+))?;?",
                 Pattern.CASE_INSENSITIVE
@@ -420,25 +479,31 @@ public class SimpleDB {
         Matcher matcher = pattern.matcher(sql);
 
         if (matcher.find()) {
-            String tableName = matcher.group(1).trim();
-            String colName = matcher.group(2).trim();
-            String rawNewValue = matcher.group(3);
+            String tableName = matcher.group(1).trim();  // 表名
+            String colName = matcher.group(2).trim();    // 要更新的列名
+            String rawNewValue = matcher.group(3);       // 新值（可能带单引号）
+
+            // 校验新值不为空
             if (rawNewValue == null || rawNewValue.trim().isEmpty()) {
                 throw new IllegalArgumentException("更新失败：新值不能为空");
             }
-            String newValue = rawNewValue.trim().replaceAll("^'|'$", "");
+            String newValue = rawNewValue.trim().replaceAll("^'|'$", "");  // 去除单引号
+
+            // 处理WHERE条件（可能为null）
             String condition = matcher.group(4);
             if (condition != null) {
-                condition = condition.trim().replaceAll(";$", "");
+                condition = condition.trim().replaceAll(";$", "");  // 去除末尾分号
                 if (condition.isEmpty()) {
                     throw new IllegalArgumentException("更新失败：WHERE子句缺少条件");
                 }
             }
 
+            // 校验：表不存在则抛异常
             if (!metadata.containsKey(tableName)) {
                 throw new IllegalArgumentException("更新失败：表不存在 - " + tableName);
             }
 
+            // 校验：列是否存在并获取列类型
             String[] columnDefs = metadata.getProperty(tableName).split(",");
             boolean colExists = false;
             String colType = "";
@@ -453,6 +518,7 @@ public class SimpleDB {
                 throw new IllegalArgumentException("更新失败：列不存在 - " + colName);
             }
 
+            // 转换新值为列定义的类型
             Object convertedValue;
             try {
                 convertedValue = convertValue(newValue, colType);
@@ -462,10 +528,12 @@ public class SimpleDB {
 
             List<Map<String, Object>> tableData = storage.get(tableName);
             if (condition == null) {
+                // 无WHERE条件：更新所有记录
                 for (Map<String, Object> row : tableData) {
                     row.put(colName, convertedValue);
                 }
             } else {
+                // 解析WHERE条件
                 Pattern condPattern = Pattern.compile(
                         "(\\w+)\\s*(=|<|>)\\s*('.*?'|\\d+|\\w+)",
                         Pattern.CASE_INSENSITIVE
@@ -476,15 +544,16 @@ public class SimpleDB {
                     throw new IllegalArgumentException("更新失败：条件格式错误 - " + condition);
                 }
 
-                String condCol = condMatcher.group(1).trim();
-                String operator = condMatcher.group(2).trim();
-                String condVal = condMatcher.group(3).trim().replaceAll("^'|'$", "");
+                String condCol = condMatcher.group(1).trim();    // 条件列名
+                String operator = condMatcher.group(2).trim();   // 运算符
+                String condVal = condMatcher.group(3).trim().replaceAll("^'|'$", "");  // 条件值
 
+                // 遍历记录，匹配条件则更新
                 for (Map<String, Object> row : tableData) {
-                    Object rowVal = row.get(condCol);
+                    Object rowVal = row.get(condCol);  // 当前记录的条件列值
                     if (rowVal == null) continue;
 
-                    boolean match = false;
+                    boolean match = false;  // 是否匹配条件
                     if (rowVal instanceof Integer) {
                         try {
                             int rowInt = (Integer) rowVal;
@@ -518,13 +587,13 @@ public class SimpleDB {
                         }
                     }
 
-                    if (match) {
+                    if (match) {  // 匹配条件→更新列值
                         row.put(colName, convertedValue);
                     }
                 }
             }
 
-            saveStorage();
+            saveStorage();  // 持久化更新后的数据
             System.out.println("数据更新成功: " + tableName);
         } else {
             throw new IllegalArgumentException(
@@ -535,8 +604,14 @@ public class SimpleDB {
 
     /**
      * 处理DROP TABLE：删除表（结构+数据+文件）
+     * 核心流程：
+     * 1. 用正则解析SQL，提取表名
+     * 2. 校验表是否存在
+     * 3. 从内存删除表结构和数据
+     * 4. 删除磁盘上的表数据文件
      */
     private void dropTable(String sql) {
+        // 正则匹配"DROP TABLE 表名"
         Pattern pattern = Pattern.compile(
                 "DROP TABLE (\\w+)",
                 Pattern.CASE_INSENSITIVE
@@ -544,15 +619,20 @@ public class SimpleDB {
         Matcher matcher = pattern.matcher(sql);
 
         if (matcher.find()) {
-            String tableName = matcher.group(1);
+            String tableName = matcher.group(1);   // 表名
 
+            // 校验：表不存在则抛异常
             if (!metadata.containsKey(tableName)) {
                 throw new IllegalArgumentException("表不存在: " + tableName);
             }
 
+            // 从元数据删除表结构
             metadata.remove(tableName);
+            // 从内存删除表数据
             storage.remove(tableName);
+            // 删除磁盘上的数据文件（data/表名.dat）
             new File(DATA_DIR, tableName + ".dat").delete();
+
             System.out.println("表删除成功: " + tableName);
         } else {
             throw new IllegalArgumentException("DROP TABLE语法错误");
@@ -561,8 +641,14 @@ public class SimpleDB {
 
     /**
      * 处理SELECT * FROM：显示表结构和所有数据
+     * 核心流程：
+     * 1. 用正则解析SQL，提取表名
+     * 2. 校验表是否存在
+     * 3. 打印表结构（列名+类型）
+     * 4. 打印表中所有记录（按列顺序拼接值）
      */
     private void displayTable(String sql) {
+        // 正则匹配"SELECT * FROM 表名"
         Pattern pattern = Pattern.compile(
                 "SELECT \\* FROM (\\w+)",
                 Pattern.CASE_INSENSITIVE
@@ -570,18 +656,22 @@ public class SimpleDB {
         Matcher matcher = pattern.matcher(sql);
 
         if (matcher.find()) {
-            String tableName = matcher.group(1);
+            String tableName = matcher.group(1);   // 表名
 
+            // 校验：表不存在则抛异常
             if (!metadata.containsKey(tableName)) {
                 throw new IllegalArgumentException("表不存在: " + tableName);
             }
 
+            // 显示表结构
             System.out.println("=== 表结构 ===");
             String[] columns = metadata.getProperty(tableName).split(",");
             for (int i = 0; i < columns.length; i += 2) {
+                // 按"列名 (类型)"格式打印（如"id (INT)"）
                 System.out.println(columns[i] + " (" + columns[i + 1] + ")");
             }
 
+            // 显示表数据
             System.out.println("\n=== 表数据 ===");
             List<Map<String, Object>> tableData = storage.get(tableName);
             if (tableData.isEmpty()) {
@@ -589,6 +679,7 @@ public class SimpleDB {
                 return;
             }
 
+            // 遍历所有记录，按列顺序拼接值
             for (Map<String, Object> row : tableData) {
                 List<String> values = new ArrayList<>();
                 for (int i = 0; i < columns.length; i += 2) {
@@ -603,6 +694,9 @@ public class SimpleDB {
 
     /**
      * 处理SHOW TABLES：显示所有表名
+     * 核心流程：
+     * 1. 从元数据获取所有表名（metadata的key集合）
+     * 2. 无表则提示，有表则逐个打印表名
      */
     private void showAllTables() {
         System.out.println("=== 所有表 ===");
@@ -611,6 +705,7 @@ public class SimpleDB {
             System.out.println("数据库中无表");
             return;
         }
+        // 遍历打印所有表名
         for (String table : tableNames) {
             System.out.println(table);
         }
