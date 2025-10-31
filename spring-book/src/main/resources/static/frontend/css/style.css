@@ -1,10 +1,11 @@
-/* CSS Reset */
+/* CSS Reset - 重置浏览器默认样式 */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* 全局样式设置 */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
@@ -22,6 +23,7 @@ body.page-loaded {
     opacity: 1;
 }
 
+/* 容器样式 - 用于限制内容宽度并居中 */
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -67,11 +69,13 @@ body.page-loaded {
     font-size: 1.5rem;
 }
 
+/* 导航菜单列表 */
 .nav-menu {
     display: flex;
     list-style: none;
 }
 
+/* 导航链接样式 */
 .nav-link {
     display: block;
     padding: 10px 15px;
@@ -119,12 +123,14 @@ body.page-loaded {
     color: #666;
 }
 
+/* 首页按钮区域 */
 .hero-buttons {
     display: flex;
     justify-content: center;
     gap: 20px;
 }
 
+/* 功能介绍区域 */
 .features-section {
     margin-bottom: 50px;
 }
@@ -137,12 +143,14 @@ body.page-loaded {
     color: #333;
 }
 
+/* 功能卡片网格布局 */
 .features-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 30px;
 }
 
+/* 功能卡片样式 */
 .feature-card {
     background: white;
     padding: 30px;
@@ -156,6 +164,7 @@ body.page-loaded {
     transform: translateY(-5px);
 }
 
+/* 功能图标样式 */
 .feature-icon {
     font-size: 3rem;
     margin-bottom: 20px;
@@ -172,12 +181,14 @@ body.page-loaded {
     line-height: 1.6;
 }
 
+/* 统计数据网格布局 */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 20px;
 }
 
+/* 统计数据卡片样式 */
 .stat-card {
     background: white;
     padding: 30px;
@@ -210,6 +221,7 @@ body.page-loaded {
     min-height: 60vh;
 }
 
+/* 登录卡片样式 */
 .login-card {
     background: white;
     padding: 40px;
@@ -237,6 +249,7 @@ body.page-loaded {
     color: #333;
 }
 
+/* 表单组样式 */
 .form-group {
     margin-bottom: 20px;
 }
@@ -248,6 +261,7 @@ body.page-loaded {
     color: #555;
 }
 
+/* 表单输入框样式 */
 .form-group input,
 .form-group select,
 .form-group textarea {
@@ -266,6 +280,7 @@ body.page-loaded {
     border-color: #667eea;
 }
 
+/* 表单错误状态样式 */
 .form-group input.error {
     border-color: #e74c3c;
     animation: shake 0.5s ease;
@@ -277,6 +292,7 @@ body.page-loaded {
     75% { transform: translateX(5px); }
 }
 
+/* 错误信息提示样式 */
 .error-message {
     display: block;
     color: #e74c3c;
@@ -285,6 +301,7 @@ body.page-loaded {
     min-height: 1.2rem;
 }
 
+/* 按钮基础样式 */
 .btn {
     display: inline-block;
     padding: 12px 25px;
@@ -310,11 +327,13 @@ body.page-loaded {
     transform: scale(0.98);
 }
 
+/* 块级按钮样式 */
 .btn-block {
     display: block;
     width: 100%;
 }
 
+/* 主要按钮样式 */
 .btn-primary {
     background-color: #667eea;
 }
@@ -323,6 +342,7 @@ body.page-loaded {
     background-color: #5a6fd8;
 }
 
+/* 次要按钮样式 */
 .btn-secondary {
     background-color: #6c757d;
 }
@@ -331,6 +351,7 @@ body.page-loaded {
     background-color: #5a6268;
 }
 
+/* 表单底部链接区域 */
 .form-footer {
     text-align: center;
     margin-top: 20px;
@@ -353,6 +374,7 @@ body.page-loaded {
     color: #333;
 }
 
+/* 搜索栏样式 */
 .search-bar {
     display: flex;
     justify-content: center;
@@ -374,6 +396,7 @@ body.page-loaded {
     border-color: #667eea;
 }
 
+/* 图书网格布局 */
 .books-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -381,6 +404,7 @@ body.page-loaded {
     margin-bottom: 40px;
 }
 
+/* 图书卡片样式 */
 .book-card {
     background: white;
     border-radius: 10px;
@@ -393,6 +417,7 @@ body.page-loaded {
     transform: translateY(-5px);
 }
 
+/* 图书封面样式 */
 .book-cover {
     height: 200px;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -403,6 +428,7 @@ body.page-loaded {
     font-size: 3rem;
 }
 
+/* 图书信息样式 */
 .book-info {
     padding: 20px;
 }
@@ -419,6 +445,7 @@ body.page-loaded {
     font-size: 0.9rem;
 }
 
+/* 图书操作按钮区域 */
 .book-actions {
     display: flex;
     gap: 10px;
@@ -431,6 +458,7 @@ body.page-loaded {
     font-size: 0.9rem;
 }
 
+/* 分页控件样式 */
 .pagination {
     display: flex;
     justify-content: center;
@@ -451,6 +479,7 @@ body.page-loaded {
     color: #333;
 }
 
+/* 分类网格布局 */
 .categories-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -458,6 +487,7 @@ body.page-loaded {
     margin-bottom: 40px;
 }
 
+/* 分类卡片样式 */
 .category-card {
     background: white;
     border-radius: 10px;
@@ -471,6 +501,7 @@ body.page-loaded {
     transform: translateY(-5px);
 }
 
+/* 分类头部样式 */
 .category-header {
     height: 150px;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -481,6 +512,7 @@ body.page-loaded {
     font-size: 3rem;
 }
 
+/* 分类信息样式 */
 .category-info {
     padding: 20px;
     text-align: center;
@@ -498,6 +530,7 @@ body.page-loaded {
     min-height: 3rem;
 }
 
+/* 分类下图书区域 */
 .category-books-section {
     margin-top: 40px;
 }
@@ -509,6 +542,7 @@ body.page-loaded {
     color: #333;
 }
 
+/* 返回分类列表按钮区域 */
 .back-to-categories {
     text-align: center;
     margin-top: 30px;
@@ -522,6 +556,7 @@ body.page-loaded {
     color: #333;
 }
 
+/* 个人信息卡片样式 */
 .profile-card {
     background: white;
     padding: 30px;
@@ -538,10 +573,12 @@ body.page-loaded {
     border-bottom: 2px solid #f0f0f0;
 }
 
+/* 借阅记录区域 */
 .borrow-records {
     margin-top: 20px;
 }
 
+/* 借阅记录项样式 */
 .borrow-record-item {
     display: flex;
     justify-content: space-between;
@@ -553,6 +590,7 @@ body.page-loaded {
     background-color: #fafafa;
 }
 
+/* 借阅记录信息区域 */
 .borrow-record-info {
     flex: 1;
 }
@@ -568,6 +606,7 @@ body.page-loaded {
     font-size: 0.9rem;
 }
 
+/* 借阅记录操作按钮区域 */
 .borrow-record-actions {
     display: flex;
     gap: 10px;
@@ -578,11 +617,13 @@ body.page-loaded {
     font-size: 0.85rem;
 }
 
+/* 未归还状态样式 */
 .status-not-returned {
     color: #e74c3c;
     font-weight: bold;
 }
 
+/* 已归还状态样式 */
 .status-returned {
     color: #27ae60;
     font-weight: bold;
@@ -596,6 +637,7 @@ body.page-loaded {
     color: #333;
 }
 
+/* 管理员导航区域 */
 .admin-nav {
     display: flex;
     justify-content: center;
@@ -604,6 +646,7 @@ body.page-loaded {
     flex-wrap: wrap;
 }
 
+/* 管理员内容区域 */
 .admin-section-content {
     margin-top: 30px;
 }
@@ -616,6 +659,7 @@ body.page-loaded {
     border-bottom: 2px solid #f0f0f0;
 }
 
+/* 管理员操作按钮区域 */
 .admin-actions {
     display: flex;
     gap: 10px;
@@ -628,12 +672,14 @@ body.page-loaded {
     font-size: 0.9rem;
 }
 
+/* 用户网格布局 */
 .users-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 20px;
 }
 
+/* 用户卡片样式 */
 .user-card {
     background: white;
     border-radius: 10px;
@@ -658,6 +704,7 @@ body.page-loaded {
     font-size: 0.9rem;
 }
 
+/* 用户操作按钮区域 */
 .user-actions {
     display: flex;
     gap: 10px;
@@ -670,11 +717,13 @@ body.page-loaded {
     font-size: 0.85rem;
 }
 
+/* 管理员角色样式 */
 .role-admin {
     color: #e74c3c;
     font-weight: bold;
 }
 
+/* 普通用户角色样式 */
 .role-user {
     color: #3498db;
     font-weight: bold;
@@ -700,6 +749,7 @@ body.page-loaded {
     to { opacity: 1; }
 }
 
+/* 模态框内容区域 */
 .modal-content {
     background-color: #fff;
     margin: 5% auto;
@@ -725,6 +775,7 @@ body.page-loaded {
     }
 }
 
+/* 关闭按钮样式 */
 .close {
     color: #aaa;
     float: right;
@@ -760,6 +811,7 @@ body.page-loaded {
     color: #555;
 }
 
+/* 模态框表单输入框样式 */
 .modal-content .form-group input,
 .modal-content .form-group select,
 .modal-content .form-group textarea {
@@ -779,6 +831,7 @@ body.page-loaded {
     border-color: #667eea;
 }
 
+/* 模态框按钮样式 */
 .modal-content .btn {
     display: block;
     width: 100%;
@@ -788,6 +841,7 @@ body.page-loaded {
     box-sizing: border-box;
 }
 
+/* 模态框文本域样式 */
 .modal-content .form-group textarea {
     min-height: 80px;
     resize: vertical;
