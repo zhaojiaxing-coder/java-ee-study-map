@@ -11,15 +11,14 @@ class Segment {
     private final DatagramSocket socket;
     private final InetSocketAddress bindAddr;
     private final InetSocketAddress[] toAdd;
-    private final Thread thread;
 
     public Segment(InetSocketAddress bindAddr, InetSocketAddress[] toAdd) {
         try {
             this.bindAddr = bindAddr;
             this.toAdd = toAdd;
             this.socket = new DatagramSocket(bindAddr);
-            this.thread = new Thread(this::run);
-            this.thread.start();
+            Thread thread = new Thread(this::run);
+            thread.start();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -31,11 +30,11 @@ class Segment {
             try {
                 DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
                 socket.receive(packet);
-                processFrame(packet.getData(), packet.getLength(), 
-                    new InetSocketAddress(
-                        packet.getAddress(), 
-                        packet.getPort()
-                    )
+                processFrame(packet.getData(), packet.getLength(),
+                        new InetSocketAddress(
+                                packet.getAddress(),
+                                packet.getPort()
+                        )
                 );
             } catch (Exception e) {
                 e.printStackTrace();
@@ -56,9 +55,9 @@ class Segment {
                 try {
                     TimeUnit.MILLISECONDS.sleep(750); // 0.75秒延迟
                     DatagramPacket packet = new DatagramPacket(
-                        newFrame, 
-                        newFrame.length, 
-                        addr
+                            newFrame,
+                            newFrame.length,
+                            addr
                     );
                     socket.send(packet);
                 } catch (Exception e) {
