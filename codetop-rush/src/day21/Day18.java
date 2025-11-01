@@ -1,7 +1,7 @@
 package day21;
 
 import java.io.*;
-import java.util.Arrays;
+import java.util.*;
 
 /**
  * @author ZJX
@@ -129,6 +129,74 @@ public class Day18 {
             }
         }
         return dp[n][V];
+    }
+
+
+    /**
+     * 用给定数字组成不大于 N 的最大数字
+     *
+     * @param digits 数字组
+     * @param N      大数字
+     * @return 数字字符串
+     */
+    public String buildLargestNumber(int[] digits, String N) {
+        if (digits.length == 0) return "";
+        HashSet<Integer> set = new HashSet<>();
+        for (int d : digits) {
+            set.add(d);
+        }
+        List<Integer> list = new ArrayList<>(set);
+        list.sort(Collections.reverseOrder());
+        int lenN = N.length();
+        String sameLen = buildSameLength(list, N, 0, true);
+        if (!sameLen.isEmpty()) {
+            return sameLen;
+        }
+        if (lenN == 1) {
+            return "";
+        }
+        int maxDigit = list.get(0);
+        if (maxDigit == 0) {
+            return "0";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < lenN - 1; i++) {
+            sb.append(maxDigit);
+        }
+        return sb.toString();
+    }
+
+    /**
+     * 递归构建与N同长度的最大数
+     *
+     * @param sortedDigits 从大到小排序的数字集合
+     * @param N            目标数
+     * @param index        当前处理的位数（从0开始）
+     * @param isTight      是否受N当前位的约束（前几位均与N相同则为true）
+     */
+    private String buildSameLength(List<Integer> sortedDigits, String N, int index, boolean isTight) {
+        int len = N.length();
+        if (index == len) {
+            // 成功构建了同长度的数
+            return "";
+        }
+
+        int currentMax = isTight ? (N.charAt(index) - '0') : 9;
+        for (int d : sortedDigits) {
+            if (d > currentMax) {
+                // 超过当前位上限，跳过
+                continue;
+            }
+            // 选择d作为当前位，递归处理下一位
+            boolean nextTight = isTight && (d == currentMax);
+            String nextStr = buildSameLength(sortedDigits, N, index + 1, nextTight);
+            if (nextStr != null) {
+                // 下一位有效，拼接当前位和后续结果
+                return d + nextStr;
+            }
+        }
+        // 没有合适的数字，返回null表示当前路径无效
+        return null;
     }
 }
 
