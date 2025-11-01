@@ -1,6 +1,5 @@
 package day16;
 
-import day14.ListNode;
 
 import java.io.*;
 import java.util.Arrays;
@@ -295,7 +294,7 @@ public class Week02 {
                 cur1 = cur1.next;
             }
         }
-        while (cur1 != cur2){
+        while (cur1 != cur2) {
             cur1 = cur1.next;
             cur2 = cur2.next;
         }
