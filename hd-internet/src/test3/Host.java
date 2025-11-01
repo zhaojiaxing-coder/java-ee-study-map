@@ -65,4 +65,8 @@ class Host {
         }
         return sb.toString();
     }
+
+    public int[] getToPort() {
+        return toPort;
+    }
 }

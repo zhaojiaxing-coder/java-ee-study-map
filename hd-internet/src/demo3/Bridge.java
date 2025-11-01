@@ -18,8 +18,9 @@ public class Bridge {
     }
 
     /**
-     * 处理接收到的帧，完成“自学习”和“转发”
-     * @param frame 接收的帧
+     * 处理接收到的帧，完成 自学习 和 转发
+     *
+     * @param frame             接收的帧
      * @param incomingInterface 帧进入网桥的接口ID
      */
     public void learnAndForward(Frame frame, int incomingInterface) {

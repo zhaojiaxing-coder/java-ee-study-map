@@ -11,11 +11,11 @@ import java.util.*;
 
 // 处理客户端连接的线程类
 class ClientHandler extends Thread {
-    private Socket socket;
+    private final Socket socket;
     // 网桥1转发表，键为MAC地址，值为端口和时间的数组
-    private Map<String, String[]> bridgeTable1;
+    private final Map<String, String[]> bridgeTable1;
     // 网桥2转发表，键为MAC地址，值为端口和时间的数组
-    private Map<String, String[]> bridgeTable2;
+    private final Map<String, String[]> bridgeTable2;
     // 模拟生成树算法，记录网桥之间的连接关系，避免回路
     private static final Map<String, Set<String>> bridgeConnections = new HashMap<>();
 
@@ -69,6 +69,7 @@ class ClientHandler extends Thread {
 
                 // 网桥1自学习
                 learn(bridgeTable1, sourceAddress, port, "网桥1");
+
                 // 网桥2自学习
                 learn(bridgeTable2, sourceAddress, port, "网桥2");
 

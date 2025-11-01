@@ -84,9 +84,9 @@ public class Main {
             String op1 = scanner.nextLine().trim();
 
             if (op1.equals("1")) {
-                System.out.print("source host：");
+                System.out.print("源主机：");
                 String source = scanner.nextLine().trim();
-                System.out.print("Enter Aim: ");
+                System.out.print("目标主机：");
                 String aim = scanner.nextLine().trim();
 
                 switch (source) {

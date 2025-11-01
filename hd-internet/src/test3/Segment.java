@@ -49,7 +49,7 @@ class Segment {
         byteBuffer.put(frame, 8, length - 8); // 剩余数据
         byte[] newFrame = byteBuffer.array();
 
-        // 转发到其他地址（排除发送者）
+        // 转发到其他地址
         for (InetSocketAddress addr : toAdd) {
             if (!addr.equals(senderAddr)) {
                 try {
