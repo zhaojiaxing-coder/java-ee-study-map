@@ -28,7 +28,7 @@ public class Main {
         hostH.connectToBridge(bridge1, 4);
         hostE.connectToBridge(bridge2, 2);
         hostF.connectToBridge(bridge2, 2);
-        // 模拟B1的接口3与B2的接口1互联（简化：转发时需手动关联）
+        // 模拟B1的接口3与B2的接口1互联
 
         // ========== 4. 定时发送帧（模拟通信过程） ==========
         Timer timer = new Timer();
@@ -59,7 +59,7 @@ public class Main {
             }
         }, initialDelay + 8000);
 
-        // 任务4：模拟结束（可选）
+        // 任务4：模拟结束
         Timer endTimer = new Timer();
         endTimer.schedule(new TimerTask() {
             @Override
