@@ -99,6 +99,36 @@ public class Day03 {
     }
 
 
+    public ListNode reverseKGroup(ListNode head, int k) {
+        ListNode tail = head;
+        for (int i = 0; i < k; i++) {
+            if (tail == null) {
+                return head;
+            }
+            tail = tail.next;
+        }
+        // 步骤2：翻转[head, tail)区间的k个节点，得到新头节点
+        ListNode newHead = reverse(head, tail);
+
+        // 步骤3：原head变成当前组的尾节点，连接下一组的结果
+        head.next = reverseKGroup(tail, k);
+
+        return newHead;
+    }
+
+    private ListNode reverse(ListNode head, ListNode tail) {
+        ListNode pre = null;
+        ListNode cur = head;
+        while (cur != tail) {
+            ListNode temp = cur.next;
+            cur.next = pre;
+            pre = cur;
+            cur = temp;
+        }
+        return pre;
+    }
+
+
 }
 
 
