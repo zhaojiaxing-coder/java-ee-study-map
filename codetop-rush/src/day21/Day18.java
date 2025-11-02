@@ -198,5 +198,83 @@ public class Day18 {
         // 没有合适的数字，返回null表示当前路径无效
         return null;
     }
+
+    public int compareVersion(String version1, String version2) {
+        String[] v1 = version1.split("\\.");
+        String[] v2 = version2.split("\\.");
+        int len = Math.max(v1.length, v2.length);
+        for (int i = 0; i < len; i++) {
+            int m = (i < v1.length) ? Integer.parseInt(v1[i]) : 0;
+            int n = (i < v2.length) ? Integer.parseInt(v2[i]) : 0;
+            if (m > n) {
+                return 1;
+            }
+            if (m < n) {
+                return -1;
+            }
+        }
+        return 0;
+    }
+
+    public int firstMissingPositive(int[] nums) {
+        int n = nums.length;
+        for (int i = 0; i < n; i++) {
+            while (nums[i] > 0 && nums[i] <= n && nums[i] != nums[nums[i] - 1]) {
+                int temp = nums[nums[i] - 1];
+                nums[nums[i] - 1] = nums[i];
+                nums[i] = temp;
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            if (nums[i] != i + 1) {
+                return i + 1;
+            }
+        }
+        return n + 1;
+    }
+
+    public int longestValidParentheses(String s) {
+        int maxLen = 0;
+        Stack<Integer> stack = new Stack<>();
+        stack.push(-1);
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) == '(') {
+                stack.push(i);
+            } else {
+                stack.pop();
+                if (stack.isEmpty()) {
+                    stack.push(i);
+                } else {
+                    maxLen = Math.max(maxLen, i - stack.peek());
+                }
+            }
+        }
+        return maxLen;
+    }
+
+    public long countSubarrays(int[] nums, int k) {
+        int max = 0;
+        int n = nums.length;
+        for (int i = 0; i < n; i++) {
+            max = Math.max(max, nums[i]);
+        }
+        long ret = 0;
+        int count = 0;
+        int left = 0;
+        for (int x : nums) {
+            if (x == max) {
+                count++;
+            }
+            while (count == k) {
+                if (nums[left] == max) {
+                    count--;
+                }
+                left++;
+            }
+            ret += left;
+        }
+        return ret;
+    }
+
 }
 
