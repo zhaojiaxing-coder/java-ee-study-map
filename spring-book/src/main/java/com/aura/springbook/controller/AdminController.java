@@ -45,9 +45,9 @@ public class AdminController {
     public R<String> createCategory(@RequestBody BookCategory category) {
         try {
             boolean result = adminService.createCategory(category);
-            return ResponseUtil.operationResult(result, "分类创建成功", "分类创建失败");
+            return result ? ResponseUtil.success("分类创建成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "分类创建失败");
         } catch (Exception e) {
-            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }
 
@@ -68,9 +68,9 @@ public class AdminController {
         category.setId(id);
         try {
             boolean result = adminService.updateCategory(category);
-            return ResponseUtil.operationResult(result, "分类更新成功", "分类更新失败");
+            return result ? ResponseUtil.success("分类更新成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "分类更新失败");
         } catch (Exception e) {
-            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }
 
@@ -87,9 +87,9 @@ public class AdminController {
     public R<String> deleteCategory(@PathVariable Long id) {
         try {
             boolean result = adminService.deleteCategory(id);
-            return ResponseUtil.operationResult(result, "分类删除成功", "分类删除失败，可能该分类下还有图书");
+            return result ? ResponseUtil.success("分类删除成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "分类删除失败，可能该分类下还有图书");
         } catch (Exception e) {
-            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }
 
@@ -119,9 +119,9 @@ public class AdminController {
     public R<String> createBook(@RequestBody Book book) {
         try {
             boolean result = adminService.createBook(book);
-            return ResponseUtil.operationResult(result, "图书创建成功", "图书创建失败");
+            return result ? ResponseUtil.success("图书创建成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "图书创建失败");
         } catch (Exception e) {
-            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }
 
@@ -142,9 +142,9 @@ public class AdminController {
         book.setId(id);
         try {
             boolean result = adminService.updateBook(book);
-            return ResponseUtil.operationResult(result, "图书更新成功", "图书更新失败");
+            return result ? ResponseUtil.success("图书更新成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "图书更新失败");
         } catch (Exception e) {
-            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }
 
@@ -161,9 +161,9 @@ public class AdminController {
     public R<String> deleteBook(@PathVariable Long id) {
         try {
             boolean result = adminService.deleteBook(id);
-            return ResponseUtil.operationResult(result, "图书删除成功", "图书删除失败，可能还有未归还的借阅记录");
+            return result ? ResponseUtil.success("图书删除成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "图书删除失败，可能还有未归还的借阅记录");
         } catch (Exception e) {
-            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }
 
@@ -188,9 +188,9 @@ public class AdminController {
 
         try {
             boolean result = adminService.updateBookStock(id, stock);
-            return ResponseUtil.operationResult(result, "库存更新成功", "库存更新失败");
+            return result ? ResponseUtil.success("库存更新成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "库存更新失败");
         } catch (Exception e) {
-            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }
 
@@ -224,9 +224,9 @@ public class AdminController {
     public R<String> updateUserRole(@PathVariable Long id, @RequestParam String role) {
         try {
             boolean result = adminService.updateUserRole(id, role);
-            return ResponseUtil.operationResult(result, "用户角色更新成功", "用户角色更新失败");
+            return result ? ResponseUtil.success("用户角色更新成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "用户角色更新失败");
         } catch (Exception e) {
-            return ResponseUtil.failWithException(ResultCode.SYSTEM_ERROR, e);
+            return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }
 }

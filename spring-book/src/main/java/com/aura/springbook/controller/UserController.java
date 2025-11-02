@@ -54,15 +54,10 @@ public class UserController {
         User user = new User();
         BeanUtils.copyProperties(registerRequest, user);
         
-        try {
-            Long userId = userService.register(user);
-            Map<String, Object> data = new HashMap<>();
-            data.put("id", userId);
-            return ResponseUtil.success(data);
-        } catch (Exception e) {
-            logger.error("用户注册失败：{}", e.getMessage(), e);
-            return ResponseUtil.fail(com.aura.springbook.common.exception.ResultCode.USER_EXIST, e.getMessage());
-        }
+        Long userId = userService.register(user);
+        Map<String, Object> data = new HashMap<>();
+        data.put("id", userId);
+        return ResponseUtil.success(data);
     }
     
     /**

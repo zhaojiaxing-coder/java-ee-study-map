@@ -50,15 +50,13 @@ public class BookController {
     public R<IPage<Book>> getBooksByPage(
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int size) {
-        // 验证分页参数
-        if (!PageUtil.validatePageParams(page, size)) {
-            return ResponseUtil.paramError("分页参数不合法");
+        // 验证并处理分页参数
+        PageUtil.ValidationResult result = PageUtil.validateAndProcess(page, size);
+        if (!result.isValid()) {
+            return (R<IPage<Book>>) result.getErrorResponse();
         }
         
-        page = PageUtil.getDefaultPage(page);
-        size = PageUtil.getDefaultSize(size);
-        
-        IPage<Book> books = bookService.getBooksByPage(page, size);
+        IPage<Book> books = bookService.getBooksByPage(result.getPage(), result.getSize());
         return ResponseUtil.success(books);
     }
     
@@ -80,15 +78,13 @@ public class BookController {
             @PathVariable Long cid,
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int size) {
-        // 验证分页参数
-        if (!PageUtil.validatePageParams(page, size)) {
-            return ResponseUtil.paramError("分页参数不合法");
+        // 验证并处理分页参数
+        PageUtil.ValidationResult result = PageUtil.validateAndProcess(page, size);
+        if (!result.isValid()) {
+            return (R<IPage<Book>>) result.getErrorResponse();
         }
         
-        page = PageUtil.getDefaultPage(page);
-        size = PageUtil.getDefaultSize(size);
-        
-        IPage<Book> books = bookService.getBooksByCategory(cid, page, size);
+        IPage<Book> books = bookService.getBooksByCategory(cid, result.getPage(), result.getSize());
         return ResponseUtil.success(books);
     }
     
@@ -110,15 +106,13 @@ public class BookController {
             @RequestParam String keyword,
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int size) {
-        // 验证分页参数
-        if (!PageUtil.validatePageParams(page, size)) {
-            return ResponseUtil.paramError("分页参数不合法");
+        // 验证并处理分页参数
+        PageUtil.ValidationResult result = PageUtil.validateAndProcess(page, size);
+        if (!result.isValid()) {
+            return (R<IPage<Book>>) result.getErrorResponse();
         }
         
-        page = PageUtil.getDefaultPage(page);
-        size = PageUtil.getDefaultSize(size);
-        
-        IPage<Book> books = bookService.searchBooks(keyword, page, size);
+        IPage<Book> books = bookService.searchBooks(keyword, result.getPage(), result.getSize());
         return ResponseUtil.success(books);
     }
     

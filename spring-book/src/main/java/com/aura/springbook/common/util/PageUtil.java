@@ -1,6 +1,8 @@
 package com.aura.springbook.common.util;
 
+import com.aura.springbook.common.R;
 import com.aura.springbook.common.constant.BookConstants;
+import com.aura.springbook.common.util.ResponseUtil;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 
@@ -85,5 +87,57 @@ public class PageUtil {
      */
     public static <T> IPage<T> emptyPage(int page, int size) {
         return new Page<>(page, size, 0);
+    }
+
+    /**
+     * 验证并处理分页参数
+     * <p>
+     * 验证分页参数的有效性，如果无效则返回错误响应，否则返回处理后的有效参数
+     *
+     * @param page 页码
+     * @param size 每页大小
+     * @return 验证结果，如果参数无效则包含错误响应，否则包含处理后的有效参数
+     */
+    public static ValidationResult validateAndProcess(int page, int size) {
+        if (!validatePageParams(page, size)) {
+            return new ValidationResult(false, ResponseUtil.paramError("分页参数不合法"), page, size);
+        }
+        
+        int validPage = getDefaultPage(page);
+        int validSize = getDefaultSize(size);
+        return new ValidationResult(true, null, validPage, validSize);
+    }
+    
+    /**
+     * 分页参数验证结果类
+     */
+    public static class ValidationResult {
+        private final boolean valid;
+        private final R<?> errorResponse;
+        private final int page;
+        private final int size;
+        
+        public ValidationResult(boolean valid, R<?> errorResponse, int page, int size) {
+            this.valid = valid;
+            this.errorResponse = errorResponse;
+            this.page = page;
+            this.size = size;
+        }
+        
+        public boolean isValid() {
+            return valid;
+        }
+        
+        public R<?> getErrorResponse() {
+            return errorResponse;
+        }
+        
+        public int getPage() {
+            return page;
+        }
+        
+        public int getSize() {
+            return size;
+        }
     }
 }
