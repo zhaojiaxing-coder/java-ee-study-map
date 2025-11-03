@@ -41,10 +41,6 @@ public class Week02 {
 //        out.close();
 //    }
 
-    //    岛屿数量
-//    public int numIslands(char[][] grid) {
-//        todo: 先学一下图论在做
-//    }
 
     //    给出6根棍子，能否在选出3根拼成一个三角形的同时剩下的3根也能组成一个三角形？
 //    public static void main(String[] args) throws IOException {
