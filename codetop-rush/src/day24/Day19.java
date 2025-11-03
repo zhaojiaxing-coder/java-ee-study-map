@@ -2,6 +2,8 @@ package day24;
 
 import java.io.*;
 import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.Queue;
 
 /**
  * @author ZJX
@@ -116,6 +118,79 @@ public class Day19 {
         int temp = nums[i];
         nums[i] = nums[j];
         nums[j] = temp;
+    }
+
+    /**
+     * 腐烂的橘子
+     *
+     * @param grid 网格
+     * @return 腐烂的最小时间
+     */
+    public int orangesRotting(int[][] grid) {
+        if (grid == null || grid.length == 0) {
+            return 0;
+        }
+        int row = grid.length;
+        int col = grid[0].length;
+        int freshOrange = 0;
+        Queue<int[]> queue = new LinkedList<>();
+//        1. 初始化
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
+                if (grid[i][j] == 1) {
+                    freshOrange++;
+                } else if (grid[i][j] == 2) {
+                    queue.offer(new int[]{i, j});
+                }
+            }
+        }
+        if (freshOrange == 0) {
+            return 0;
+        }
+        int time = 0;
+        int[][] dirs = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            for (int i = 0; i < size; i++) {
+                int[] poll = queue.poll();
+                int x = poll[0];
+                int y = poll[1];
+                for (int[] dir : dirs) {
+                    int nx = x + dir[0];
+                    int ny = y + dir[1];
+                    if (nx >= 0 && nx < row && ny >= 0 && ny < col && grid[nx][ny] == 1) {
+                        grid[nx][ny] = 2;
+                        queue.offer(new int[]{nx, ny});
+                        freshOrange--;
+                    }
+                }
+            }
+            if (!queue.isEmpty()) {
+                time++;
+            }
+        }
+        return freshOrange == 0 ? time : -1;
+    }
+
+    public boolean searchMatrix(int[][] matrix, int target) {
+        if (matrix == null || matrix.length == 0 || matrix[0].length == 0) {
+            return false;
+        }
+        int rows = matrix.length;
+        int cols = matrix[0].length;
+        int row = 0;
+        int col = cols - 1;
+        while (rows > row && col >= 0) {
+            int cur = matrix[row][col];
+            if (cur == target) {
+                return true;
+            } else if (cur > target) {
+                col--;
+            } else {
+                row++;
+            }
+        }
+        return false;
     }
 }
 
