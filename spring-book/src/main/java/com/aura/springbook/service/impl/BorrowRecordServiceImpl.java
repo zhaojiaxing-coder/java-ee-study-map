@@ -12,6 +12,8 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,6 +33,8 @@ import java.time.LocalDateTime;
  */
 @Service
 public class BorrowRecordServiceImpl extends ServiceImpl<BorrowRecordMapper, BorrowRecord> implements BorrowRecordService {
+
+    private static final Logger logger = LoggerFactory.getLogger(BorrowRecordServiceImpl.class);
 
     @Autowired
     private BorrowRecordMapper borrowRecordMapper;
@@ -52,9 +56,12 @@ public class BorrowRecordServiceImpl extends ServiceImpl<BorrowRecordMapper, Bor
     @Override
     @Transactional
     public Long borrowBook(Long userId, Long bookId) {
+        logger.debug("开始借阅图书, 用户ID: {}, 图书ID: {}", userId, bookId);
+        
         // 检查图书库存
         Book book = bookMapper.selectById(bookId);
         if (book == null || book.getStock() <= 0) {
+            logger.warn("借阅图书失败, 图书库存不足, 图书ID: {}", bookId);
             throw new RuntimeException(BookConstants.ERROR_BOOK_STOCK_EMPTY);
         }
 
@@ -72,6 +79,7 @@ public class BorrowRecordServiceImpl extends ServiceImpl<BorrowRecordMapper, Bor
         book.setStock(book.getStock() - 1);
         bookMapper.updateById(book);
 
+        logger.info("借阅图书成功, 借阅记录ID: {}, 用户ID: {}, 图书ID: {}", borrowRecord.getId(), userId, bookId);
         return borrowRecord.getId();
     }
 
@@ -88,9 +96,12 @@ public class BorrowRecordServiceImpl extends ServiceImpl<BorrowRecordMapper, Bor
     @Override
     @Transactional
     public boolean returnBook(Long recordId) {
+        logger.debug("开始归还图书, 借阅记录ID: {}", recordId);
+        
         // 查询借阅记录
         BorrowRecord borrowRecord = borrowRecordMapper.selectById(recordId);
         if (borrowRecord == null || BorrowUtil.isReturned(borrowRecord)) {
+            logger.warn("归还图书失败, 借阅记录不存在或已归还, 借阅记录ID: {}", recordId);
             throw new RuntimeException(BookConstants.ERROR_BORROW_RECORD_NOT_FOUND);
         }
 
@@ -101,7 +112,14 @@ public class BorrowRecordServiceImpl extends ServiceImpl<BorrowRecordMapper, Bor
 
         // 更新图书库存
         int result = borrowRecordMapper.increaseBookStock(borrowRecord.getBookId());
-        return result > 0;
+        boolean success = result > 0;
+        
+        if (success) {
+            logger.info("归还图书成功, 借阅记录ID: {}", recordId);
+        } else {
+            logger.warn("归还图书失败, 更新图书库存失败, 借阅记录ID: {}", recordId);
+        }
+        return success;
     }
 
     /**
@@ -116,11 +134,16 @@ public class BorrowRecordServiceImpl extends ServiceImpl<BorrowRecordMapper, Bor
      */
     @Override
     public IPage<BorrowRecord> getBorrowRecordsByUser(Long userId, int current, int size) {
+        logger.debug("开始分页查询用户借阅记录, 用户ID: {}, 当前页: {}, 每页大小: {}", userId, current, size);
+        
         Page<BorrowRecord> page = new Page<>(current, size);
         QueryWrapper<BorrowRecord> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("user_id", userId);
         queryWrapper.orderByDesc("borrow_time");
-        return borrowRecordMapper.selectPage(page, queryWrapper);
+        IPage<BorrowRecord> result = borrowRecordMapper.selectPage(page, queryWrapper);
+        
+        logger.debug("分页查询用户借阅记录完成, 用户ID: {}, 总记录数: {}", userId, result.getTotal());
+        return result;
     }
 
     /**
@@ -133,6 +156,14 @@ public class BorrowRecordServiceImpl extends ServiceImpl<BorrowRecordMapper, Bor
      */
     @Override
     public BorrowRecord getBorrowRecordDetail(Long id) {
-        return borrowRecordMapper.selectById(id);
+        logger.debug("开始获取借阅记录详情, 借阅记录ID: {}", id);
+        
+        BorrowRecord record = borrowRecordMapper.selectById(id);
+        if (record != null) {
+            logger.debug("获取借阅记录详情成功, 借阅记录ID: {}", id);
+        } else {
+            logger.warn("获取借阅记录详情失败, 借阅记录ID: {} 不存在", id);
+        }
+        return record;
     }
 }

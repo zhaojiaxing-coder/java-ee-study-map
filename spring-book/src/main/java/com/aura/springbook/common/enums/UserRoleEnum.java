@@ -39,6 +39,6 @@ public enum UserRoleEnum {
                 return role;
             }
         }
-        throw new IllegalArgumentException("Invalid user role code: " + code);
+        throw new IllegalArgumentException("无效的用户角色代码: " + code);
     }
 }

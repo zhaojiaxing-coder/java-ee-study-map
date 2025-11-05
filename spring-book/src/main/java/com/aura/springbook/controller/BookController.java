@@ -22,11 +22,15 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @RestController
 @RequestMapping("/api/books")
 @Tag(name = "图书接口", description = "图书相关操作接口")
 public class BookController {
+    
+    private static final Logger logger = LoggerFactory.getLogger(BookController.class);
     
     @Autowired
     private BookService bookService;
@@ -50,13 +54,17 @@ public class BookController {
     public R<IPage<Book>> getBooksByPage(
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int size) {
+        logger.debug("收到查询所有图书请求, 页码: {}, 每页大小: {}", page, size);
+        
         // 验证并处理分页参数
         PageUtil.ValidationResult result = PageUtil.validateAndProcess(page, size);
         if (!result.isValid()) {
+            logger.warn("查询所有图书失败, 分页参数不合法, 页码: {}, 每页大小: {}", page, size);
             return (R<IPage<Book>>) result.getErrorResponse();
         }
         
         IPage<Book> books = bookService.getBooksByPage(result.getPage(), result.getSize());
+        logger.debug("查询所有图书成功, 总记录数: {}", books.getTotal());
         return ResponseUtil.success(books);
     }
     
@@ -78,13 +86,17 @@ public class BookController {
             @PathVariable Long cid,
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int size) {
+        logger.debug("收到按分类查询图书请求, 分类ID: {}, 页码: {}, 每页大小: {}", cid, page, size);
+        
         // 验证并处理分页参数
         PageUtil.ValidationResult result = PageUtil.validateAndProcess(page, size);
         if (!result.isValid()) {
+            logger.warn("按分类查询图书失败, 分页参数不合法, 分类ID: {}, 页码: {}, 每页大小: {}", cid, page, size);
             return (R<IPage<Book>>) result.getErrorResponse();
         }
         
         IPage<Book> books = bookService.getBooksByCategory(cid, result.getPage(), result.getSize());
+        logger.debug("按分类查询图书成功, 分类ID: {}, 总记录数: {}", cid, books.getTotal());
         return ResponseUtil.success(books);
     }
     
@@ -106,13 +118,17 @@ public class BookController {
             @RequestParam String keyword,
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int size) {
+        logger.debug("收到搜索图书请求, 关键词: {}, 页码: {}, 每页大小: {}", keyword, page, size);
+        
         // 验证并处理分页参数
         PageUtil.ValidationResult result = PageUtil.validateAndProcess(page, size);
         if (!result.isValid()) {
+            logger.warn("搜索图书失败, 分页参数不合法, 关键词: {}, 页码: {}, 每页大小: {}", keyword, page, size);
             return (R<IPage<Book>>) result.getErrorResponse();
         }
         
         IPage<Book> books = bookService.searchBooks(keyword, result.getPage(), result.getSize());
+        logger.debug("搜索图书成功, 关键词: {}, 总记录数: {}", keyword, books.getTotal());
         return ResponseUtil.success(books);
     }
     
@@ -127,6 +143,8 @@ public class BookController {
         @ApiResponse(responseCode = "404", description = "图书不存在")
     })
     public R<BookVO> getBookDetail(@PathVariable Long id) {
+        logger.debug("收到查询图书详情请求, 图书ID: {}", id);
+        
         Book book = bookService.getBookDetail(id);
         if (book != null) {
             // 转换为VO对象，包含分类名称
@@ -139,8 +157,10 @@ public class BookController {
                 bookVO.setCategoryName(category.getName());
             }
             
+            logger.debug("查询图书详情成功, 图书ID: {}, 图书标题: {}", id, book.getTitle());
             return ResponseUtil.success(bookVO);
         } else {
+            logger.warn("查询图书详情失败, 图书ID: {} 不存在", id);
             return ResponseUtil.notFound();
         }
     }

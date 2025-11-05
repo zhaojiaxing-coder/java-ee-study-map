@@ -7,6 +7,8 @@ import com.aura.springbook.model.Book;
 import com.aura.springbook.model.BookCategory;
 import com.aura.springbook.model.User;
 import com.aura.springbook.service.AdminService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,6 +27,8 @@ import java.util.List;
  */
 @Service
 public class AdminServiceImpl implements AdminService {
+
+    private static final Logger logger = LoggerFactory.getLogger(AdminServiceImpl.class);
 
     @Autowired
     private BookCategoryMapper bookCategoryMapper;
@@ -45,7 +49,17 @@ public class AdminServiceImpl implements AdminService {
      */
     @Override
     public boolean createCategory(BookCategory category) {
-        return bookCategoryMapper.insert(category) > 0;
+        logger.debug("开始创建图书分类, 分类名称: {}", category.getName());
+        
+        int result = bookCategoryMapper.insert(category);
+        boolean success = result > 0;
+        
+        if (success) {
+            logger.debug("创建图书分类成功, 分类ID: {}, 分类名称: {}", category.getId(), category.getName());
+        } else {
+            logger.warn("创建图书分类失败, 分类名称: {}", category.getName());
+        }
+        return success;
     }
 
     /**
@@ -58,7 +72,17 @@ public class AdminServiceImpl implements AdminService {
      */
     @Override
     public boolean updateCategory(BookCategory category) {
-        return bookCategoryMapper.updateById(category) > 0;
+        logger.debug("开始更新图书分类, 分类ID: {}", category.getId());
+        
+        int result = bookCategoryMapper.updateById(category);
+        boolean success = result > 0;
+        
+        if (success) {
+            logger.debug("更新图书分类成功, 分类ID: {}", category.getId());
+        } else {
+            logger.warn("更新图书分类失败, 分类ID: {}", category.getId());
+        }
+        return success;
     }
 
     /**
@@ -73,13 +97,25 @@ public class AdminServiceImpl implements AdminService {
     @Override
     @Transactional
     public boolean deleteCategory(Long categoryId) {
+        logger.debug("开始删除图书分类, 分类ID: {}", categoryId);
+        
         // 先检查是否有图书属于这个分类
         int bookCount = bookMapper.selectCountByCategoryId(categoryId);
         if (bookCount > 0) {
             // 如果有图书属于这个分类，不能删除
+            logger.warn("删除图书分类失败, 该分类下还有图书, 分类ID: {}", categoryId);
             return false;
         }
-        return bookCategoryMapper.deleteById(categoryId) > 0;
+        
+        int result = bookCategoryMapper.deleteById(categoryId);
+        boolean success = result > 0;
+        
+        if (success) {
+            logger.debug("删除图书分类成功, 分类ID: {}", categoryId);
+        } else {
+            logger.warn("删除图书分类失败, 分类ID: {}", categoryId);
+        }
+        return success;
     }
 
     /**
@@ -91,7 +127,11 @@ public class AdminServiceImpl implements AdminService {
      */
     @Override
     public List<BookCategory> getAllCategories() {
-        return bookCategoryMapper.selectList(null);
+        logger.debug("开始获取所有图书分类");
+        
+        List<BookCategory> categories = bookCategoryMapper.selectList(null);
+        logger.debug("获取所有图书分类完成, 总数: {}", categories.size());
+        return categories;
     }
 
     /**
@@ -104,7 +144,17 @@ public class AdminServiceImpl implements AdminService {
      */
     @Override
     public boolean createBook(Book book) {
-        return bookMapper.insert(book) > 0;
+        logger.debug("开始创建图书, 图书标题: {}", book.getTitle());
+        
+        int result = bookMapper.insert(book);
+        boolean success = result > 0;
+        
+        if (success) {
+            logger.debug("创建图书成功, 图书ID: {}, 图书标题: {}", book.getId(), book.getTitle());
+        } else {
+            logger.warn("创建图书失败, 图书标题: {}", book.getTitle());
+        }
+        return success;
     }
 
     /**
@@ -117,7 +167,17 @@ public class AdminServiceImpl implements AdminService {
      */
     @Override
     public boolean updateBook(Book book) {
-        return bookMapper.updateById(book) > 0;
+        logger.debug("开始更新图书, 图书ID: {}", book.getId());
+        
+        int result = bookMapper.updateById(book);
+        boolean success = result > 0;
+        
+        if (success) {
+            logger.debug("更新图书成功, 图书ID: {}", book.getId());
+        } else {
+            logger.warn("更新图书失败, 图书ID: {}", book.getId());
+        }
+        return success;
     }
 
     /**
@@ -130,13 +190,25 @@ public class AdminServiceImpl implements AdminService {
      */
     @Override
     public boolean deleteBook(Long bookId) {
+        logger.debug("开始删除图书, 图书ID: {}", bookId);
+        
         // 检查是否有未归还的借阅记录
         int borrowCount = bookMapper.selectUnreturnedCountByBookId(bookId);
         if (borrowCount > 0) {
             // 如果有未归还的借阅记录，不能删除
+            logger.warn("删除图书失败, 还有未归还的借阅记录, 图书ID: {}", bookId);
             return false;
         }
-        return bookMapper.deleteById(bookId) > 0;
+        
+        int result = bookMapper.deleteById(bookId);
+        boolean success = result > 0;
+        
+        if (success) {
+            logger.debug("删除图书成功, 图书ID: {}", bookId);
+        } else {
+            logger.warn("删除图书失败, 图书ID: {}", bookId);
+        }
+        return success;
     }
 
     /**
@@ -150,11 +222,23 @@ public class AdminServiceImpl implements AdminService {
      */
     @Override
     public boolean updateBookStock(Long bookId, int stock) {
+        logger.debug("开始更新图书库存, 图书ID: {}, 新库存: {}", bookId, stock);
+        
         Book book = bookMapper.selectById(bookId);
         if (book != null) {
             book.setStock(stock);
-            return bookMapper.updateById(book) > 0;
+            int result = bookMapper.updateById(book);
+            boolean success = result > 0;
+            
+            if (success) {
+                logger.debug("更新图书库存成功, 图书ID: {}, 新库存: {}", bookId, stock);
+            } else {
+                logger.warn("更新图书库存失败, 图书ID: {}", bookId);
+            }
+            return success;
         }
+        
+        logger.warn("更新图书库存失败, 图书不存在, 图书ID: {}", bookId);
         return false;
     }
 
@@ -167,7 +251,11 @@ public class AdminServiceImpl implements AdminService {
      */
     @Override
     public List<User> getAllUsers() {
-        return userMapper.selectList(null);
+        logger.debug("开始获取所有用户");
+        
+        List<User> users = userMapper.selectList(null);
+        logger.debug("获取所有用户完成, 总数: {}", users.size());
+        return users;
     }
 
     /**
@@ -181,11 +269,23 @@ public class AdminServiceImpl implements AdminService {
      */
     @Override
     public boolean updateUserRole(Long userId, String role) {
+        logger.debug("开始更新用户角色, 用户ID: {}, 新角色: {}", userId, role);
+        
         User user = userMapper.selectById(userId);
         if (user != null) {
             user.setRole(role);
-            return userMapper.updateById(user) > 0;
+            int result = userMapper.updateById(user);
+            boolean success = result > 0;
+            
+            if (success) {
+                logger.debug("更新用户角色成功, 用户ID: {}, 新角色: {}", userId, role);
+            } else {
+                logger.warn("更新用户角色失败, 用户ID: {}", userId);
+            }
+            return success;
         }
+        
+        logger.warn("更新用户角色失败, 用户不存在, 用户ID: {}", userId);
         return false;
     }
 }

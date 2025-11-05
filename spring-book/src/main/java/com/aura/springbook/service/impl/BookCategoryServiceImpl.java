@@ -4,6 +4,8 @@ import com.aura.springbook.mapper.BookCategoryMapper;
 import com.aura.springbook.model.BookCategory;
 import com.aura.springbook.service.BookCategoryService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +17,8 @@ import java.util.List;
 @Service
 public class BookCategoryServiceImpl extends ServiceImpl<BookCategoryMapper, BookCategory> implements BookCategoryService {
 
+    private static final Logger logger = LoggerFactory.getLogger(BookCategoryServiceImpl.class);
+
     @Autowired
     private BookCategoryMapper bookCategoryMapper;
 
@@ -25,7 +29,11 @@ public class BookCategoryServiceImpl extends ServiceImpl<BookCategoryMapper, Boo
      */
     @Override
     public List<BookCategory> getAllCategories() {
-        return bookCategoryMapper.selectList(null);
+        logger.debug("开始获取所有图书分类");
+        
+        List<BookCategory> categories = bookCategoryMapper.selectList(null);
+        logger.debug("获取所有图书分类完成, 总数: {}", categories.size());
+        return categories;
     }
 
     /**
@@ -36,6 +44,14 @@ public class BookCategoryServiceImpl extends ServiceImpl<BookCategoryMapper, Boo
      */
     @Override
     public BookCategory getCategoryById(Long id) {
-        return bookCategoryMapper.selectById(id);
+        logger.debug("开始获取图书分类详情, 分类ID: {}", id);
+        
+        BookCategory category = bookCategoryMapper.selectById(id);
+        if (category != null) {
+            logger.debug("获取图书分类详情成功, 分类ID: {}, 分类名称: {}", id, category.getName());
+        } else {
+            logger.warn("获取图书分类详情失败, 分类ID: {} 不存在", id);
+        }
+        return category;
     }
 }

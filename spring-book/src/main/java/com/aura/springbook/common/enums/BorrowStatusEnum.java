@@ -39,6 +39,6 @@ public enum BorrowStatusEnum {
                 return status;
             }
         }
-        throw new IllegalArgumentException("Invalid borrow status code: " + code);
+        throw new IllegalArgumentException("无效的借阅状态代码: " + code);
     }
 }

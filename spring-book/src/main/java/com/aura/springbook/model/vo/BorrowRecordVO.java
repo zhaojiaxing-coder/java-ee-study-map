@@ -31,7 +31,7 @@ public class BorrowRecordVO {
     private Integer status;
 
     /**
-     * 图书被归还的时间，未归还时为null
+     * 图书被归还的时间，未归还时为 null
      */
     private LocalDateTime returnTime;
 

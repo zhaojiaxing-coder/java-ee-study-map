@@ -25,7 +25,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(RuntimeException.class)
     public R<String> handleRuntimeException(RuntimeException e) {
         logger.error("运行时异常：{}", e.getMessage(), e);
-        return R.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
+        return R.fail(ResultCode.SYSTEM_ERROR, "系统运行时错误: " + e.getMessage());
     }
 
     /**
@@ -37,6 +37,6 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public R<String> handleException(Exception e) {
         logger.error("系统异常：{}", e.getMessage(), e);
-        return R.fail(ResultCode.SYSTEM_ERROR, "系统内部错误");
+        return R.fail(ResultCode.SYSTEM_ERROR, "系统内部错误: " + e.getMessage());
     }
 }

@@ -21,12 +21,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @RestController
 @RequestMapping("/api/admin")
 @AdminRequired
 @Tag(name = "管理员接口", description = "管理员相关操作接口")
 public class AdminController {
+
+    private static final Logger logger = LoggerFactory.getLogger(AdminController.class);
 
     @Autowired
     private AdminService adminService;
@@ -43,10 +47,19 @@ public class AdminController {
             @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> createCategory(@RequestBody BookCategory category) {
+        logger.debug("收到创建图书分类请求, 分类名称: {}", category.getName());
+        
         try {
             boolean result = adminService.createCategory(category);
-            return result ? ResponseUtil.success("分类创建成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "分类创建失败");
+            if (result) {
+                logger.debug("创建图书分类成功, 分类ID: {}, 分类名称: {}", category.getId(), category.getName());
+                return ResponseUtil.success("分类创建成功");
+            } else {
+                logger.warn("创建图书分类失败, 分类名称: {}", category.getName());
+                return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "分类创建失败");
+            }
         } catch (Exception e) {
+            logger.error("创建图书分类失败, 分类名称: {}, 错误信息: {}", category.getName(), e.getMessage(), e);
             return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }
@@ -65,11 +78,20 @@ public class AdminController {
             @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> updateCategory(@PathVariable Long id, @RequestBody BookCategory category) {
+        logger.debug("收到更新图书分类请求, 分类ID: {}", id);
+        
         category.setId(id);
         try {
             boolean result = adminService.updateCategory(category);
-            return result ? ResponseUtil.success("分类更新成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "分类更新失败");
+            if (result) {
+                logger.debug("更新图书分类成功, 分类ID: {}", id);
+                return ResponseUtil.success("分类更新成功");
+            } else {
+                logger.warn("更新图书分类失败, 分类ID: {}", id);
+                return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "分类更新失败");
+            }
         } catch (Exception e) {
+            logger.error("更新图书分类失败, 分类ID: {}, 错误信息: {}", id, e.getMessage(), e);
             return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }
@@ -85,10 +107,19 @@ public class AdminController {
             @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> deleteCategory(@PathVariable Long id) {
+        logger.debug("收到删除图书分类请求, 分类ID: {}", id);
+        
         try {
             boolean result = adminService.deleteCategory(id);
-            return result ? ResponseUtil.success("分类删除成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "分类删除失败，可能该分类下还有图书");
+            if (result) {
+                logger.debug("删除图书分类成功, 分类ID: {}", id);
+                return ResponseUtil.success("分类删除成功");
+            } else {
+                logger.warn("删除图书分类失败, 分类ID: {}, 可能该分类下还有图书", id);
+                return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "分类删除失败，可能该分类下还有图书");
+            }
         } catch (Exception e) {
+            logger.error("删除图书分类失败, 分类ID: {}, 错误信息: {}", id, e.getMessage(), e);
             return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }
@@ -103,7 +134,10 @@ public class AdminController {
             @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<List<BookCategory>> getAllCategories() {
+        logger.debug("收到获取所有图书分类请求");
+        
         List<BookCategory> categories = adminService.getAllCategories();
+        logger.debug("获取所有图书分类成功, 总数: {}", categories.size());
         return ResponseUtil.success(categories);
     }
 
@@ -117,10 +151,19 @@ public class AdminController {
             @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> createBook(@RequestBody Book book) {
+        logger.debug("收到创建图书请求, 图书标题: {}", book.getTitle());
+        
         try {
             boolean result = adminService.createBook(book);
-            return result ? ResponseUtil.success("图书创建成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "图书创建失败");
+            if (result) {
+                logger.debug("创建图书成功, 图书ID: {}, 图书标题: {}", book.getId(), book.getTitle());
+                return ResponseUtil.success("图书创建成功");
+            } else {
+                logger.warn("创建图书失败, 图书标题: {}", book.getTitle());
+                return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "图书创建失败");
+            }
         } catch (Exception e) {
+            logger.error("创建图书失败, 图书标题: {}, 错误信息: {}", book.getTitle(), e.getMessage(), e);
             return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }
@@ -139,11 +182,20 @@ public class AdminController {
             @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> updateBook(@PathVariable Long id, @RequestBody Book book) {
+        logger.debug("收到更新图书请求, 图书ID: {}", id);
+        
         book.setId(id);
         try {
             boolean result = adminService.updateBook(book);
-            return result ? ResponseUtil.success("图书更新成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "图书更新失败");
+            if (result) {
+                logger.debug("更新图书成功, 图书ID: {}", id);
+                return ResponseUtil.success("图书更新成功");
+            } else {
+                logger.warn("更新图书失败, 图书ID: {}", id);
+                return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "图书更新失败");
+            }
         } catch (Exception e) {
+            logger.error("更新图书失败, 图书ID: {}, 错误信息: {}", id, e.getMessage(), e);
             return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }
@@ -159,10 +211,19 @@ public class AdminController {
             @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> deleteBook(@PathVariable Long id) {
+        logger.debug("收到删除图书请求, 图书ID: {}", id);
+        
         try {
             boolean result = adminService.deleteBook(id);
-            return result ? ResponseUtil.success("图书删除成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "图书删除失败，可能还有未归还的借阅记录");
+            if (result) {
+                logger.debug("删除图书成功, 图书ID: {}", id);
+                return ResponseUtil.success("图书删除成功");
+            } else {
+                logger.warn("删除图书失败, 图书ID: {}, 可能还有未归还的借阅记录", id);
+                return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "图书删除失败，可能还有未归还的借阅记录");
+            }
         } catch (Exception e) {
+            logger.error("删除图书失败, 图书ID: {}, 错误信息: {}", id, e.getMessage(), e);
             return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }
@@ -182,14 +243,24 @@ public class AdminController {
             @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> updateBookStock(@PathVariable Long id, @RequestParam int stock) {
+        logger.debug("收到更新图书库存请求, 图书ID: {}, 新库存: {}", id, stock);
+        
         if (stock < 0) {
+            logger.warn("更新图书库存失败, 库存不能为负数, 图书ID: {}, 库存: {}", id, stock);
             return ResponseUtil.paramError("库存不能为负数");
         }
 
         try {
             boolean result = adminService.updateBookStock(id, stock);
-            return result ? ResponseUtil.success("库存更新成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "库存更新失败");
+            if (result) {
+                logger.debug("更新图书库存成功, 图书ID: {}, 新库存: {}", id, stock);
+                return ResponseUtil.success("库存更新成功");
+            } else {
+                logger.warn("更新图书库存失败, 图书ID: {}", id);
+                return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "库存更新失败");
+            }
         } catch (Exception e) {
+            logger.error("更新图书库存失败, 图书ID: {}, 错误信息: {}", id, e.getMessage(), e);
             return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }
@@ -204,7 +275,10 @@ public class AdminController {
             @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<List<User>> getAllUsers() {
+        logger.debug("收到获取所有用户请求");
+        
         List<User> users = adminService.getAllUsers();
+        logger.debug("获取所有用户成功, 总数: {}", users.size());
         return ResponseUtil.success(users);
     }
 
@@ -222,10 +296,19 @@ public class AdminController {
             @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> updateUserRole(@PathVariable Long id, @RequestParam String role) {
+        logger.debug("收到更新用户角色请求, 用户ID: {}, 新角色: {}", id, role);
+        
         try {
             boolean result = adminService.updateUserRole(id, role);
-            return result ? ResponseUtil.success("用户角色更新成功") : ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "用户角色更新失败");
+            if (result) {
+                logger.debug("更新用户角色成功, 用户ID: {}, 新角色: {}", id, role);
+                return ResponseUtil.success("用户角色更新成功");
+            } else {
+                logger.warn("更新用户角色失败, 用户ID: {}", id);
+                return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, "用户角色更新失败");
+            }
         } catch (Exception e) {
+            logger.error("更新用户角色失败, 用户ID: {}, 错误信息: {}", id, e.getMessage(), e);
             return ResponseUtil.fail(ResultCode.SYSTEM_ERROR, e.getMessage());
         }
     }

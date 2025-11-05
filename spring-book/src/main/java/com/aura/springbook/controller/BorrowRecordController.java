@@ -21,11 +21,15 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @RestController
 @RequestMapping("/api/borrows")
 @Tag(name = "借阅记录接口", description = "图书借阅相关操作接口")
 public class BorrowRecordController {
+    
+    private static final Logger logger = LoggerFactory.getLogger(BorrowRecordController.class);
     
     @Autowired
     private BorrowRecordService borrowRecordService;
@@ -44,12 +48,16 @@ public class BorrowRecordController {
         @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<Map<String, Object>> borrowBook(@RequestBody BorrowRequest borrowRequest) {
+        logger.info("收到借阅图书请求, 用户ID: {}, 图书ID: {}", borrowRequest.getUserId(), borrowRequest.getBookId());
+        
         try {
             Long recordId = borrowRecordService.borrowBook(borrowRequest.getUserId(), borrowRequest.getBookId());
             Map<String, Object> data = new HashMap<>();
             data.put("id", recordId);
+            logger.info("借阅图书成功, 借阅记录ID: {}, 用户ID: {}, 图书ID: {}", recordId, borrowRequest.getUserId(), borrowRequest.getBookId());
             return ResponseUtil.success(data);
         } catch (Exception e) {
+            logger.error("借阅图书失败, 用户ID: {}, 图书ID: {}, 错误信息: {}", borrowRequest.getUserId(), borrowRequest.getBookId(), e.getMessage(), e);
             return ResponseUtil.fail(com.aura.springbook.common.exception.ResultCode.BOOK_STOCK_EMPTY, e.getMessage());
         }
     }
@@ -66,14 +74,19 @@ public class BorrowRecordController {
         @ApiResponse(responseCode = "500", description = "系统错误")
     })
     public R<String> returnBook(@PathVariable Long id) {
+        logger.info("收到归还图书请求, 借阅记录ID: {}", id);
+        
         try {
             boolean result = borrowRecordService.returnBook(id);
             if (result) {
+                logger.info("归还图书成功, 借阅记录ID: {}", id);
                 return ResponseUtil.success(BookConstants.MSG_BOOK_RETURN_SUCCESS);
             } else {
+                logger.warn("归还图书失败, 借阅记录ID: {}", id);
                 return ResponseUtil.fail(com.aura.springbook.common.exception.ResultCode.RETURN_FAIL);
             }
         } catch (Exception e) {
+            logger.error("归还图书失败, 借阅记录ID: {}, 错误信息: {}", id, e.getMessage(), e);
             return ResponseUtil.fail(com.aura.springbook.common.exception.ResultCode.RETURN_FAIL, e.getMessage());
         }
     }
@@ -96,9 +109,11 @@ public class BorrowRecordController {
             @PathVariable Long uid,
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int size) {
+        logger.debug("收到查询用户借阅记录请求, 用户ID: {}, 页码: {}, 每页大小: {}", uid, page, size);
         
         // 验证分页参数
         if (!PageUtil.validatePageParams(page, size)) {
+            logger.warn("查询用户借阅记录失败, 分页参数不合法, 用户ID: {}, 页码: {}, 每页大小: {}", uid, page, size);
             return ResponseUtil.paramError("分页参数不合法");
         }
         
@@ -125,6 +140,7 @@ public class BorrowRecordController {
             return vo;
         });
         
+        logger.debug("查询用户借阅记录成功, 用户ID: {}, 总记录数: {}", uid, voPage.getTotal());
         return ResponseUtil.success(voPage);
     }
     
@@ -139,10 +155,14 @@ public class BorrowRecordController {
         @ApiResponse(responseCode = "404", description = "记录不存在")
     })
     public R<BorrowRecord> getBorrowRecordDetail(@PathVariable Long id) {
+        logger.debug("收到查询借阅记录详情请求, 借阅记录ID: {}", id);
+        
         BorrowRecord record = borrowRecordService.getBorrowRecordDetail(id);
         if (record != null) {
+            logger.debug("查询借阅记录详情成功, 借阅记录ID: {}", id);
             return ResponseUtil.success(record);
         } else {
+            logger.warn("查询借阅记录详情失败, 借阅记录ID: {} 不存在", id);
             return ResponseUtil.notFound();
         }
     }

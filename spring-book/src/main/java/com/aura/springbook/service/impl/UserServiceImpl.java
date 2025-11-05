@@ -6,6 +6,8 @@ import com.aura.springbook.service.UserService;
 import com.aura.springbook.common.util.PasswordUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +23,8 @@ import org.springframework.stereotype.Service;
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
 
+    private static final Logger logger = LoggerFactory.getLogger(UserServiceImpl.class);
+
     @Autowired
     private UserMapper userMapper;
 
@@ -35,8 +39,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      */
     @Override
     public Long register(User user) {
+        logger.debug("开始用户注册, 用户名: {}", user.getUsername());
+        
         // 检查用户名是否已存在
         if (isUsernameExists(user.getUsername())) {
+            logger.warn("用户注册失败, 用户名已存在: {}", user.getUsername());
             throw new RuntimeException("用户名已存在");
         }
 
@@ -45,6 +52,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
         // 保存用户
         userMapper.insert(user);
+        logger.info("用户注册成功, 用户ID: {}, 用户名: {}", user.getId(), user.getUsername());
         return user.getId();
     }
 
@@ -59,6 +67,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      */
     @Override
     public User login(String username, String password) {
+        logger.debug("开始用户登录, 用户名: {}", username);
+        
         // 根据用户名查询用户
         QueryWrapper<User> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("username", username);
@@ -66,9 +76,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
         // 验证用户是否存在以及密码是否正确
         if (user != null && PasswordUtil.verify(password, user.getPassword())) {
+            logger.info("用户登录成功, 用户ID: {}, 用户名: {}", user.getId(), username);
             return user;
         }
 
+        logger.warn("用户登录失败, 用户名: {}", username);
         return null;
     }
 
@@ -80,7 +92,14 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      */
     @Override
     public User getUserById(Long id) {
-        return userMapper.selectById(id);
+        logger.debug("开始查询用户信息, 用户ID: {}", id);
+        User user = userMapper.selectById(id);
+        if (user != null) {
+            logger.debug("查询用户信息成功, 用户ID: {}, 用户名: {}", id, user.getUsername());
+        } else {
+            logger.warn("查询用户信息失败, 用户ID: {} 不存在", id);
+        }
+        return user;
     }
 
     /**
@@ -95,8 +114,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      */
     @Override
     public boolean updateUserInfo(Long id, User user) {
+        logger.debug("开始更新用户信息, 用户ID: {}", id);
         User existingUser = userMapper.selectById(id);
         if (existingUser == null) {
+            logger.warn("更新用户信息失败, 用户ID: {} 不存在", id);
             return false;
         }
 
@@ -108,7 +129,13 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
             existingUser.setPhone(user.getPhone());
         }
 
-        return userMapper.updateById(existingUser) > 0;
+        boolean result = userMapper.updateById(existingUser) > 0;
+        if (result) {
+            logger.debug("更新用户信息成功, 用户ID: {}", id);
+        } else {
+            logger.warn("更新用户信息失败, 用户ID: {}", id);
+        }
+        return result;
     }
 
     /**
@@ -119,9 +146,13 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      */
     @Override
     public boolean isUsernameExists(String username) {
+        logger.debug("检查用户名是否存在, 用户名: {}", username);
         QueryWrapper<User> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("username", username);
-        return userMapper.selectCount(queryWrapper) > 0;
+        long count = userMapper.selectCount(queryWrapper);
+        boolean exists = count > 0;
+        logger.debug("用户名{}存在: {}", username, exists);
+        return exists;
     }
 
     /**
@@ -133,18 +164,27 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      */
     @Override
     public boolean changePassword(Long id, String newPassword) {
+        logger.debug("开始修改用户密码, 用户ID: {}", id);
         User user = userMapper.selectById(id);
         if (user == null) {
+            logger.warn("修改用户密码失败, 用户ID: {} 不存在", id);
             return false;
         }
 
         // 验证新密码是否与旧密码相同
         if (PasswordUtil.verify(newPassword, user.getPassword())) {
+            logger.warn("修改用户密码失败, 新密码与旧密码相同, 用户ID: {}", id);
             return false; // 新密码与旧密码相同
         }
 
         // 更新密码
         user.setPassword(PasswordUtil.encrypt(newPassword));
-        return userMapper.updateById(user) > 0;
+        boolean result = userMapper.updateById(user) > 0;
+        if (result) {
+            logger.info("修改用户密码成功, 用户ID: {}", id);
+        } else {
+            logger.warn("修改用户密码失败, 用户ID: {}", id);
+        }
+        return result;
     }
 }
