@@ -50,11 +50,9 @@ public class AdminPermissionInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         // 只处理方法级别的请求
-        if (!(handler instanceof HandlerMethod)) {
+        if (!(handler instanceof HandlerMethod handlerMethod)) {
             return true;
         }
-
-        HandlerMethod handlerMethod = (HandlerMethod) handler;
 
         // 检查是否有 @AdminRequired 注解
         AdminRequired adminRequired = handlerMethod.getMethodAnnotation(AdminRequired.class);
