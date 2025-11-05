@@ -9,6 +9,7 @@ import java.io.*;
  * @since 2025/11/5 19:11
  */
 public class Day22 {
+
 //    public static void main(String[] args) throws IOException {
 //        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 //        PrintWriter out = new PrintWriter(System.out);
