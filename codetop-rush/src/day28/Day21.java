@@ -98,5 +98,31 @@ public class Day21 {
         return ret;
     }
 
+    public int reverse(int x) {
+        int result = 0;
+        while (x != 0) {
+            int digit = x % 10;
+            x /= 10;
+            if (result > Integer.MAX_VALUE / 10 || (result == Integer.MAX_VALUE / 10 && digit > 7)) {
+                return 0;
+            }
+            if (result < Integer.MIN_VALUE / 10 || (result == Integer.MIN_VALUE / 10 && digit < -8)) {
+                return 0;
+            }
+            result = result * 10 + digit;
+        }
+        return result;
+    }
+
+    public int maxSales(int[] sales) {
+        int cur = sales[0];
+        int max = sales[0];
+        for (int i = 1; i < sales.length; i++) {
+            cur = Math.max(cur + sales[i], sales[i]);
+            max = Math.max(max, cur);
+        }
+        return max;
+    }
+
 }
 
