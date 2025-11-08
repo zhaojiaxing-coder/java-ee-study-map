@@ -7,6 +7,7 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Stack;
 
 /**
  * @author ZJX
@@ -138,6 +139,50 @@ public class Day23 {
             dp2[i] = Math.max(dp2[i - 1], dp2[i - 2] + nums[i]);
         }
         return Math.max(dp2[n - 2], dp1[n - 1]);
+    }
+
+
+    public String decodeString(String _s) {
+        Stack<StringBuffer> st = new Stack<>();
+        st.push(new StringBuffer());
+
+        Stack<Integer> nums = new Stack<>();
+        int i = 0, n = _s.length();
+        char[] s = _s.toCharArray();
+        while (i < n) {
+            if (s[i] >= '0' && s[i] <= '9') {
+                int tmp = 0;
+                while (i < n && s[i] >= '0' && s[i] <= '9') {
+                    tmp = tmp * 10 + (s[i] - '0');
+                    i++;
+                }
+                nums.push(tmp);
+            } else if (s[i] == '[') {
+                i++;
+                StringBuffer tmp = new StringBuffer();
+                while (i < n && s[i] >= 'a' && s[i] <= 'z') {
+                    tmp.append(s[i]);
+                    i++;
+                }
+                st.push(tmp);
+            } else if (s[i] == ']') {
+
+                StringBuffer tmp = st.pop();
+                int k = nums.pop();
+                while (k-- != 0) {
+                    st.peek().append(tmp);
+                }
+                i++;
+            } else {
+                StringBuilder tmp = new StringBuilder();
+                while (i < n && s[i] >= 'a' && s[i] <= 'z') {
+                    tmp.append(s[i]);
+                    i++;
+                }
+                st.peek().append(tmp);
+            }
+        }
+        return st.peek().toString();
     }
 
 }
