@@ -311,8 +311,8 @@ public class SimpleDB {
         // 匹配SELECT查询的各种形式
         // 模式1: SELECT 属性列表 FROM 表列表 WHERE 条件
         Pattern pattern1 = Pattern.compile(
-            "SELECT\\s+(.+?)\\s+FROM\\s+(.+?)(?:\\s+WHERE\\s+(.+?))?$",
-            Pattern.CASE_INSENSITIVE
+                "SELECT\\s+(.+?)\\s+FROM\\s+(.+?)(?:\\s+WHERE\\s+(.+?))?$",
+                Pattern.CASE_INSENSITIVE
         );
         Matcher matcher1 = pattern1.matcher(sql);
 
@@ -349,14 +349,15 @@ public class SimpleDB {
 
     /**
      * 处理单表查询
-     * @param tableName 表名
+     *
+     * @param tableName  表名
      * @param attributes 属性列表 (* 或具体属性名)
      * @param conditions 条件表达式 (可能为null)
      */
     private void handleSingleTableQuery(String tableName, String attributes, String conditions) {
         List<Map<String, Object>> tableData = storage.get(tableName);
         String[] columnDefs = metadata.getProperty(tableName).split(",");
-        
+
         // 获取所有列名
         List<String> allColumns = new ArrayList<>();
         for (int i = 0; i < columnDefs.length; i += 2) {
@@ -397,6 +398,7 @@ public class SimpleDB {
 
     /**
      * 处理多表查询（连接操作）
+     *
      * @param tableNames 表名列表
      * @param attributes 属性列表 (* 或具体属性名)
      * @param conditions 条件表达式 (可能为null)
@@ -405,7 +407,7 @@ public class SimpleDB {
         // 获取所有表的数据
         List<List<Map<String, Object>>> allTableData = new ArrayList<>();
         Map<String, String[]> tableColumns = new HashMap<>();
-        
+
         for (String tableName : tableNames) {
             allTableData.add(storage.get(tableName));
             String[] columnDefs = metadata.getProperty(tableName).split(",");
@@ -448,31 +450,33 @@ public class SimpleDB {
 
     /**
      * 计算多个表的笛卡尔积
+     *
      * @param tableDataList 各表的数据列表
-     * @param tableNames 表名列表
+     * @param tableNames    表名列表
      * @return 笛卡尔积结果
      */
     private List<Map<String, Object>> computeCartesianProduct(List<List<Map<String, Object>>> tableDataList, String[] tableNames) {
         List<Map<String, Object>> result = new ArrayList<>();
-        
+
         // 递归计算笛卡尔积
         computeCartesianProductRecursive(tableDataList, tableNames, 0, new HashMap<>(), result);
-        
+
         return result;
     }
 
     /**
      * 递归计算笛卡尔积
+     *
      * @param tableDataList 各表的数据列表
-     * @param tableNames 表名列表
-     * @param index 当前处理的表索引
-     * @param currentRow 当前正在构建的行
-     * @param result 结果列表
+     * @param tableNames    表名列表
+     * @param index         当前处理的表索引
+     * @param currentRow    当前正在构建的行
+     * @param result        结果列表
      */
-    private void computeCartesianProductRecursive(List<List<Map<String, Object>>> tableDataList, 
-                                                  String[] tableNames, 
-                                                  int index, 
-                                                  Map<String, Object> currentRow, 
+    private void computeCartesianProductRecursive(List<List<Map<String, Object>>> tableDataList,
+                                                  String[] tableNames,
+                                                  int index,
+                                                  Map<String, Object> currentRow,
                                                   List<Map<String, Object>> result) {
         // 基本情况：已处理完所有表
         if (index == tableDataList.size()) {
@@ -488,12 +492,12 @@ public class SimpleDB {
         for (Map<String, Object> row : currentTableData) {
             // 创建新的行副本
             Map<String, Object> newRow = new HashMap<>(currentRow);
-            
+
             // 将当前行的字段添加到新行中（带表名前缀）
             for (Map.Entry<String, Object> entry : row.entrySet()) {
                 newRow.put(currentTableName + "." + entry.getKey(), entry.getValue());
             }
-            
+
             // 递归处理下一个表
             computeCartesianProductRecursive(tableDataList, tableNames, index + 1, newRow, result);
         }
@@ -501,46 +505,47 @@ public class SimpleDB {
 
     /**
      * 筛选满足条件的行（单表）
-     * @param tableData 表数据
+     *
+     * @param tableData  表数据
      * @param conditions 条件表达式
-     * @param tableName 表名
+     * @param tableName  表名
      * @return 满足条件的行
      */
     private List<Map<String, Object>> filterRows(List<Map<String, Object>> tableData, String conditions, String tableName) {
         List<Map<String, Object>> result = new ArrayList<>();
-        
+
         // 解析条件表达式（支持 AND 连接的多个条件）
         String[] conditionParts = conditions.split(" AND ");
-        
+
         for (Map<String, Object> row : tableData) {
             boolean match = true;
-            
+
             // 检查每个条件
             for (String condition : conditionParts) {
                 condition = condition.trim();
-                
+
                 // 匹配条件格式：属性名 操作符 值
                 Pattern condPattern = Pattern.compile("(\\w+)\\s*(=|<|>)\\s*(.+)");
                 Matcher condMatcher = condPattern.matcher(condition);
-                
+
                 if (condMatcher.find()) {
                     String attrName = condMatcher.group(1);
                     String operator = condMatcher.group(2);
                     String valueStr = condMatcher.group(3).trim();
-                    
+
                     // 处理字符串值（去除引号）
                     if (valueStr.startsWith("'") && valueStr.endsWith("'")) {
                         valueStr = valueStr.substring(1, valueStr.length() - 1);
                     }
-                    
+
                     // 获取行中对应属性的值
                     Object rowValue = row.get(attrName);
-                    
+
                     if (rowValue == null) {
                         match = false;
                         break;
                     }
-                    
+
                     // 根据操作符比较值
                     if (!compareValues(rowValue, operator, valueStr)) {
                         match = false;
@@ -550,55 +555,56 @@ public class SimpleDB {
                     throw new IllegalArgumentException("Invalid condition: " + condition);
                 }
             }
-            
+
             if (match) {
                 result.add(row);
             }
         }
-        
+
         return result;
     }
 
     /**
      * 筛选满足条件的行（多表连接）
-     * @param tableData 连接后的数据
-     * @param conditions 条件表达式
-     * @param tableNames 表名列表
+     *
+     * @param tableData    连接后的数据
+     * @param conditions   条件表达式
+     * @param tableNames   表名列表
      * @param tableColumns 各表的列定义
      * @return 满足条件的行
      */
-    private List<Map<String, Object>> filterJoinedRows(List<Map<String, Object>> tableData, 
-                                                       String conditions, 
-                                                       String[] tableNames, 
+    private List<Map<String, Object>> filterJoinedRows(List<Map<String, Object>> tableData,
+                                                       String conditions,
+                                                       String[] tableNames,
                                                        Map<String, String[]> tableColumns) {
         List<Map<String, Object>> result = new ArrayList<>();
-        
+
         // 解析条件表达式（支持 AND 连接的多个条件）
         String[] conditionParts = conditions.split(" AND ");
-        
+
         for (Map<String, Object> row : tableData) {
             boolean match = true;
-            
+
             // 检查每个条件
             for (String condition : conditionParts) {
                 condition = condition.trim();
-                
+
                 // 匹配条件格式：属性名 操作符 值（值可能是另一个属性名）
                 Pattern condPattern = Pattern.compile("([\\w.]+)\\s*(=|<|>)\\s*([\\w.']+)");
                 Matcher condMatcher = condPattern.matcher(condition);
-                
+
                 if (condMatcher.find()) {
                     String leftAttr = condMatcher.group(1);
                     String operator = condMatcher.group(2);
                     String rightValue = condMatcher.group(3).trim();
-                    
+
                     // 获取左值
                     Object leftValue = row.get(leftAttr);
                     if (leftValue == null) {
                         match = false;
                         break;
                     }
-                    
+
                     Object rightValueObj;
                     // 判断右值是属性名还是常量
                     if (rightValue.startsWith("'") && rightValue.endsWith("'")) {
@@ -615,7 +621,7 @@ public class SimpleDB {
                             rightValueObj = rightValue;
                         }
                     }
-                    
+
                     // 根据操作符比较值
                     if (!compareValues(leftValue, operator, rightValueObj)) {
                         match = false;
@@ -625,19 +631,20 @@ public class SimpleDB {
                     throw new IllegalArgumentException("Invalid condition: " + condition);
                 }
             }
-            
+
             if (match) {
                 result.add(row);
             }
         }
-        
+
         return result;
     }
 
     /**
      * 比较两个值
-     * @param leftValue 左值
-     * @param operator 操作符
+     *
+     * @param leftValue  左值
+     * @param operator   操作符
      * @param rightValue 右值
      * @return 比较结果
      */
@@ -651,12 +658,12 @@ public class SimpleDB {
                 // 保持为字符串
             }
         }
-        
+
         // 类型匹配检查
         if (leftValue instanceof Integer && rightValue instanceof Integer) {
             int leftInt = (Integer) leftValue;
             int rightInt = (Integer) rightValue;
-            
+
             switch (operator) {
                 case "=":
                     return leftInt == rightInt;
@@ -670,7 +677,7 @@ public class SimpleDB {
         } else {
             String leftStr = leftValue.toString();
             String rightStr = rightValue.toString();
-            
+
             switch (operator) {
                 case "=":
                     return leftStr.equals(rightStr);
@@ -686,15 +693,16 @@ public class SimpleDB {
 
     /**
      * 显示查询结果
-     * @param resultData 结果数据
+     *
+     * @param resultData        结果数据
      * @param projectionColumns 投影列
-     * @param tableInfo 表信息（用于显示）
+     * @param tableInfo         表信息（用于显示）
      */
     private void displayQueryResult(List<Map<String, Object>> resultData, List<String> projectionColumns, String tableInfo) {
         // 显示表头
         System.out.println("=== Query Result ===");
         System.out.println(String.join(", ", projectionColumns));
-        
+
         // 显示数据行
         for (Map<String, Object> row : resultData) {
             List<String> values = new ArrayList<>();
@@ -708,7 +716,7 @@ public class SimpleDB {
             }
             System.out.println(String.join(", ", values));
         }
-        
+
         System.out.println("Total rows: " + resultData.size());
     }
 
