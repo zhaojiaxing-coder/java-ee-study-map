@@ -1,69 +1,34 @@
 package test3;
 
-import java.net.DatagramPacket;
-import java.net.DatagramSocket;
-import java.net.InetSocketAddress;
-import java.nio.ByteBuffer;
-import java.util.Arrays;
-import java.util.concurrent.TimeUnit;
+/**
+ * 网段枚举：定义所有网段及其包含的主机
+ */
+public enum Segment {
+    S1("S1", new String[]{"A", "B"}),
+    S2("S2", new String[]{"C", "D"}), // B₁和B₂通过此网段互联
+    S3("S3", new String[]{"G"}),
+    S4("S4", new String[]{"H"}),
+    S5("S5", new String[]{"E", "F"});
 
-class Segment {
-    private final DatagramSocket socket;
-    private final InetSocketAddress bindAddr;
-    private final InetSocketAddress[] toAdd;
+    private final String id;
+    private final String[] hosts;
 
-    public Segment(InetSocketAddress bindAddr, InetSocketAddress[] toAdd) {
-        try {
-            this.bindAddr = bindAddr;
-            this.toAdd = toAdd;
-            this.socket = new DatagramSocket(bindAddr);
-            Thread thread = new Thread(this::run);
-            thread.start();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+    Segment(String id, String[] hosts) {
+        this.id = id;
+        this.hosts = hosts;
     }
 
-    private void run() {
-        byte[] buffer = new byte[1024];
-        while (!Thread.currentThread().isInterrupted()) {
-            try {
-                DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
-                socket.receive(packet);
-                processFrame(packet.getData(), packet.getLength(),
-                        new InetSocketAddress(
-                                packet.getAddress(),
-                                packet.getPort()
-                        )
-                );
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
-    private void processFrame(byte[] frame, int length, InetSocketAddress senderAddr) {
-        ByteBuffer byteBuffer = ByteBuffer.allocate(8 + length - 8);
-        byteBuffer.put(frame, 0, 4); // 源和目标名称
-        byteBuffer.putInt(bindAddr.getPort()); // 网段端口
-        byteBuffer.put(frame, 8, length - 8); // 剩余数据
-        byte[] newFrame = byteBuffer.array();
-
-        // 转发到其他地址
-        for (InetSocketAddress addr : toAdd) {
-            if (!addr.equals(senderAddr)) {
-                try {
-                    TimeUnit.MILLISECONDS.sleep(750); // 0.75秒延迟
-                    DatagramPacket packet = new DatagramPacket(
-                            newFrame,
-                            newFrame.length,
-                            addr
-                    );
-                    socket.send(packet);
-                } catch (Exception e) {
-                    e.printStackTrace();
+    // 根据主机名获取所属网段
+    public static Segment getByHost(String host) {
+        for (Segment s : values()) {
+            for (String h : s.hosts) {
+                if (h.equalsIgnoreCase(host)) {
+                    return s;
                 }
             }
         }
+        return null;
     }
+
+    public String getId() { return id; }
 }

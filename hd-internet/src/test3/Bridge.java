@@ -3,30 +3,35 @@ package test3;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetSocketAddress;
-import java.nio.ByteBuffer;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
 class Bridge {
+    private final String name;
     private final DatagramSocket socket;
-    private final InetSocketAddress bindAddr;
-    private final Map<Integer, InetSocketAddress> dicPortAdd;
-    private final List<TableEntry> table = new ArrayList<>();
-    private final Thread thread;
+    private final InetSocketAddress selfAddr;
+    private final Map<Integer, Segment> portToSegment;
+    private final Map<Segment, List<InetSocketAddress>> segmentDevices;
+    private final Map<String, ForwardEntry> forwardTable = new HashMap<>();
+    private static final long TIMEOUT = 30 * 1000;
+    private static final SimpleDateFormat TIME_FORMAT = new SimpleDateFormat("HH:mm:ss");
 
-    public Bridge(InetSocketAddress bindAddr, Map<Integer, InetSocketAddress> dicPortAdd) {
+    public Bridge(String name, InetSocketAddress selfAddr,
+                  Map<Integer, Segment> portToSegment,
+                  Map<Segment, List<InetSocketAddress>> segmentDevices) {
+        this.name = name;
+        this.selfAddr = selfAddr;
+        this.portToSegment = portToSegment;
+        this.segmentDevices = segmentDevices;
         try {
-            this.bindAddr = bindAddr;
-            this.dicPortAdd = dicPortAdd;
-            this.socket = new DatagramSocket(bindAddr);
-            this.thread = new Thread(this::run);
-            this.thread.start();
+            this.socket = new DatagramSocket(selfAddr);
+            new Thread(this::listenAndProcess).start();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("网桥" + name + "初始化失败：" + e.getMessage());
         }
     }
 
-    private void run() {
+    private void listenAndProcess() {
         byte[] buffer = new byte[1024];
         while (!Thread.currentThread().isInterrupted()) {
             try {
@@ -34,119 +39,156 @@ class Bridge {
                 socket.receive(packet);
                 processFrame(packet.getData(), packet.getLength(), packet.getSocketAddress());
             } catch (Exception e) {
-                e.printStackTrace();
+                System.err.println("网桥" + name + "处理错误：" + e.getMessage());
             }
         }
     }
 
     private void processFrame(byte[] frame, int length, Object senderAddr) {
-        update(); // 更新转发表（老化处理）
+        synchronized (this) {
+            cleanExpiredEntries();
 
-        // 解析帧信息
-        String sourceName = new String(frame, 0, 2).trim();
-        String aimName = new String(frame, 2, 2).trim();
+            String sourceHost = new String(frame, 0, 2).trim().toUpperCase();
+            String targetHost = new String(frame, 2, 2).trim().toUpperCase();
+            System.out.println("\n网桥" + name + "收到帧：" + sourceHost + "→" + targetHost);
 
-        // 查找接收端口
-        int receivePort = -1;
-        byte[] revBytes = Arrays.copyOfRange(frame, 4, 8);
-        int revPort = ByteBuffer.wrap(revBytes).getInt();
-        for (Map.Entry<Integer, InetSocketAddress> entry : dicPortAdd.entrySet()) {
-            if (entry.getValue().getPort() == revPort) {
-                receivePort = entry.getKey();
-                break;
+            int inputPort = getInputPort((InetSocketAddress) senderAddr);
+            if (inputPort == -1) {
+                System.out.println("未知输入端口，丢弃帧");
+                return;
             }
-        }
-        System.out.println("Bridge:接收" + receivePort + "端口内容");
-
-        // 重新构建帧（更新桥端口信息）
-        ByteBuffer byteBuffer = ByteBuffer.allocate(8 + length - 8);
-        byteBuffer.put(frame, 0, 4); // 源和目标名称
-        byteBuffer.putInt(bindAddr.getPort()); // 桥端口
-        byteBuffer.put(frame, 8, length - 8); // 剩余数据
-        byte[] newFrame = byteBuffer.array();
-
-        // 查找目标端口
-        int toProt = -1;
-        for (TableEntry entry : table) {
-            if (entry.host.equals(aimName)) {
-                toProt = entry.port;
-                break;
+            Segment inputSegment = portToSegment.get(inputPort);
+            if (inputSegment == null) {
+                System.out.println("端口" + inputPort + "未绑定网段，丢弃帧");
+                return;
             }
-        }
+            System.out.println("帧从端口" + inputPort + "（网段" + inputSegment.getId() + "）进入");
 
-        // 转发逻辑
-        if (toProt != -1) {
-            if (toProt == receivePort) {
-                // 同端口，丢弃
-            } else {
-                InetSocketAddress targetAddr = dicPortAdd.get(toProt);
-                System.out.println("Bridge:向接口" + toProt + "转发");
-                sendPacket(newFrame, targetAddr);
-            }
-        } else {
-            // 广播（除接收端口外）
-            for (Map.Entry<Integer, InetSocketAddress> entry : dicPortAdd.entrySet()) {
-                if (entry.getKey() == receivePort) continue;
-                System.out.println("Bridge:向接口" + entry.getKey() + "转发");
-                sendPacket(newFrame, entry.getValue());
-            }
-        }
+            updateForwardTable(sourceHost, inputSegment);
+            forwardFrame(frame, targetHost, inputSegment);
 
-        // 更新转发表（添加源主机记录）
-        boolean exists = false;
-        for (TableEntry entry : table) {
-            if (entry.host.equals(sourceName)) {
-                exists = true;
-                entry.time = new Date();
-                break;
-            }
+            System.out.println("\n=== 网桥" + name + "当前转发表快照 ===");
+            showForwardTable();
         }
-        if (!exists) {
-            table.add(new TableEntry(sourceName, receivePort, new Date()));
-        }
-
-        show();
     }
 
-    private void sendPacket(byte[] data, InetSocketAddress addr) {
+    private int getInputPort(InetSocketAddress senderAddr) {
+        int senderPort = senderAddr.getPort();
+        for (Map.Entry<Segment, List<InetSocketAddress>> segEntry : segmentDevices.entrySet()) {
+            for (InetSocketAddress addr : segEntry.getValue()) {
+                if (addr.getPort() == senderPort) {
+                    for (Map.Entry<Integer, Segment> portEntry : portToSegment.entrySet()) {
+                        if (portEntry.getValue() == segEntry.getKey()) {
+                            return portEntry.getKey();
+                        }
+                    }
+                }
+            }
+        }
+        return -1;
+    }
+
+    private void updateForwardTable(String host, Segment segment) {
+        if (host.isEmpty() || segment == null) {
+            System.out.println("无效主机或网段，不更新转发表");
+            return;
+        }
+        forwardTable.put(host, new ForwardEntry(segment, new Date()));
+        System.out.println("转发表更新：" + host + "→网段" + segment.getId());
+    }
+
+    // 仅修改forwardFrame方法，其他代码不变
+    private void forwardFrame(byte[] frame, String targetHost, Segment inputSegment) {
+        Segment targetSegment = Segment.getByHost(targetHost);
+        if (targetSegment == null) {
+            System.out.println("目标主机" + targetHost + "不存在，丢弃帧");
+            return;
+        }
+
+        // 目标在输入网段：不转发
+        if (targetSegment == inputSegment) {
+            System.out.println("目标" + targetHost + "在输入网段" + inputSegment.getId() + "，不转发");
+            return;
+        }
+
+        // 情况1：目标网段在当前网桥的管理范围内→直接转发到目标网段
+        if (segmentDevices.containsKey(targetSegment)) {
+            List<InetSocketAddress> targetDevices = segmentDevices.get(targetSegment);
+            for (InetSocketAddress addr : targetDevices) {
+                if (!addr.equals(selfAddr)) {
+                    sendFrame(frame, addr);
+                }
+            }
+            System.out.println("向网段" + targetSegment.getId() + "转发帧（目标网段已知）");
+            return;
+        }
+
+        // 情况2：目标网段不在当前网桥的管理范围内→广播到所有非输入网段（关键修复）
+        // （确保共享网段被包含，让其他网桥接收并转发）
+        System.out.println("目标网段" + targetSegment.getId() + "不在当前网桥管理范围内，广播到所有非输入网段");
+        for (Segment s : segmentDevices.keySet()) {
+            if (s != inputSegment) { // 排除输入网段
+                List<InetSocketAddress> devices = segmentDevices.get(s);
+                for (InetSocketAddress addr : devices) {
+                    if (!addr.equals(selfAddr)) {
+                        sendFrame(frame, addr);
+                    }
+                }
+                System.out.println("向网段" + s.getId() + "广播帧（目标网段未知）");
+            }
+        }
+    }
+
+    private void sendFrame(byte[] frame, InetSocketAddress targetAddr) {
         try {
-            DatagramPacket packet = new DatagramPacket(data, data.length, addr);
+            DatagramPacket packet = new DatagramPacket(frame, frame.length, targetAddr);
             socket.send(packet);
         } catch (Exception e) {
-            e.printStackTrace();
+            System.err.println("网桥" + name + "发送失败：" + e.getMessage());
         }
     }
 
-    public void show() {
-        System.out.println(bindAddr + " \nhost\t\tport\t\ttime");
-        SimpleDateFormat sdf = new SimpleDateFormat("EEE MMM dd HH:mm:ss yyyy");
-        for (TableEntry entry : table) {
-            System.out.println(entry.host + "\t\t" + entry.port + "\t\t" + sdf.format(entry.time));
-        }
-    }
+    public void showForwardTable() {
+        synchronized (forwardTable) {
+            cleanExpiredEntries();
 
-    private void update() {
-        long currentTime = System.currentTimeMillis();
-        Iterator<TableEntry> iterator = table.iterator();
-        while (iterator.hasNext()) {
-            TableEntry entry = iterator.next();
-            // 超时时间：569850秒（约6.6天，与Python保持一致）
-            if (currentTime - entry.time.getTime() > 569850 * 1000L) {
-                iterator.remove();
+            if (forwardTable.isEmpty()) {
+                System.out.println("转发表为空");
+                return;
             }
+
+            System.out.println("+--------+--------+----------------+");
+            System.out.println("| 主机名 | 网段   | 最后更新时间   |");
+            System.out.println("+--------+--------+----------------+");
+            for (Map.Entry<String, ForwardEntry> entry : forwardTable.entrySet()) {
+                System.out.printf("| %-6s | %-6s | %-14s |%n",
+                        entry.getKey(),
+                        entry.getValue().segment.getId(),
+                        TIME_FORMAT.format(entry.getValue().updateTime)
+                );
+            }
+            System.out.println("+--------+--------+----------------+");
         }
     }
 
-    // 转发表条目
-    private static class TableEntry {
-        String host;
-        int port;
-        Date time;
+    private void cleanExpiredEntries() {
+        long now = System.currentTimeMillis();
+        forwardTable.entrySet().removeIf(
+                entry -> now - entry.getValue().updateTime.getTime() > TIMEOUT
+        );
+    }
 
-        TableEntry(String host, int port, Date time) {
-            this.host = host;
-            this.port = port;
-            this.time = time;
+    public InetSocketAddress getBindAddress() {
+        return selfAddr;
+    }
+
+    private static class ForwardEntry {
+        Segment segment;
+        Date updateTime;
+
+        ForwardEntry(Segment segment, Date updateTime) {
+            this.segment = segment;
+            this.updateTime = updateTime;
         }
     }
 }
