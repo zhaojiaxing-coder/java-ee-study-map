@@ -1,5 +1,10 @@
 package day09;
 
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+import java.util.Stack;
+
 /**
  * @author ZJX
  * @version 1.0
@@ -44,6 +49,131 @@ public class Tree {
         }
 
         return Math.max(getHeight(node.left), getHeight(node.right)) + 1;
+    }
+
+    public List<List<Integer>> levelOrder(TreeNode root) {
+        List<List<Integer>> ret = new LinkedList<>();
+        if (root == null) {
+            return ret;
+        }
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            List<Integer> levelRet = new LinkedList<>();
+            for (int i = 0; i < size; i++) {
+                TreeNode poll = queue.poll();
+                levelRet.add(poll.val);
+                if (poll.left != null) {
+                    queue.offer(poll.left);
+                }
+                if (poll.right != null) {
+                    queue.offer(poll.right);
+                }
+            }
+            ret.add(levelRet);
+        }
+        return ret;
+    }
+
+    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
+        List<List<Integer>> ret = new LinkedList<>();
+        if (root == null) {
+            return ret;
+        }
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+        boolean flag = true;
+        while (!queue.isEmpty()) {
+            List<Integer> level = new LinkedList<>();
+            int size = queue.size();
+            for (int i = 0; i < size; i++) {
+                TreeNode node = queue.poll();
+                if (flag) {
+                    level.add(node.val);
+                } else {
+                    level.add(0, node.val);
+                }
+                if (node.left != null) {
+                    queue.offer(node.left);
+                }
+                if (node.right != null) {
+                    queue.offer(node.right);
+                }
+            }
+            flag = !flag;
+            ret.add(level);
+        }
+        return ret;
+    }
+
+    public List<Integer> rightSideView(TreeNode root) {
+        List<Integer> ret = new LinkedList<>();
+        if (root == null) {
+            return ret;
+        }
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            for (int i = 0; i < size; i++) {
+                TreeNode node = queue.poll();
+                if (i == size - 1) {
+                    ret.add(node.val);
+                }
+                if (node.left != null) {
+                    queue.offer(node.left);
+                }
+                if (node.right != null) {
+                    queue.offer(node.right);
+                }
+            }
+        }
+        return ret;
+    }
+
+    public List<Integer> rightSideViewDFS(TreeNode root) {
+        List<Integer> ret = new LinkedList<>();
+        dfsRight(root, 0, ret);
+        return ret;
+    }
+
+    private void dfsRight(TreeNode root, int depth, List<Integer> ret) {
+        if (root == null) return;
+        if (depth == ret.size()) {
+            ret.add(root.val);
+        }
+        dfsRight(root.right, depth + 1, ret);
+        dfsRight(root.left, depth + 1, ret);
+    }
+
+
+    public List<Integer> inorderTraversal(TreeNode root) {
+        List<Integer> ret = new LinkedList<>();
+        Stack<TreeNode> stack = new Stack<>();
+        TreeNode cur = root;
+        while (cur != null || !stack.isEmpty()) {
+            while (cur != null) {
+                stack.push(cur);
+                cur = cur.left;
+            }
+            TreeNode node = stack.pop();
+            ret.add(node.val);
+            cur = node.right;
+        }
+        return ret;
+    }
+
+    private void dfsIn(TreeNode node, List<Integer> ret) {
+        if (node == null) return;
+        dfsIn(node.left, ret);
+        ret.add(node.val);
+        dfsIn(node.right, ret);
+    }
+
+
+    public List<Integer> preorderTraversal(TreeNode root) {
+
     }
 
 }
