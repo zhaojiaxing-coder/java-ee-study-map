@@ -172,8 +172,37 @@ public class Tree {
     }
 
 
-    public List<Integer> preorderTraversal(TreeNode root) {
+    public List<Integer> preorderTraversalDFS(TreeNode root) {
+        List<Integer> ret = new LinkedList<>();
+        dfsPre(root, ret);
+        return ret;
+    }
 
+    private void dfsPre(TreeNode root, List<Integer> ret) {
+        if (root == null) return;
+        ret.add(root.val);
+        dfsPre(root.left, ret);
+        dfsPre(root.right, ret);
+    }
+
+    public List<Integer> preorderTraversal(TreeNode root) {
+        List<Integer> ret = new LinkedList<>();
+        if (root == null) {
+            return ret;
+        }
+        Stack<TreeNode> stack = new Stack<>();
+        stack.push(root);
+        while (!stack.isEmpty()) {
+            TreeNode node = stack.pop();
+            ret.add(node.val);
+            if (node.right != null) {
+                stack.push(node.right);
+            }
+            if (node.left != null) {
+                stack.push(node.left);
+            }
+        }
+        return ret;
     }
 
 }
