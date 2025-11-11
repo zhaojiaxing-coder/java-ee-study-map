@@ -155,5 +155,73 @@ public class Backtrack {
             used[i] = false;
         }
     }
+
+    public List<String> generateParenthesis(int n) {
+        List<String> ret = new LinkedList<>();
+        StringBuilder sb = new StringBuilder();
+        dfsGenerateParenthesis(ret, sb, 0, 0, n);
+        return ret;
+    }
+
+    private void dfsGenerateParenthesis(List<String> ret, StringBuilder sb, int open, int close, int n) {
+        if (sb.length() == 2 * n) {
+            ret.add(sb.toString());
+            return;
+        }
+        if (open < n) {
+            sb.append('(');
+            dfsGenerateParenthesis(ret, sb, open + 1, close, n);
+            sb.deleteCharAt(sb.length() - 1);
+        }
+        if (close < open) {
+            sb.append(')');
+            dfsGenerateParenthesis(ret, sb, open, close + 1, n);
+            sb.deleteCharAt(sb.length() - 1);
+        }
+    }
+
+    public List<String> restoreIpAddresses(String s) {
+        List<String> ret = new LinkedList<>();
+        if (s.length() < 4 || s.length() > 12) {
+            return ret;
+        }
+        dfsRestoreIpAddresses(ret, new StringBuilder(), s, 0, 0);
+        return ret;
+    }
+
+    private void dfsRestoreIpAddresses(List<String> ret, StringBuilder curIp, String s, int start, int segments) {
+        if (segments == 4) {
+            if (start == s.length()) {
+                ret.add(curIp.toString());
+            }
+            return; // 剪枝操作, 说明字符串不合理
+        }
+        for (int i = start; i < s.length(); i++) {
+            if (i - start + 1 > 3) {
+                break; // IP段最长3位
+            }
+            int remain = s.length() - (i + 1);
+            if (remain < (3 - segments)) {
+                break; // 剩余的字符不够分配
+            }
+            String segment = s.substring(start, i + 1);
+            if (!isValidSegment(segment)) {
+                continue;
+            }
+            int curLen = curIp.length();
+            curIp.append(segment);
+            if (segments < 3) {
+                curIp.append('.');
+            }
+            dfsRestoreIpAddresses(ret, curIp, s, i + 1, segments + 1);
+            curIp.setLength(curLen); // 回溯
+        }
+
+    }
+
+    // 辅助方法：判断单个IP段是否合法
+    private boolean isValidSegment(String segment) {
+        return !segment.isEmpty() && segment.length() <= 3 && !(segment.length() > 1 && segment.charAt(0) == '0') && Integer.parseInt(segment) <= 255;
+    }
 }
 
