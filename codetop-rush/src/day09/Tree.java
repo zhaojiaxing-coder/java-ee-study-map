@@ -245,5 +245,169 @@ public class Tree {
         return isSameTree(p.right, q.right) && isSameTree(p.left, q.left);
     }
 
+    public List<Integer> postorderTraversalDFS(TreeNode root) {
+        List<Integer> ret = new LinkedList<>();
+        if (root == null) {
+            return ret;
+        }
+        dfsPost(root, ret);
+        return ret;
+    }
+
+    private void dfsPost(TreeNode node, List<Integer> ret) {
+        if (node == null) {
+            return;
+        }
+        dfsPost(node.left, ret);
+        dfsPost(node.right, ret);
+        ret.add(node.val);
+    }
+
+    public List<List<Integer>> levelOrderDFS(TreeNode root) {
+        List<List<Integer>> ret = new LinkedList<>();
+        if (root == null) {
+            return ret;
+        }
+        dfslevelOrderDFS(root, 0, ret);
+        return ret;
+    }
+
+    private void dfslevelOrderDFS(TreeNode node, int level, List<List<Integer>> ret) {
+        if (node == null) {
+            return;
+        }
+        if (level == ret.size()) {
+            ret.add(new LinkedList<>());
+        }
+        ret.get(level).add(node.val);
+        dfslevelOrderDFS(node.left, level + 1, ret);
+        dfslevelOrderDFS(node.right, level + 1, ret);
+    }
+
+    public List<List<Integer>> zigzagLevelOrderDFS(TreeNode root) {
+        List<List<Integer>> ret = new LinkedList<>();
+        if (root == null) {
+            return ret;
+        }
+        dfszigzagLevelOrderDFS(root, 0, ret);
+        return ret;
+    }
+
+    private void dfszigzagLevelOrderDFS(TreeNode node, int level, List<List<Integer>> ret) {
+        if (node == null) {
+            return;
+        }
+        if (level == ret.size()) {
+            ret.add(new LinkedList<>());
+        }
+        List<Integer> list = ret.get(level);
+        if (level % 2 == 0) {
+            list.add(node.val);
+        } else {
+            list.add(0, node.val);
+        }
+        dfszigzagLevelOrderDFS(node.left, level + 1, ret);
+        dfszigzagLevelOrderDFS(node.right, level + 1, ret);
+    }
+
+    public boolean isValidBSTDFS(TreeNode root) {
+        if (root == null) {
+            return true;
+        }
+
+        // 初始上下界用long类型的极值，避免int边界值冲突
+        return dfsIsValidBST(root, Long.MIN_VALUE, Long.MAX_VALUE);
+    }
+
+    private boolean dfsIsValidBST(TreeNode node, long minValue, long maxValue) {
+        if (node == null) {
+            return true;
+        }
+        int value = node.val;
+        if (value <= minValue || value >= maxValue) {
+            return false;
+        }
+
+        return dfsIsValidBST(node.left, minValue, value) && dfsIsValidBST(node.right, value, maxValue);
+    }
+
+    public boolean isValidBST(TreeNode root) {
+        Stack<TreeNode> stack = new Stack<>();
+        long preVal = Long.MIN_VALUE;
+        while (!stack.isEmpty() || root != null) {
+            while (root != null) {
+                stack.push(root);
+                root = root.left;
+            }
+            TreeNode node = stack.pop();
+            if (node.val <= preVal) {
+                return false;
+            }
+            preVal = node.val;
+            root = node.right;
+        }
+        return true;
+    }
+
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        while (root != null) {
+            if (root.val > p.val && root.val > q.val) {
+                root = root.left;
+            } else if (root.val < p.val && root.val < q.val) {
+                root = root.right;
+            } else {
+                return root;
+            }
+        }
+        return null;
+    }
+
+    public boolean isBalanced(TreeNode root) {
+        if (root == null) {
+            return true;
+        }
+        int left = getHeight(root.left);
+        int right = getHeight(root.right);
+        if (Math.abs(left - right) > 1) {
+            return false;
+        }
+        return isBalanced(root.left) && isBalanced(root.right);
+    }
+
+    int max;
+
+    public int diameterOfBinaryTree(TreeNode root) {
+        getDepth(root);
+        return max;
+    }
+
+    private int getDepth(TreeNode node) {
+        if (node == null) {
+            return 0;
+        }
+        int left = getDepth(node.left);
+        int right = getDepth(node.right);
+        max = Math.max(max, left + right);
+        return Math.max(left, right) + 1;
+    }
+
+    int maxSum = Integer.MIN_VALUE;
+
+    public int maxPathSum(TreeNode root) {
+        maxGain(root);
+        return maxSum;
+    }
+
+    private int maxGain(TreeNode node) {
+        if (node == null) {
+            return 0;
+        }
+        int left = Math.max(maxGain(node.left), 0);
+        int right = Math.max(maxGain(node.right), 0);
+        int cur = node.val + left + right;
+        maxSum = Math.max(cur, maxSum);
+        return node.val + Math.max(left, right);
+    }
+
 }
 
