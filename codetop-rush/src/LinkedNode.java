@@ -1,5 +1,3 @@
-package day08;
-
 /**
  * @author ZJX
  * @version 1.0

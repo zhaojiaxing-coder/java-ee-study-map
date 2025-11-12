@@ -1,5 +1,3 @@
-package day09;
-
 import java.util.*;
 
 /**
@@ -548,17 +546,32 @@ public class Tree {
     }
 
     public void flatten(TreeNode root) {
+        // cur：当前正在处理的节点，从根节点开始遍历
         TreeNode cur = root;
-        while (cur != null){
-            if (cur.left != null){
-                TreeNode left = cur.left;
-                while (left.right != null){
+
+        // 循环条件：当前节点不为空（遍历完整棵树后结束）
+        while (cur != null) {
+            // 若当前节点有左子树：需要将左子树移到右子树位置，并衔接原右子树
+            if (cur.left != null) {
+                // 1. 找到左子树的「最右节点」（左子树前序遍历的最后一个节点）
+                // 因为前序遍历顺序是「根→左子树→右子树」，左子树的最后一个节点后必须接原右子树
+                TreeNode left = cur.left; // 先记录左子树的根节点
+                while (left.right != null) { // 一直向右找，直到找到左子树的最右节点
                     left = left.right;
                 }
+
+                // 2. 将当前节点的原右子树，接到左子树的最右节点的右指针上
+                // 这一步保证了「左子树遍历完后，紧接着是原右子树」，符合前序顺序
                 left.right = cur.right;
+
+                // 3. 将左子树移到当前节点的右指针位置（替代原右子树）
+                // 同时将左指针置为null（满足链表左指针为null的要求）
                 cur.right = cur.left;
                 cur.left = null;
             }
+
+            // 4. 处理下一个节点：当前节点的右指针已指向「原左子树（已展开）或原右子树」
+            // 继续向右遍历，直到所有节点处理完毕
             cur = cur.right;
         }
     }
