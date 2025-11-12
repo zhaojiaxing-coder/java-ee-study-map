@@ -168,14 +168,13 @@ public class RequestHandler implements Runnable {
     // 发送错误响应（不变）
     private void sendError(OutputStream out, int code, String msg) throws IOException {
         System.out.println("发送错误响应：" + code + " " + msg);
-        String responseBody = msg;
-        byte[] bodyBytes = responseBody.getBytes(StandardCharsets.UTF_8);
+        byte[] bodyBytes = msg.getBytes(StandardCharsets.UTF_8);
 
         String response = "HTTP/1.1 " + code + " " + msg + "\r\n"
                 + "Content-Type: text/plain; charset=UTF-8\r\n"
                 + "Content-Length: " + bodyBytes.length + "\r\n"
                 + "\r\n"
-                + responseBody;
+                + msg;
 
         out.write(response.getBytes(StandardCharsets.UTF_8));
         out.flush();
