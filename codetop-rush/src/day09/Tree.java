@@ -1,9 +1,6 @@
 package day09;
 
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Queue;
-import java.util.Stack;
+import java.util.*;
 
 /**
  * @author ZJX
@@ -407,6 +404,190 @@ public class Tree {
         int cur = node.val + left + right;
         maxSum = Math.max(cur, maxSum);
         return node.val + Math.max(left, right);
+    }
+
+    public TreeNode invertTree(TreeNode root) {
+        if (root == null) {
+            return null;
+        }
+
+        TreeNode temp = root.left;
+        root.left = root.right;
+        root.right = temp;
+        invertTree(root.left);
+        invertTree(root.right);
+        return root;
+    }
+
+    public List<String> binaryTreePaths(TreeNode root) {
+        List<String> ret = new LinkedList<>();
+        if (root == null) {
+            return ret;
+        }
+        dfsBinaryTreePaths(root, new StringBuilder(), ret);
+        return ret;
+    }
+
+    private void dfsBinaryTreePaths(TreeNode node, StringBuilder path, List<String> ret) {
+        int len = path.length();
+        path.append(node.val);
+
+        if (node.left == null && node.right == null) {
+            ret.add(path.toString());
+        } else {
+            path.append("->");
+            if (node.left != null) {
+                dfsBinaryTreePaths(node.left, path, ret);
+            }
+            if (node.right != null) {
+                dfsBinaryTreePaths(node.right, path, ret);
+            }
+        }
+        path.setLength(len); // 回溯
+    }
+
+    public TreeNode sortedArrayToBST(int[] nums) {
+        if (nums == null || nums.length == 0) {
+            return null;
+        }
+        return dfsSortedArrayToBST(nums, 0, nums.length - 1);
+    }
+
+    private TreeNode dfsSortedArrayToBST(int[] nums, int left, int right) {
+        if (left > right) {
+            return null;
+        }
+        int mid = left + (right - left) / 2;
+        TreeNode root = new TreeNode(nums[mid]);
+        root.left = dfsSortedArrayToBST(nums, left, mid - 1);
+        root.right = dfsSortedArrayToBST(nums, mid + 1, right);
+        return root;
+    }
+
+
+    public TreeNode buildTreeIN(int[] preorder, int[] inorder) {
+        if (preorder == null || preorder.length == 0) {
+            return null;
+        }
+
+        HashMap<Integer, Integer> map = new HashMap<>();
+        for (int i = 0; i < inorder.length; i++) {
+            map.put(inorder[i], i);
+        }
+        return build(preorder, 0, preorder.length - 1, inorder, 0, inorder.length - 1, map);
+    }
+
+    private TreeNode build(int[] preorder, int preStart, int preEnd, int[] inorder, int inStart, int inEnd, HashMap<Integer, Integer> map) {
+        if (preStart > preEnd) {
+            return null;
+        }
+        int rootVal = preorder[preStart];
+        TreeNode root = new TreeNode(rootVal);
+        int rootIndex = map.get(rootVal);
+        int leftSize = rootIndex - inStart;
+        root.left = build(preorder, preStart + 1, preStart + leftSize, inorder, inStart, rootIndex - 1, map);
+        root.right = build(preorder, preStart + leftSize + 1, preEnd, inorder, rootIndex + 1, inEnd, map);
+
+        return root;
+    }
+
+
+    public TreeNode buildTree(int[] inorder, int[] postorder) {
+        if (inorder == null || inorder.length == 0) {
+            return null;
+        }
+        HashMap<Integer, Integer> map = new HashMap<>();
+        for (int i = 0; i < inorder.length; i++) {
+            map.put(inorder[i], i);
+        }
+        return buildInPost(inorder, 0, inorder.length - 1, postorder, 0, postorder.length - 1, map);
+    }
+
+    private TreeNode buildInPost(int[] inorder, int inStart, int inEnd, int[] postorder, int postStart, int postEnd, HashMap<Integer, Integer> map) {
+        if (postStart > postEnd) {
+            return null;
+        }
+        int rootVal = postorder[postEnd];
+        int rootIndex = map.get(rootVal);
+        int leftSize = rootIndex - inStart;
+        TreeNode root = new TreeNode(rootVal);
+        root.left = buildInPost(inorder, inStart, rootIndex - 1, postorder, postStart, postStart + leftSize - 1, map);
+        root.right = buildInPost(inorder, rootIndex + 1, inEnd, postorder, postStart + leftSize, postEnd - 1, map);
+
+        return root;
+    }
+
+    public TreeNode constructFromPrePost(int[] preorder, int[] postorder) {
+        HashMap<Integer, Integer> map = new HashMap<>();
+        for (int i = 0; i < postorder.length; i++) {
+            map.put(postorder[i], i);
+        }
+
+        return buildFromPrePost(preorder, 0, preorder.length - 1, postorder, 0, postorder.length - 1, map);
+    }
+
+    private TreeNode buildFromPrePost(int[] preorder, int preStart, int preEnd, int[] postorder, int postStart, int postEnd, HashMap<Integer, Integer> map) {
+        if (preStart > preEnd) {
+            return null;
+        }
+        // 单个节点：直接返回（避免后续计算越界）
+        if (preStart == preEnd) {
+            return new TreeNode(preorder[preStart]);
+        }
+
+        int rootVal = preorder[preStart];
+        TreeNode root = new TreeNode(rootVal);
+        int leftRootVal = preorder[preStart + 1];
+        int leftRootPostIndex = map.get(leftRootVal);
+        int leftSize = leftRootPostIndex - postStart + 1;
+
+        root.left = buildFromPrePost(preorder, preStart + 1, preStart + leftSize, postorder, postStart, leftRootPostIndex, map);
+        root.right = buildFromPrePost(preorder, preStart + leftSize + 1, preEnd, postorder, leftRootPostIndex + 1, postEnd - 1, map);
+
+        return root;
+    }
+
+    public void flatten(TreeNode root) {
+        TreeNode cur = root;
+        while (cur != null){
+            if (cur.left != null){
+                TreeNode left = cur.left;
+                while (left.right != null){
+                    left = left.right;
+                }
+                left.right = cur.right;
+                cur.right = cur.left;
+                cur.left = null;
+            }
+            cur = cur.right;
+        }
+    }
+
+    public void flattenDFS(TreeNode root) {
+        // 终止条件：空节点无需处理
+        if (root == null) {
+            return;
+        }
+
+        // 1. 递归展开左子树和右子树
+        flattenDFS(root.left);
+        flattenDFS(root.right);
+
+        // 2. 保存原右子树（后续要接在左子树末尾）
+        TreeNode originalRight = root.right;
+
+        // 3. 将左子树移到右子树位置，左指针置空
+        root.right = root.left;
+        root.left = null;
+
+        // 4. 找到新右子树（原左子树）的最后一个节点
+        TreeNode cur = root;
+        while (cur.right != null) {
+            cur = cur.right;
+        }
+
+        // 5. 将原右子树接在新右子树的末尾
+        cur.right = originalRight;
     }
 
 }
