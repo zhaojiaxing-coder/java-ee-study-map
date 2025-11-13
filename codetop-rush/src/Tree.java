@@ -344,7 +344,7 @@ public class Tree {
         return true;
     }
 
-    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+    public TreeNode lowestCommonAncestorW(TreeNode root, TreeNode p, TreeNode q) {
         while (root != null) {
             if (root.val > p.val && root.val > q.val) {
                 root = root.left;
@@ -601,6 +601,169 @@ public class Tree {
 
         // 5. 将原右子树接在新右子树的末尾
         cur.right = originalRight;
+    }
+
+    public int kthSmallest(TreeNode root, int k) {
+        Stack<TreeNode> stack = new Stack<>();
+        TreeNode cur = root;
+        while (!stack.isEmpty() || cur != null) {
+            while (cur != null) {
+                stack.push(cur);
+                cur = cur.left;
+            }
+            TreeNode node = stack.pop();
+            k--;
+            if (k == 0) {
+                return node.val;
+            }
+            cur = node.right;
+        }
+        return -1;
+    }
+
+    int ret = 0;
+    int count = 0;
+
+    public int kthSmallestDFS(TreeNode root, int k) {
+        kth(root, k);
+        return ret;
+    }
+
+    private void kth(TreeNode root, int k) {
+        if (root == null) {
+            return;
+        }
+        kth(root.left, k);
+        count++;
+        if (count == k) {
+            ret = root.val;
+            return;
+        }
+        kth(root.right, k);
+    }
+
+    public int findTargetNode(TreeNode root, int cnt) {
+        int count = 0;
+        Stack<TreeNode> stack = new Stack<>();
+        TreeNode cur = root;
+        while (!stack.isEmpty() || cur != null) {
+            while (cur != null) {
+                stack.push(cur);
+                cur = cur.right;
+            }
+            TreeNode node = stack.pop();
+            count++;
+            if (count == cnt) {
+                return node.val;
+            }
+            cur = node.left;
+        }
+        return -1;
+    }
+
+
+    public int findTargetNodeDFS(TreeNode root, int cnt) {
+        findDfs(root, cnt);
+        return ret;
+    }
+
+    private void findDfs(TreeNode root, int cnt) {
+        if (root == null) {
+            return;
+        }
+        findDfs(root.right, cnt);
+        count++;
+        if (count == cnt) {
+            ret = root.val;
+            return;
+        }
+        findDfs(root.left, cnt);
+    }
+
+    public boolean isSubStructure(TreeNode A, TreeNode B) {
+        if (A == null || B == null) {
+            return false;
+        }
+        return isSame(A, B) || isSubStructure(A.left, B) || isSubStructure(A.right, B);
+    }
+
+    private boolean isSame(TreeNode a, TreeNode b) {
+        if (b == null) {
+            return true;
+        }
+        if (a == null || b == null) {
+            return false;
+        }
+        if (a.val != b.val) {
+            return false;
+        }
+        return isSame(a.left, b.left) && isSame(a.right, b.right);
+    }
+
+    public boolean isSubtree(TreeNode root, TreeNode subRoot) {
+        if (root == null) {
+            return subRoot == null;
+        }
+        if (isSamesub(root, subRoot)) {
+            return true;
+        }
+        return isSubtree(root.left, subRoot) || isSubtree(root.right, subRoot);
+    }
+
+    private boolean isSamesub(TreeNode root, TreeNode subRoot) {
+        if (root == null && subRoot == null) {
+            return true;
+        }
+        if (root == null || subRoot == null) {
+            return false;
+        }
+        if (root.val != subRoot.val) {
+            return false;
+        }
+        return isSamesub(root.left, subRoot.left) && isSamesub(root.right, subRoot.right);
+    }
+
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        if (root == null || root == p || root == q) {
+            return root;
+        }
+        TreeNode left = lowestCommonAncestor(root.left, p, q);
+        TreeNode right = lowestCommonAncestor(root.right, p, q);
+
+        if (left != null && right != null) {
+            return root;
+        } else if (left != null) {
+            return left;
+        } else {
+            return right;
+        }
+    }
+
+    public TreeNode lowestCommonAncestorP(TreeNode root, TreeNode p, TreeNode q) {
+        HashMap<TreeNode, TreeNode> parent = new HashMap<>();
+        parent.put(root, null);
+        Stack<TreeNode> stack = new Stack<>();
+        stack.push(root);
+        while (!parent.containsKey(p) || !parent.containsKey(q)) {
+            TreeNode node = stack.pop();
+            if (node.left != null) {
+                stack.push(node.left);
+                parent.put(node.left, node);
+            }
+            if (node.right != null) {
+                stack.push(node.right);
+                parent.put(node.right, node);
+            }
+        }
+        Set<TreeNode> set = new HashSet<>();
+        while (p != null) {
+            set.add(p);
+            p = parent.get(p);
+        }
+        while (!set.contains(q)) {
+            q = parent.get(q);
+        }
+        return q;
     }
 
 }
