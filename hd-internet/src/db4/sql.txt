@@ -1,0 +1,27 @@
+-- 1. 建表插入
+CREATE TABLE student (id INT, name STRING, age INT);
+INSERT INTO student (id, name, age) VALUES (1, '张三', 20);
+INSERT INTO student (id, name, age) VALUES (2, '李四', 18);
+INSERT INTO student (id, name, age) VALUES (3, '王五', 22);
+
+-- 2. 单表查询
+SELECT name, age FROM student WHERE age > 19;
+
+-- 3. 多表操作
+CREATE TABLE score (stu_id INT, subject STRING, score INT);
+INSERT INTO score (stu_id, subject, score) VALUES (1, '数学', 95);
+INSERT INTO score (stu_id, subject, score) VALUES (2, '数学', 88);
+INSERT INTO score (stu_id, subject, score) VALUES (1, '英语', 90);
+SELECT student.name, score.subject, score.score FROM student, score WHERE student.id = score.stu_id AND score.score > 90;
+
+-- 4. 修改与删除
+ALTER TABLE student ADD gender STRING;
+SELECT id, name, gender FROM student;
+UPDATE student SET gender='男' WHERE id=1;
+DELETE FROM student WHERE age < 20;
+SELECT * FROM student;
+
+-- 5. 清理
+DROP TABLE score;
+SHOW TABLES;
+EXIT;

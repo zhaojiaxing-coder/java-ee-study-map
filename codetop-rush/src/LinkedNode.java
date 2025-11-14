@@ -1,3 +1,6 @@
+import java.util.LinkedList;
+import java.util.Queue;
+
 /**
  * @author ZJX
  * @version 1.0
@@ -218,7 +221,7 @@ public class LinkedNode {
         ListNode dummy = new ListNode(-1);
         dummy.next = head;
         ListNode pre = dummy;
-        while (pre.next != null && pre.next.next != null){
+        while (pre.next != null && pre.next.next != null) {
             ListNode first = pre.next;
             ListNode second = pre.next.next;
 
@@ -231,6 +234,36 @@ public class LinkedNode {
 
         return dummy.next;
     }
+
+    public boolean verifyTreeOrder(int[] postorder) {
+        if (postorder == null || postorder.length == 0) {
+            return true;
+        }
+        return checkTreeOrder(postorder, 0, postorder.length - 1);
+    }
+
+    private boolean checkTreeOrder(int[] postorder, int left, int right) {
+        if (left >= right) {
+            return true;
+        }
+        int root = postorder[right];
+        int i = left;
+        while (i < right && postorder[i] < root) {
+            i++;
+        }
+        int j = i;
+        while (j < right) {
+            if (postorder[j] <= root) {
+                return false;
+            }
+            j++;
+        }
+
+        return checkTreeOrder(postorder, left, i - 1) && checkTreeOrder(postorder, i, right - 1);
+    }
+
+
+
 
 }
 

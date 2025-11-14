@@ -5,18 +5,11 @@ import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * 轻量级文件型数据库实现（Java）
- * 核心设计：通过文件系统持久化数据，内存中维护表结构和数据缓存，支持基础SQL操作
- * 数据存储方式：
- * - 元数据（表结构）：存储在metadata.properties文件（键值对格式）
- * - 表数据：存储在data目录下的.dat文件（每行一条记录，字段用逗号分隔）
- * 支持命令：CREATE/INSERT/ALTER/DELETE/UPDATE/DROP/SELECT/SHOW TABLES
- */
+
 public class SimpleDB {
-    // 数据存储目录：所有表的数据文件（.dat）存放在此目录下
+
     private static final String DATA_DIR = "data";
-    // 元数据文件：存储所有表的结构信息（表名→列名+类型的映射）
+
     private static final String METADATA_FILE = "metadata.properties";
     // 元数据容器：内存中缓存表结构，key=表名，value=列定义字符串（如"id,INT,name,STRING"）
     private Properties metadata;
@@ -28,8 +21,8 @@ public class SimpleDB {
      */
     public static void main(String[] args) {
         SimpleDB db = new SimpleDB();
-        db.init();          // 初始化：加载元数据和表数据到内存
-        db.commandLoop();   // 启动命令行交互，接收并执行SQL命令
+        db.init();
+        db.commandLoop();
     }
 
     /**
@@ -37,13 +30,13 @@ public class SimpleDB {
      * 流程：先加载表结构（元数据），再根据元数据加载对应的数据文件
      */
     private void init() {
-        // 初始化元数据容器（Properties是Java自带的键值对存储类，适合存储配置）
+
         metadata = new Properties();
-        // 初始化表数据容器（HashMap存储表名到数据的映射，ArrayList存储行数据）
+
         storage = new HashMap<>();
 
-        loadMetadata();  // 从metadata.properties加载表结构
-        loadStorage();   // 从data目录加载表数据（依赖元数据，必须在后面执行）
+        loadMetadata();
+        loadStorage();
     }
 
     /**
@@ -52,12 +45,10 @@ public class SimpleDB {
      */
     private void loadMetadata() {
         File metaFile = new File(METADATA_FILE);
-        // 仅当文件存在时才加载（避免首次运行报错）
         if (metaFile.exists()) {
             try (InputStream input = new FileInputStream(metaFile)) {
-                metadata.load(input);  // 读取文件内容到metadata（键值对格式）
+                metadata.load(input);
             } catch (IOException e) {
-                // 捕获文件读取异常（如文件损坏），打印错误信息
                 e.printStackTrace();
             }
         }
@@ -69,7 +60,6 @@ public class SimpleDB {
      */
     private void saveMetadata() {
         try (OutputStream output = new FileOutputStream(METADATA_FILE)) {
-            // store方法：将Properties中的键值对写入文件，第二个参数为注释（null表示无注释）
             metadata.store(output, null);
         } catch (IOException e) {
             e.printStackTrace();
@@ -83,7 +73,6 @@ public class SimpleDB {
      */
     private void loadStorage() {
         File dataDir = new File(DATA_DIR);
-        // 若data目录不存在，自动创建（首次运行时需要）
         if (!dataDir.exists()) {
             dataDir.mkdir();
         }
@@ -233,21 +222,21 @@ public class SimpleDB {
             try {
                 // 根据命令前缀匹配对应的处理方法
                 if (sql.startsWith("CREATE TABLE")) {
-                    createTable(sql);    // 创建表
+                    createTable(sql);
                 } else if (sql.startsWith("INSERT INTO")) {
-                    insertData(sql);     // 插入数据
+                    insertData(sql);
                 } else if (sql.startsWith("ALTER TABLE")) {
-                    alterTable(sql);     // 修改表结构（添加列）
+                    alterTable(sql);
                 } else if (sql.startsWith("DELETE FROM")) {
-                    deleteData(sql);     // 删除数据
+                    deleteData(sql);
                 } else if (sql.startsWith("UPDATE")) {
-                    updateData(sql);     // 更新数据
+                    updateData(sql);
                 } else if (sql.startsWith("DROP TABLE")) {
-                    dropTable(sql);      // 删除表
+                    dropTable(sql);
                 } else if (sql.startsWith("SELECT")) {
-                    handleSelectQuery(sql);  // 处理SELECT查询
+                    handleSelectQuery(sql);
                 } else if (sql.equalsIgnoreCase("SHOW TABLES")) {
-                    showAllTables();     // 显示所有表名（新增功能）
+                    showAllTables();
                 } else {
                     // 不支持的命令，提示用户
                     System.out.println("Unsupported command: " + sql);
@@ -303,7 +292,6 @@ public class SimpleDB {
      * 7. SELECT 属性名列表 FROM 关系名列表 WHERE 条件表达式
      */
     private void handleSelectQuery(String sql) {
-        // 移除可能的分号
         if (sql.endsWith(";")) {
             sql = sql.substring(0, sql.length() - 1);
         }
@@ -321,7 +309,7 @@ public class SimpleDB {
             String tables = matcher1.group(2).trim();         // 表列表
             String conditions = matcher1.group(3);            // 条件（可能为null）
 
-            // 解析表名列表
+            // 解析表名列表  （如" student , score "→["student","score"]）
             String[] tableNames = tables.split(",");
             for (int i = 0; i < tableNames.length; i++) {
                 tableNames[i] = tableNames[i].trim();
@@ -355,26 +343,30 @@ public class SimpleDB {
      * @param conditions 条件表达式 (可能为null)
      */
     private void handleSingleTableQuery(String tableName, String attributes, String conditions) {
+        // 从内存缓存中获取当前表的所有数据（每行是Map<列名,值>）
         List<Map<String, Object>> tableData = storage.get(tableName);
+        // 从元数据中获取表的列定义（格式："id,INT,name,STRING"→分割为数组）
         String[] columnDefs = metadata.getProperty(tableName).split(",");
 
-        // 获取所有列名
+        // 提取所有列名（列定义数组是[列名1,类型1,列名2,类型2...]，步长2取列名）
         List<String> allColumns = new ArrayList<>();
         for (int i = 0; i < columnDefs.length; i += 2) {
             allColumns.add(columnDefs[i]);
         }
 
-        // 确定要投影的列
+        // 确定要投影的列（即最终要显示的列）
         List<String> projectionColumns;
         if (attributes.equals("*")) {
+            // 如果是*，表示投影所有列
             projectionColumns = allColumns;
         } else {
+            // 如果是指定列（如"id,name"），分割后处理
             projectionColumns = Arrays.asList(attributes.split(","));
-            // 去除空格
+            // 去除每个列名的空格（如" id , name "→["id","name"]）
             for (int i = 0; i < projectionColumns.size(); i++) {
                 projectionColumns.set(i, projectionColumns.get(i).trim());
             }
-            // 语义检查：投影的列是否存在
+            // 语义检查：确保投影的列都存在于表中（避免查询不存在的列）
             for (String col : projectionColumns) {
                 if (!allColumns.contains(col)) {
                     throw new IllegalArgumentException("Column not exists: " + col);
@@ -382,17 +374,17 @@ public class SimpleDB {
             }
         }
 
-        // 处理选择条件
+        // 处理选择条件（筛选符合条件的行）
         List<Map<String, Object>> resultData = new ArrayList<>();
         if (conditions == null) {
-            // 无条件，选择所有行
+            // 无WHERE条件→选择所有行
             resultData.addAll(tableData);
         } else {
-            // 有条件，筛选满足条件的行
+            // 有WHERE条件→调用filterRows筛选满足条件的行
             resultData = filterRows(tableData, conditions, tableName);
         }
 
-        // 执行投影操作
+        // 执行投影并显示结果（只显示projectionColumns指定的列）
         displayQueryResult(resultData, projectionColumns, tableName);
     }
 
@@ -593,10 +585,10 @@ public class SimpleDB {
                 Pattern condPattern = Pattern.compile("([\\w.]+)\\s*(=|<|>)\\s*([\\w.']+)");
                 Matcher condMatcher = condPattern.matcher(condition);
 
-                if (condMatcher.find()) {
-                    String leftAttr = condMatcher.group(1);
-                    String operator = condMatcher.group(2);
-                    String rightValue = condMatcher.group(3).trim();
+                if (condMatcher.find()) {  // 若条件格式匹配成功
+                    String leftAttr = condMatcher.group(1);  // 左侧属性（如"student.id"）
+                    String operator = condMatcher.group(2);  // 运算符（如"="）
+                    String rightValue = condMatcher.group(3).trim();  // 右侧值（如"score.stu_id"，去除空格）
 
                     // 获取左值
                     Object leftValue = row.get(leftAttr);
@@ -664,30 +656,22 @@ public class SimpleDB {
             int leftInt = (Integer) leftValue;
             int rightInt = (Integer) rightValue;
 
-            switch (operator) {
-                case "=":
-                    return leftInt == rightInt;
-                case "<":
-                    return leftInt < rightInt;
-                case ">":
-                    return leftInt > rightInt;
-                default:
-                    throw new IllegalArgumentException("Unsupported operator: " + operator);
-            }
+            return switch (operator) {
+                case "=" -> leftInt == rightInt;
+                case "<" -> leftInt < rightInt;
+                case ">" -> leftInt > rightInt;
+                default -> throw new IllegalArgumentException("Unsupported operator: " + operator);
+            };
         } else {
             String leftStr = leftValue.toString();
             String rightStr = rightValue.toString();
 
-            switch (operator) {
-                case "=":
-                    return leftStr.equals(rightStr);
-                case "<":
-                    return leftStr.compareTo(rightStr) < 0;
-                case ">":
-                    return leftStr.compareTo(rightStr) > 0;
-                default:
-                    throw new IllegalArgumentException("Unsupported operator: " + operator);
-            }
+            return switch (operator) {
+                case "=" -> leftStr.equals(rightStr);
+                case "<" -> leftStr.compareTo(rightStr) < 0;
+                case ">" -> leftStr.compareTo(rightStr) > 0;
+                default -> throw new IllegalArgumentException("Unsupported operator: " + operator);
+            };
         }
     }
 
@@ -728,7 +712,6 @@ public class SimpleDB {
      * 【修复点2】修复元数据末尾多逗号问题，避免解析时数组长度异常
      */
     private void createTable(String sql) {
-        // 正则表达式：匹配表名和列定义（忽略大小写）
         // 分组说明：group1=表名，group2=列定义字符串（如"id INT, name STRING"）
         Pattern pattern = Pattern.compile(
                 "CREATE TABLE (\\w+) \\((.+?)\\)",
@@ -750,8 +733,6 @@ public class SimpleDB {
             // 构建元数据字符串（格式："列名1,类型1,列名2,类型2"）
             StringBuilder metaBuilder = new StringBuilder();
 
-            // 【关键修改】用普通for循环遍历，控制末尾不添加逗号
-            // 原增强for循环会在最后一列后也加逗号，导致元数据格式错误（如"id,INT,"）
             for (int i = 0; i < columns.length; i++) {
                 String col = columns[i].trim();  // 去除列定义的前后空格（如" name STRING"→"name STRING"）
                 // 按空格分割列名和类型（支持多个空格，如"id   INT"→["id", "INT"]）
@@ -762,7 +743,6 @@ public class SimpleDB {
                     throw new IllegalArgumentException("Invalid column definition: " + col);
                 }
 
-                // 拼接当前列的"列名,类型"（如"id,INT"）
                 metaBuilder.append(parts[0]).append(",").append(parts[1]);
                 // 仅在非最后一列后添加逗号（避免末尾多逗号）
                 if (i != columns.length - 1) {
@@ -865,7 +845,7 @@ public class SimpleDB {
             metadata.setProperty(tableName, newMeta);
             saveMetadata();  // 保存更新后的表结构
 
-            // 为现有数据添加新列的默认值（避免数据缺失）
+            // 为现有数据添加新列的默认值
             List<Map<String, Object>> tableData = storage.get(tableName);
             for (Map<String, Object> row : tableData) {
                 row.put(colName, "DEFAULT");  // 默认值为"DEFAULT"
@@ -1052,30 +1032,20 @@ public class SimpleDB {
                     if (rowVal instanceof Integer) {
                         int rowInt = (Integer) rowVal;
                         int condInt = Integer.parseInt(condVal);
-                        switch (operator) {
-                            case "=":
-                                match = (rowInt == condInt);
-                                break;
-                            case "<":
-                                match = (rowInt < condInt);
-                                break;
-                            case ">":
-                                match = (rowInt > condInt);
-                                break;
-                        }
+                        match = switch (operator) {
+                            case "=" -> (rowInt == condInt);
+                            case "<" -> (rowInt < condInt);
+                            case ">" -> (rowInt > condInt);
+                            default -> false;
+                        };
                     } else {
                         String rowStr = (String) rowVal;
-                        switch (operator) {
-                            case "=":
-                                match = rowStr.equals(condVal);
-                                break;
-                            case "<":
-                                match = rowStr.compareTo(condVal) < 0;
-                                break;
-                            case ">":
-                                match = rowStr.compareTo(condVal) > 0;
-                                break;
-                        }
+                        match = switch (operator) {
+                            case "=" -> rowStr.equals(condVal);
+                            case "<" -> rowStr.compareTo(condVal) < 0;
+                            case ">" -> rowStr.compareTo(condVal) > 0;
+                            default -> false;
+                        };
                     }
 
                     // 匹配条件→更新该列的值
