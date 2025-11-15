@@ -1,18 +1,15 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <title>测试页面</title>
-    <style>
-        img {
-            max-width: 300px;
-            max-height: 300px;
-        }
-    </style>
-</head>
 <body>
-<h1>我的测试页面</h1>
-<p>这是一张图片：</p>
-<img src="eat.jpg" alt="示例图片">
+<h1>GET</h1>
+<p>This page is loaded via a GET request</p>
+
+<h1>POST Request Test</h1>
+<form method="POST" action="/submit">
+    <input type="text" name="username" placeholder="Username"><br>
+    <input type="password" name="password" placeholder="Password"><br>
+    <button type="submit">Submit POST Data</button>
+</form>
+
+<h1>HEAD Request Test</h1>
+<p>You can test via command line: curl -I http://localhost:8080</p>
 </body>
 </html>
