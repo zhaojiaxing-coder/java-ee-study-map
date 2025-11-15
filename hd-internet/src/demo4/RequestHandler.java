@@ -31,7 +31,7 @@ public class RequestHandler implements Runnable {
             if (requestLine == null) return;
             System.out.println("=== HTTP请求信息 ===");
             System.out.println("请求行：" + requestLine);
-            
+
             String[] parts = requestLine.split(" ");
             if (parts.length < 3) {
                 sendError(out, 400, "错误请求");
@@ -100,14 +100,14 @@ public class RequestHandler implements Runnable {
 
         File file = new File(webRoot, url);
         System.out.println("文件路径：" + file.getAbsolutePath());
-        
+
         // 检查文件是否存在且是文件（不是目录）
         if (!file.exists() || !file.isFile()) {
             System.out.println("文件不存在或不是文件");
             sendError(out, 404, "文件未找到");
             return;
         }
-        
+
         System.out.println("文件存在，大小：" + file.length() + " 字节");
 
         // 构建响应头

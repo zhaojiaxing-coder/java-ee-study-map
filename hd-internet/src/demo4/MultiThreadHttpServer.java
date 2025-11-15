@@ -30,7 +30,7 @@ public class MultiThreadHttpServer {
                 System.out.println("客户端地址：" + clientSocket.getInetAddress().getHostAddress() + ":" + clientSocket.getPort());
                 System.out.println("服务器地址：" + clientSocket.getLocalAddress().getHostAddress() + ":" + clientSocket.getLocalPort());
                 System.out.println("连接建立时间：" + new java.util.Date());
-                
+
                 // 显示TCP连接信息
                 System.out.println("TCP连接信息：");
                 System.out.println("  - 本地接收窗口大小：" + clientSocket.getReceiveBufferSize() + " 字节");

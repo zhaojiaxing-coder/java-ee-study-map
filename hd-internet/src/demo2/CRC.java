@@ -7,9 +7,10 @@ package demo2;
 public class CRC {
     /**
      * CRC校验核心方法
-     * @param data 原始二进制数据（如字符转换的8位二进制）
+     *
+     * @param data      原始二进制数据（如字符转换的8位二进制）
      * @param generator 生成多项式（此处固定为"1011"）
-     * @param crcCode 若为null：生成校验码；若不为null：校验该码是否正确
+     * @param crcCode   若为null：生成校验码；若不为null：校验该码是否正确
      * @return 生成模式返回校验码；校验模式返回空（通过）或非空余数（失败）
      */
     public static String crcCheck(String data, String generator, String crcCode) {
