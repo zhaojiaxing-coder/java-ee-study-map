@@ -1,4 +1,5 @@
 import java.util.LinkedList;
+import java.util.PriorityQueue;
 import java.util.Queue;
 
 /**
@@ -260,6 +261,38 @@ public class LinkedNode {
         }
 
         return checkTreeOrder(postorder, left, i - 1) && checkTreeOrder(postorder, i, right - 1);
+    }
+
+    public void reorderList(ListNode head) {
+        ListNode fast = head;
+        ListNode slow = head;
+        while (fast != null && fast.next != null){
+            fast = fast.next.next;
+            slow = slow.next;
+        }
+
+        // 翻转后半部分
+        ListNode cur = slow.next;
+        ListNode pre = null;
+        while (cur != null){
+            ListNode temp = cur.next;
+            cur.next = pre;
+            pre = cur;
+            cur = temp;
+        }
+
+        ListNode l1 = head;
+        slow.next = null;
+        ListNode l2 = pre;
+        while (l2 != null){
+            ListNode temp1 = l1.next;
+            ListNode temp2 = l2.next;
+            l1.next = l2;
+            l2.next = temp1;
+            l1 = temp1;
+            l2 = temp2;
+        }
+
     }
 
 

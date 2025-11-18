@@ -766,5 +766,24 @@ public class Tree {
         return q;
     }
 
+    public List<Integer> inorderTraversalII(TreeNode root) {
+        List<Integer> ret = new LinkedList<>();
+        if(root == null){
+            return ret;
+        }
+        Stack<TreeNode> stack = new Stack<>();
+        TreeNode cur = root;
+        while(!stack.isEmpty() || cur != null){
+            while(cur != null){
+                stack.push(cur);
+                cur = cur.left;
+            }
+            TreeNode node = stack.pop();
+            ret.add(node.val);
+            cur = node.right;
+        }
+        return ret;
+    }
+
 }
 
