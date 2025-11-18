@@ -1,8 +1,6 @@
 package bitInterview;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
 /**
  * @author ZJX
@@ -65,6 +63,67 @@ public class Day37 {
         return dp[target];
     }
 
+    public int lengthOfLongestSubstring(String s) {
+        HashMap<Character, Integer> map = new HashMap<>();
+        int left = 0;
+        int ret = 0;
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (map.containsKey(ch)) {
+                left = Math.max(left, map.get(ch) + 1);
+            }
+            map.put(ch, i);
+            ret = Math.max(ret, i - left + 1);
+        }
+        return ret;
+    }
 
+    public int myAtoi(String s) {
+        int n = s.length();
+        int i = 0;
+        // 跳过空格
+        while (i < n && s.charAt(i) == ' ') {
+            i++;
+        }
+        int sign = 1;
+        if (i < n && s.charAt(i) == '+') {
+            i++;
+        } else if (i < n && s.charAt(i) == '-') {
+            sign = -1;
+            i++;
+        }
+        int ret = 0;
+        while (i < n && Character.isDigit(s.charAt(i))) {
+            int digit = s.charAt(i) - '0';
+            if (ret > (Integer.MAX_VALUE - digit) / 10) {
+                return sign == 1 ? Integer.MAX_VALUE : Integer.MIN_VALUE;
+            } else {
+                ret = ret * 10 + digit;
+            }
+            i++;
+        }
+        return ret * sign;
+    }
+
+    public int longestValidParentheses(String s) {
+        int n = s.length();
+        int maxLen = 0;
+        Stack<Integer> stack = new Stack<>();
+        stack.push(-1);
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch == '(') {
+                stack.push(i);
+            } else {
+                stack.pop();
+                if (stack.isEmpty()) {
+                    stack.push(i);
+                } else {
+                    maxLen = Math.max(maxLen, i - stack.peek());
+                }
+            }
+        }
+        return maxLen;
+    }
 }
 

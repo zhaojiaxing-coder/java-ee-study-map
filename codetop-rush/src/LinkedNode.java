@@ -292,7 +292,6 @@ public class LinkedNode {
             l1 = temp1;
             l2 = temp2;
         }
-
     }
 
 
