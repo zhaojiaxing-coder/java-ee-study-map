@@ -1,14 +1,10 @@
-import java.util.LinkedList;
-import java.util.PriorityQueue;
-import java.util.Queue;
-
 /**
  * @author ZJX
  * @version 1.0
  * @descption 链表
  * @since 2025/10/12 20:23
  */
-public class LinkedNode {
+public class Linked {
 
     static class ListNode {
         int val;
@@ -52,7 +48,7 @@ public class LinkedNode {
         return pre;
     }
 
-    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+    public ListNode mergeTwoListsI(ListNode list1, ListNode list2) {
         ListNode dummy = new ListNode(-1); // 虚拟头节点
         ListNode cur = dummy;
         while (list1 != null && list2 != null) {
@@ -266,7 +262,7 @@ public class LinkedNode {
     public void reorderList(ListNode head) {
         ListNode fast = head;
         ListNode slow = head;
-        while (fast != null && fast.next != null){
+        while (fast != null && fast.next != null) {
             fast = fast.next.next;
             slow = slow.next;
         }
@@ -274,7 +270,7 @@ public class LinkedNode {
         // 翻转后半部分
         ListNode cur = slow.next;
         ListNode pre = null;
-        while (cur != null){
+        while (cur != null) {
             ListNode temp = cur.next;
             cur.next = pre;
             pre = cur;
@@ -284,7 +280,7 @@ public class LinkedNode {
         ListNode l1 = head;
         slow.next = null;
         ListNode l2 = pre;
-        while (l2 != null){
+        while (l2 != null) {
             ListNode temp1 = l1.next;
             ListNode temp2 = l2.next;
             l1.next = l2;
@@ -294,8 +290,44 @@ public class LinkedNode {
         }
     }
 
+    //  两数相加
+    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+        ListNode dummy = new ListNode(-1);
+        ListNode pre = dummy;
+        int carry = 0;
+        while (l1 != null || l2 != null || carry != 0) {
+            int x1 = l1 == null ? 0 : l1.val;
+            int x2 = l2 == null ? 0 : l2.val;
+            int sum = x1 + x2 + carry;
+            carry = sum / 10;
+            int val = sum % 10;
+            pre.next = new ListNode(val);
+            pre = pre.next;
+            if (l1 != null) {
+                l1 = l1.next;
+            }
+            if (l2 != null) {
+                l2 = l2.next;
+            }
+        }
+        return dummy.next;
+    }
 
-
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        if (list1 == null) {
+            return list2;
+        }
+        if (list2 == null) {
+            return list1;
+        }
+        if (list1.val <= list2.val) {
+            list1.next = mergeTwoLists(list1.next, list2);
+            return list1;
+        } else {
+            list2.next = mergeTwoLists(list1, list2.next);
+            return list2;
+        }
+    }
 
 }
 
