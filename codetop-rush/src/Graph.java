@@ -1,12 +1,10 @@
-package day23;
-
 import java.util.LinkedList;
 import java.util.Queue;
 
 /**
  * @author ZJX
  * @version 1.0
- * @descption 图相关必会题
+ * @descption 图论相关必会题
  * @since 2025/11/1 12:21
  */
 public class Graph {
@@ -163,6 +161,48 @@ public class Graph {
             }
         }
         return area;
+    }
+
+    /* ----------------------------------------- * --------------------------------------------------*/
+    public int shortestPathBinaryMatrix(int[][] grid) {
+        int n = grid.length;
+        if (grid[0][0] == 1 || grid[n - 1][n - 1] == 1) {
+            return -1;
+        }
+        if (n == 1) {
+            return 1;
+        }
+        Queue<int[]> queue = new LinkedList<>();
+        boolean[][] vis = new boolean[n][n];
+        queue.offer(new int[]{0, 0, 1});
+        vis[0][0] = true;
+        int[][] dirs = {
+                {-1, 0},   // 上
+                {1, 0},    // 下
+                {0, -1},   // 左
+                {0, 1},    // 右
+                {-1, -1},  // 左上
+                {-1, 1},   // 右上
+                {1, -1},   // 左下
+                {1, 1}     // 右下
+        };
+        while (!queue.isEmpty()) {
+            int[] poll = queue.poll();
+            int x = poll[0], y = poll[1], len = poll[2];
+            if (x == n - 1 && y == n - 1) {
+                return len;
+            }
+
+            for (int[] dir : dirs) {
+                int nx = x + dir[0];
+                int ny = y + dir[1];
+                if (nx >= 0 && nx < n && ny >= 0 && ny < n && grid[nx][ny] == 0 && !vis[nx][ny]) {
+                    vis[nx][ny] = true;
+                    queue.offer(new int[]{nx, ny, len + 1});
+                }
+            }
+        }
+        return -1;
     }
 }
 

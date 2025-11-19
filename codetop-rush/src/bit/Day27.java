@@ -128,5 +128,40 @@ public class Day27 {
         out.println(-1);
         out.close();
     }
+
+    public int threeSumClosest(int[] nums, int target) {
+        int n = nums.length;
+        // 边界处理：数组长度等于3，直接返回三数之和
+        if (n == 3) {
+            return nums[0] + nums[1] + nums[2];
+        }
+        Arrays.sort(nums);
+        int ret = nums[0] + nums[1] + nums[2];
+        int diff = Math.abs(ret - target);
+        for (int i = 0; i < n - 2; i++) {
+            if (i > 0 && nums[i] == nums[i - 1]) {
+                continue;
+            }
+            int l = i + 1;
+            int r = n - 1;
+            while (r > l) {
+                int curSum = nums[i] + nums[l] + nums[r];
+                int curDiff = Math.abs(curSum - target);
+                if (diff > curDiff) {
+                    diff = curDiff;
+                    ret = curSum;
+                }
+                if (curDiff == 0) {
+                    return curSum;
+                }
+                if (curSum < target) {
+                    l++;
+                } else {
+                    r--;
+                }
+            }
+        }
+        return ret;
+    }
 }
 
