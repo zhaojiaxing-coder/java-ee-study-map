@@ -259,7 +259,7 @@ public class Linked {
         return checkTreeOrder(postorder, left, i - 1) && checkTreeOrder(postorder, i, right - 1);
     }
 
-    public void reorderList(ListNode head) {
+    public void reorderListI(ListNode head) {
         ListNode fast = head;
         ListNode slow = head;
         while (fast != null && fast.next != null) {
@@ -326,6 +326,34 @@ public class Linked {
         } else {
             list2.next = mergeTwoLists(list1, list2.next);
             return list2;
+        }
+    }
+
+    public void reorderList(ListNode head) {
+        ListNode fast = head;
+        ListNode slow = head;
+        while (fast != null && fast.next != null) {
+            fast = fast.next.next;
+            slow = slow.next;
+        }
+        ListNode cur = slow.next;
+        ListNode pre = null;
+        while (cur != null) {
+            ListNode temp = cur.next;
+            cur.next = pre;
+            pre = cur;
+            cur = temp;
+        }
+        slow.next = null; // 断开
+        ListNode l1 = head;
+        ListNode l2 = pre;
+        while (l2 != null) {
+            ListNode temp1 = l1.next;
+            ListNode temp2 = l2.next;
+            l1.next = l2;
+            l2.next = temp1;
+            l1 = temp1;
+            l2 = temp2;
         }
     }
 
