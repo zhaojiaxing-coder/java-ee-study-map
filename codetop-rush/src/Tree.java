@@ -768,13 +768,13 @@ public class Tree {
 
     public List<Integer> inorderTraversalII(TreeNode root) {
         List<Integer> ret = new LinkedList<>();
-        if(root == null){
+        if (root == null) {
             return ret;
         }
         Stack<TreeNode> stack = new Stack<>();
         TreeNode cur = root;
-        while(!stack.isEmpty() || cur != null){
-            while(cur != null){
+        while (!stack.isEmpty() || cur != null) {
+            while (cur != null) {
                 stack.push(cur);
                 cur = cur.left;
             }
@@ -795,6 +795,30 @@ public class Tree {
         // Decodes your encoded data to tree.
         public TreeNode deserialize(String data) {
 
+        }
+
+        private static int sum = Integer.MIN_VALUE;
+
+        /**
+         * 二叉树的最大路径和
+         *
+         * @param root TreeNode类
+         * @return int整型
+         */
+        public int maxPathSum(TreeNode root) {
+            maxGet(root);
+            return sum;
+        }
+
+        private int maxGet(TreeNode root) {
+            if (root == null) {
+                return 0;
+            }
+            int left = Math.max(maxGet(root.left), 0);
+            int right = Math.max(maxGet(root.right), 0);
+            int cur = root.val + left + right;
+            sum = Math.max(cur, sum);
+            return root.val + Math.max(left, right);
         }
     }
 
