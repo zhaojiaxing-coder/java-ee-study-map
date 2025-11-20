@@ -5,22 +5,6 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
-/**
- * 图书实体类
- * <p>
- * 对应数据库表：book
- * <p>
- * 字段说明：
- * - id: 主键，自增
- * - title: 图书标题
- * - author: 作者
- * - isbn: ISBN编号
- * - categoryId: 所属分类ID
- * - stock: 库存数量
- * - description: 图书简介
- * - createTime: 创建时间，自动填充
- * - updateTime: 更新时间，自动填充
- */
 @Data
 @TableName("book")
 public class Book {
