@@ -8,6 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
  * 图书管理系统主应用启动类
+ * test 123456
  * - API文档：http://localhost:9090/doc.html
  * -  前端  : http://127.0.0.1:9090/frontend/index.html
  */
