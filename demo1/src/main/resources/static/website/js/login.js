@@ -1,5 +1,5 @@
 // 等待页面DOM完全加载完成后执行
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // 获取登录表单元素
     const loginForm = document.getElementById('loginForm');
     // 获取用户名输入框
@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const passwordError = passwordInput.nextElementSibling;
 
     // 监听表单提交事件
-    loginForm.addEventListener('submit', function(e) {
+    loginForm.addEventListener('submit', function (e) {
         // 阻止表单默认提交行为（避免页面刷新）
         e.preventDefault();
 
@@ -44,6 +44,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // 3. 所有验证通过：模拟登录成功
         if (isUsernameValid && isPasswordValid) {
             alert(`登录成功！欢迎您，${username}！`);
+            window.location.href = "index.html";
         }
     });
 });
