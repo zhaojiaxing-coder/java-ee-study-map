@@ -80,7 +80,7 @@ public class Day29 {
     }
 
     /**
-     * 最长严格上升子序列
+     * 最长严格上升子序列  -  动态规划
      *
      * @param nums int整型一维数组 给定的数组
      * @return int整型
@@ -99,6 +99,34 @@ public class Day29 {
             maxLen = Math.max(maxLen, dp[i]);
         }
         return maxLen;
+    }
+
+    /**
+     * 最长严格上升子序列   - 贪心+二分解法
+     *
+     * @param nums int整型一维数组 给定的数组
+     * @return int整型
+     */
+    public int lengthOfLIS(int[] nums) {
+        int n = nums.length;
+        int[] tail = new int[n];
+        int len = 0;
+        for (int num : nums) {
+            int left = 0, right = len;
+            while (right > left) {
+                int mid = left + (right - left) / 2;
+                if (tail[mid] >= num) {
+                    right = mid;
+                } else {
+                    left = mid + 1;
+                }
+            }
+            tail[left] = num; // 优化末尾长度数组的值
+            if (left == len) {
+                len++;
+            }
+        }
+        return len;
     }
 }
 
