@@ -1,5 +1,7 @@
 package bit;
 
+import java.io.*;
+
 /**
  * @author ZJX
  * @version 1.0
@@ -7,5 +9,169 @@ package bit;
  * @since 2025/11/21 14:37
  */
 public class Day30 {
+//    public static void main(String[] args) throws IOException {
+//        StreamTokenizer in = new StreamTokenizer(new BufferedReader(new InputStreamReader(System.in)));
+//        PrintWriter out = new PrintWriter(System.out);
+//        in.nextToken();
+//        int T = (int) in.nval;
+//        while (T-- > 0) {
+//            in.nextToken();
+//            long a = (long) in.nval;
+//            in.nextToken();
+//            long b = (long) in.nval;
+//            if (a == 1) {
+//                out.println(isPrime(b) ? "YES" : "NO");
+//            } else if (b == 1) {
+//                out.println(isPrime(a) ? "YES" : "NO");
+//            } else {
+//                out.println("NO");
+//            }
+//        }
+//        out.close();
+//    }
+
+    private static boolean isPrime(long n) {
+        if (n <= 1) {
+            return false;
+        }
+        if (n == 2) {
+            return true;
+        }
+        if (n % 2 == 0) {
+            return false;
+        }
+        long sqrt = (long) Math.sqrt(n);
+        for (int i = 3; i <= sqrt; i += 2) {
+            if (n % i == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+//    public static void main(String[] args) throws IOException {
+//        StreamTokenizer in = new StreamTokenizer(new BufferedReader(new InputStreamReader(System.in)));
+//        PrintWriter out = new PrintWriter(System.out);
+//        in.nextToken();
+//        int n = (int) in.nval;
+//        in.nextToken();
+//        int k = (int) in.nval;
+//        int[] nums = new int[n];
+//        for (int i = 0; i < n; i++) {
+//            in.nextToken();
+//            nums[i] = (int) in.nval;
+//        }
+//        Arrays.sort(nums);
+//        if (nums[n - 1] - nums[0] <= k) {
+//            out.println(n);
+//            out.close();
+//            return;
+//        }
+//        int maxCount = 0;
+//        // 二分找到第一个大于等于target的索引下标
+//        for (int i = 0; i < n; i++) {
+//            int target = nums[i] + k;
+//            int left = 0, right = n;
+//            while (right > left) {
+//                int mid = left + (right - left) / 2;
+//                if (nums[mid] > target) {
+//                    right = mid;
+//                } else {
+//                    left = mid + 1;
+//                }
+//            }
+//            maxCount = Math.max(maxCount, left - i);
+//        }
+//        out.println(maxCount);
+//        out.close();
+//    }
+
+    /**
+     * 最长严格上升子序列
+     *
+     * @param nums int整型一维数组 给定的数组
+     * @return int整型
+     */
+    public int LIS(int[] nums) {
+        int n = nums.length;
+        int[] tail = new int[n];
+        int maxLen = 0;
+        for (int num : nums) {
+            int left = 0, right = maxLen;
+            while (right > left) {
+                int mid = left + (right - left) / 2;
+                if (tail[mid] >= num) {
+                    right = mid;
+                } else {
+                    left = mid + 1;
+                }
+            }
+            tail[left] = num;
+            if (left == maxLen) {
+                maxLen++;
+            }
+        }
+        return maxLen;
+    }
+
+    public int findNumberOfLIS(int[] nums) {
+        int n = nums.length;
+        int[] dpLen = new int[n];
+        int[] dpCot = new int[n];
+        for (int i = 0; i < n; i++) {
+            dpLen[i] = 1;
+            dpCot[i] = 1;
+        }
+        int max = 1;
+        for (int i = 1; i < n; i++) {
+            for (int j = 0; j < i; j++) {
+                if (nums[j] < nums[i]) {
+                    if (dpLen[j] + 1 > dpLen[i]) {
+                        dpLen[i] = dpLen[j] + 1;
+                        dpCot[i] = dpCot[j];
+                    } else if ((dpLen[j] + 1) == dpLen[i]) {
+                        dpCot[i] += dpCot[j];
+                    }
+                }
+            }
+            if (dpLen[i] > max) {
+                max = dpLen[i];
+            }
+        }
+        int ret = 0;
+        for (int i = 0; i < n; i++) {
+            if (max == dpLen[i]) {
+                ret += dpCot[i];
+            }
+        }
+        return ret;
+    }
+
+    public static void main(String[] args) throws IOException {
+        StreamTokenizer in = new StreamTokenizer(new BufferedReader(new InputStreamReader(System.in)));
+        PrintWriter out = new PrintWriter(System.out);
+        in.nextToken();
+        int m = (int) in.nval;
+        in.nextToken();
+        int n = (int) in.nval;
+        // 1. 状态定义：dp[i][j] = text1前i个 和 text2前j个 的LCS长度
+        int[][] dp = new int[m + 1][n + 1];
+        in.nextToken();
+        char[] arr1 = in.sval.toCharArray();
+        in.nextToken();
+        char[] arr2 = in.sval.toCharArray();
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                if (arr1[i - 1] == arr2[j - 1]) {
+                    dp[i][j] = dp[i - 1][j - 1] + 1;
+                } else {
+                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+                }
+            }
+        }
+        out.println(dp[m][n]);
+        out.close();
+    }
+
 }
 

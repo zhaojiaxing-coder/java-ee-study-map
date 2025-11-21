@@ -36,48 +36,48 @@ public class Day29 {
 //        out.close();
 //    }
 
-    public static void main(String[] args) throws IOException {
-        StreamTokenizer in = new StreamTokenizer(new BufferedReader(new InputStreamReader(System.in)));
-        PrintWriter out = new PrintWriter(System.out);
-        in.nextToken();
-        int n = (int) in.nval;
-        int[] nums = new int[n];
-        for (int i = 0; i < n; i++) {
-            in.nextToken();
-            nums[i] = (int) in.nval;
-        }
-        if (n == 1) {
-            out.println(1);
-            out.close();
-            return;
-        }
-        int i = 1;
-        int count = 1;
-        while (i < n) {
-            while (i < n && nums[i] == nums[i - 1]) {
-                i++;
-            }
-            if (i >= n) {
-                break;
-            }
-            if (nums[i] >= nums[i - 1]) {
-                // 递增区间
-                while (i < n && nums[i] >= nums[i - 1]) {
-                    i++;
-                }
-            } else {
-                while (i < n && nums[i] <= nums[i - 1]) {
-                    i++;
-                }
-            }
-//            只有还有剩余元素，才需要新增子串
-            if (i < n) {
-                count++;
-            }
-        }
-        out.println(count);
-        out.close();
-    }
+//    public static void main(String[] args) throws IOException {
+//        StreamTokenizer in = new StreamTokenizer(new BufferedReader(new InputStreamReader(System.in)));
+//        PrintWriter out = new PrintWriter(System.out);
+//        in.nextToken();
+//        int n = (int) in.nval;
+//        int[] nums = new int[n];
+//        for (int i = 0; i < n; i++) {
+//            in.nextToken();
+//            nums[i] = (int) in.nval;
+//        }
+//        if (n == 1) {
+//            out.println(1);
+//            out.close();
+//            return;
+//        }
+//        int i = 1;
+//        int count = 1;
+//        while (i < n) {
+//            while (i < n && nums[i] == nums[i - 1]) {
+//                i++;
+//            }
+//            if (i >= n) {
+//                break;
+//            }
+//            if (nums[i] >= nums[i - 1]) {
+//                // 递增区间
+//                while (i < n && nums[i] >= nums[i - 1]) {
+//                    i++;
+//                }
+//            } else {
+//                while (i < n && nums[i] <= nums[i - 1]) {
+//                    i++;
+//                }
+//            }
+////            只有还有剩余元素，才需要新增子串
+//            if (i < n) {
+//                count++;
+//            }
+//        }
+//        out.println(count);
+//        out.close();
+//    }
 
     /**
      * 最长严格上升子序列  -  动态规划
