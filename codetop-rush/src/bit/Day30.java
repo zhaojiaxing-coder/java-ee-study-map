@@ -1,6 +1,7 @@
 package bit;
 
 import java.io.*;
+import java.util.HashMap;
 
 /**
  * @author ZJX
@@ -171,6 +172,72 @@ public class Day30 {
         }
         out.println(dp[m][n]);
         out.close();
+    }
+
+    class LRUCache {
+        class Node {
+            int key, value;
+            Node prev, next;
+
+            public Node(int k, int v) {
+                key = k;
+                value = v;
+            }
+        }
+
+        private HashMap<Integer, Node> map;
+        private Node tail;
+        private Node head;
+        private int capacity;
+
+        public LRUCache(int capacity) {
+            this.capacity = capacity;
+            map = new HashMap<>();
+            tail = new Node(-1, -1);
+            head = new Node(-1, -1);
+            head.next = tail;
+            tail.prev = head;
+        }
+
+        public int get(int key) {
+            if (!map.containsKey(key)) {
+                return -1;
+            }
+            Node node = map.get(key);
+            remove(node);
+            insertHead(node);
+            return node.value;
+        }
+
+        public void put(int key, int value) {
+            if (map.containsKey(key)) {
+                Node node = map.get(key);
+                node.value = value;
+                remove(node);
+                insertHead(node);
+                return;
+            }
+            if (map.size() == capacity) {
+                Node lru = tail.prev;
+                remove(lru);
+                map.remove(lru.key);
+            }
+            Node node = new Node(key, value);
+            insertHead(node);
+            map.put(key, node);
+        }
+
+        private void remove(Node node) {
+            node.prev.next = node.next;
+            node.next.prev = node.prev;
+        }
+
+        private void insertHead(Node node) {
+            node.next = head.next;
+            head.next.prev = node;
+            head.next = node;
+            node.prev = head;
+        }
     }
 
 }
