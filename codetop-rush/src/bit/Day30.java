@@ -240,5 +240,44 @@ public class Day30 {
         }
     }
 
+
+    public int maxSubArray(int[] nums) {
+        int max = nums[0];
+        int cur = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            cur = Math.max(cur + nums[i], nums[i]);
+            max = Math.max(max, cur);
+        }
+        return max;
+    }
+
+    public int bestTiming(int[] prices) {
+        if (prices.length == 0) {
+            return 0;
+        }
+        int min = prices[0];
+        int max = 0;
+        for (int i = 1; i < prices.length; i++) {
+            min = Math.min(min, prices[i]);
+            max = Math.max(max, prices[i] - min);
+        }
+        return max;
+    }
+
+    public int lengthOfLongestSubstring(String s) {
+        HashMap<Character, Integer> map = new HashMap<>();
+        int left = 0;
+        int ret = 0;
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (map.containsKey(ch)) {
+                left = Math.max(left, map.get(ch) + 1);
+            }
+            map.put(ch, i);
+            ret = Math.max(ret, i - left + 1);
+        }
+        return ret;
+    }
+
 }
 

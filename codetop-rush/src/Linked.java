@@ -108,7 +108,7 @@ public class Linked {
         return slow;
     }
 
-    public boolean hasCycle(ListNode head) {
+    public boolean hasCycleI(ListNode head) {
         ListNode slow = head;
         ListNode fast = head;
         while (fast != null && fast.next != null) {
@@ -355,6 +355,23 @@ public class Linked {
             l1 = temp1;
             l2 = temp2;
         }
+    }
+
+    public boolean hasCycle(ListNode head) {
+        if (head == null || head.next == null) {
+            return false;
+        }
+        ListNode fast = head;
+        ListNode slow = head;
+        while (fast != null && fast.next != null) {
+            fast = fast.next.next;
+            slow = slow.next;
+            if (fast == slow) {
+                return true;
+            }
+        }
+        return false;
+
     }
 
 }
