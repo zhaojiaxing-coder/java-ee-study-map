@@ -71,7 +71,7 @@ public class Tree {
         return ret;
     }
 
-    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
+    public List<List<Integer>> zigzagLevelOrderI(TreeNode root) {
         List<List<Integer>> ret = new LinkedList<>();
         if (root == null) {
             return ret;
@@ -820,6 +820,63 @@ public class Tree {
             sum = Math.max(cur, sum);
             return root.val + Math.max(left, right);
         }
+    }
+
+    public List<List<Integer>> zigzagLevelOrderIII(TreeNode root) {
+        List<List<Integer>> ret = new LinkedList<>();
+        if (root == null) {
+            return ret;
+        }
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+        boolean flag = true;
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            List<Integer> level = new LinkedList<>();
+            for (int i = 0; i < size; i++) {
+                TreeNode node = queue.poll();
+                if (flag) {
+                    level.add(node.val);
+                } else {
+                    level.add(0, node.val);
+                }
+                if (node.left != null) {
+                    queue.offer(node.left);
+                }
+                if (node.right != null) {
+                    queue.offer(node.right);
+                }
+            }
+            ret.add(level);
+            flag = !flag;
+        }
+        return ret;
+    }
+
+    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
+        List<List<Integer>> ret = new LinkedList<>();
+        if (root == null) {
+            return ret;
+        }
+        zigzagDFS(root, 0, ret);
+        return ret;
+    }
+
+    private void zigzagDFS(TreeNode root, int level, List<List<Integer>> ret) {
+        if (root == null) {
+            return;
+        }
+        if (level == ret.size()) {
+            ret.add(new LinkedList<>());
+        }
+        List<Integer> list = ret.get(level);
+        if (level % 2 == 0) {
+            list.add(root.val);
+        } else {
+            list.add(0, root.val);
+        }
+        zigzagDFS(root.left, level + 1, ret);
+        zigzagDFS(root.right, level + 1, ret);
     }
 
 }

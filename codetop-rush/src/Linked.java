@@ -329,7 +329,7 @@ public class Linked {
         }
     }
 
-    public void reorderList(ListNode head) {
+    public void reorderListII(ListNode head) {
         ListNode fast = head;
         ListNode slow = head;
         while (fast != null && fast.next != null) {
@@ -373,7 +373,7 @@ public class Linked {
         return false;
     }
 
-    public ListNode reverseKGroup(ListNode head, int k) {
+    public ListNode reverseKGroupI(ListNode head, int k) {
         ListNode tail = head;
         for (int i = 0; i < k; i++) {
             if (tail == null) {
@@ -397,5 +397,59 @@ public class Linked {
         }
         return pre;
     }
+
+    public void reorderList(ListNode head) {
+        ListNode fast = head;
+        ListNode slow = head;
+        while (fast != null && fast.next != null) {
+            fast = fast.next.next;
+            slow = slow.next;
+        }
+        ListNode cur = slow.next;
+        ListNode pre = null;
+        while (cur != null) {
+            ListNode temp = cur.next;
+            cur.next = pre;
+            pre = cur;
+            cur = temp;
+        }
+        slow.next = null;
+        ListNode l1 = head;
+        ListNode l2 = pre;
+        while (l2 != null) {
+            ListNode temp1 = l1.next;
+            ListNode temp2 = l2.next;
+            l1.next = l2;
+            l2.next = temp1;
+            l1 = temp1;
+            l2 = temp2;
+        }
+    }
+
+    public ListNode reverseKGroup(ListNode head, int k) {
+        ListNode tail = head;
+        for (int i = 0; i < k; i++) {
+            if (tail == null){
+                return head;
+            }
+            tail = tail.next;
+        }
+        ListNode newHead = reverseK(head,tail);
+        head.next = reverseKGroup(tail, k);
+        return newHead;
+    }
+
+    private ListNode reverseK(ListNode head, ListNode tail) {
+        ListNode pre = null;
+        ListNode cur = head;
+        while (cur != tail){
+            ListNode temp = cur.next;
+            cur.next = pre;
+            pre = cur;
+            cur = temp;
+        }
+        return pre;
+    }
+
 }
 
