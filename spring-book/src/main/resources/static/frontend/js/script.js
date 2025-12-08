@@ -1978,6 +1978,7 @@ function updateNavbarByRole() {
 
 // 判断当前页面
 function isCurrentPage(pageName) {
+
     return window.location.pathname.includes(pageName);
 }
 
