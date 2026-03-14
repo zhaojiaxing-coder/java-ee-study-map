@@ -185,13 +185,6 @@ public class Main {
                 }
             }
         }
-        
-        System.out.println();
-        System.out.println("💡 改进建议:");
-        System.out.println("1. 尝试不同的K值（如K=1, 5, 7）观察性能变化");
-        System.out.println("2. 考虑对特征进行标准化处理");
-        System.out.println("3. 增加更多的交叉验证折数");
-        System.out.println("4. 尝试其他距离度量方法");
-        System.out.println("-------------------------------------------");
+
     }
 }
