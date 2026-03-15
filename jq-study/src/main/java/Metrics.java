@@ -18,7 +18,7 @@
  * 衡量检测的完整性，关注"真实的正类样本中有多少被找到了"
  * 
  * F1-Score = 2 * (Precision * Recall) / (Precision + Recall)
- * Precision和Recall的调和平均数
+ * Precision和 Recall的调和平均数
  */
 public class Metrics {
     
