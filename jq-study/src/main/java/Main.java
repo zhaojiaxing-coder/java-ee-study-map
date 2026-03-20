@@ -13,7 +13,7 @@ public class Main {
     
     // 配置参数
     private static final String DATA_FILE_PATH = "D:\\Program Files\\Git_JavaEE_Code\\java-ee_-test_-code\\jq-study\\data\\data1\\clean_iris.csv";
-    private static final int K_FOLD = 5;  // 5折交叉验证
+    private static final int K_FOLD = 5;  // 5折交叉验证   评估模型效果是否稳定
     private static final int K_NEIGHBORS = 3;  // KNN中的K值
     
     public static void main(String[] args) {
