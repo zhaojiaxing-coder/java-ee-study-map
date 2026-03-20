@@ -3,16 +3,11 @@ import java.util.List;
 
 /**
  * KNN Iris分类器主程序
- * 
  * 程序流程：
  * 1. 读取预处理后的CSV数据文件
  * 2. 初始化KNN分类器（K=3）
  * 3. 执行5折交叉验证
  * 4. 计算并输出评估指标
- * 
- * 运行方法：
- * javac *.java
- * java Main
  */
 public class Main {
     
