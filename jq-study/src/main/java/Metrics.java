@@ -10,7 +10,7 @@
  * 
  * Accuracy = (TP + TN) / (TP + TN + FP + FN)
  * 其中：TP=True Positive, TN=True Negative, FP=False Positive, FN=False Negative
- * 
+ *
  * Precision = TP / (TP + FP)
  * 衡量预测的准确性，关注"预测为正类的样本中有多少是真的正类"
  * 
