@@ -1472,6 +1472,7 @@ def javadoc(problem, chapter):
         "/**",
         f" * {problem['id']}. {title}",
         link,
+        f" * 考察频率：{problem['freq']}",
         f" * 核心思路：{infer_core(problem, chapter)}",
         f" * 面试关注点：{infer_focus(problem, chapter)}",
         f" * Tips：{infer_tip(problem, chapter)}",
