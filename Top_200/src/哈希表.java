@@ -1,11 +1,5 @@
 import java.util.*;
 
-/**
- * @author ZJX
- * @version 1.0
- * @descption
- * @since 2026/3/22 14:39
- */
 
 /**
  * 刷题定位：哈希查找、去重计数、线性扫描和前缀和模板。
