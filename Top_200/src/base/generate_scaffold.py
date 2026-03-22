@@ -575,7 +575,211 @@ def infer_core(problem, chapter):
         return "鸡蛋掉落直接按楼层和鸡蛋数做 DP 很难优化。更适合面试的解释是反过来定义：给定操作次数和鸡蛋数，最多能确认多少层，这样转移就会非常顺。"
     if problem["id"] in {99990004, 99990005, 99990006}:
         return "手撕排序题的关键不是背代码，而是能把核心过程讲出来。你要能解释为什么分区或调整堆是正确的，以及每一步如何缩小问题规模。"
-    return FALLBACK_CORE[chapter]
+    return f"{title} 这题可以从“{chapter}”里的常见套路切入。{FALLBACK_CORE[chapter]}"
+
+
+def infer_focus(problem, chapter):
+    title = problem["title"]
+    if title == "三数之和":
+        return "排序后的去重位置、固定一位后双指针为什么不会漏解，以及结果集中如何避免重复三元组。"
+    if title == "盛最多水的容器":
+        return "为什么移动短板才有意义、面积公式里的宽度变化、是否能在 O(n) 内完成。"
+    if title == "最接近的三数之和":
+        return "当前和与 target 的距离更新时机、相同元素是否需要跳过、双指针如何朝更优方向收缩。"
+    if title == "下一个排列":
+        return "下降点和交换目标的定位、后缀为什么要翻转成升序、全降序数组如何处理。"
+    if title == "合并两个有序数组":
+        return "为什么必须从尾部回填、m 或 n 为 0 的边界、原地写回时是否会覆盖有效数据。"
+    if title == "接雨水":
+        return "左右最大值的维护方式、双指针结算依据、是否能从 O(n) 空间优化到 O(1)。"
+    if title == "缺失的第一个正数":
+        return "原地换位时如何避免死循环、哪些数必须忽略、重复值和越界值如何处理。"
+    if title == "删除排序数组中的重复项":
+        return "快慢指针各自语义、去重后长度的返回值、原数组前缀是否仍然有序。"
+    if title == "颜色分类":
+        return "三个区间边界各表示什么、交换后当前下标是否需要重看、单次扫描是否严格成立。"
+    if title == "移动零":
+        return "非零元素相对顺序能否保持、是否真正原地、补零阶段是否会重复覆盖。"
+    if title == "轮转数组":
+        return "k 大于数组长度时如何归约、三次翻转各自作用、是否还有环状替换等写法。"
+    if title == "验证回文串":
+        return "字母数字过滤规则、大小写统一、双指针在遇到无效字符时怎么跳过。"
+    if title == "无重复字符的最长子串":
+        return "窗口里字符计数还是最近位置、左边界何时跳、重复字符出现后怎么保证窗口仍合法。"
+    if title == "最小覆盖子串":
+        return "窗口满足条件的判定标准、左边界收缩顺序、最优答案何时更新才不会漏。"
+    if title == "滑动窗口最大值":
+        return "队列里存值还是存下标、过期元素删除时机、重复值如何共存。"
+    if title == "最大连续1的个数 III":
+        return "允许翻转的 0 数量如何维护、窗口何时必须收缩、k 为 0 的退化场景。"
+    if title == "最长回文子串":
+        return "奇偶中心要不要分开写、边界越界如何收口、中心扩展和 DP 的取舍。"
+    if title == "字符串相加":
+        return "双指针从哪一端开始、进位何时追加、不同长度字符串如何补位。"
+    if title == "翻转字符串里的单词":
+        return "连续空格压缩、前后空格处理、是否需要额外数组或 StringBuilder。"
+    if title == "比较版本号":
+        return "前导零是否影响比较、段数不同如何补零、超长数字段是否必须转整数。"
+    if title == "字符串相乘":
+        return "每一位乘积落在哪两个下标、进位传播顺序、前导零结果如何清理。"
+    if "atoi" in title:
+        return "空格、符号、非数字截断、溢出保护这四块边界是否都覆盖到了。"
+    if title == "验证IP地址":
+        return "IPv4 与 IPv6 的分流规则、前导零是否合法、十六进制字符判定是否完整。"
+    if title == "去除重复字母":
+        return "弹栈条件是否同时满足“更大且后面还会出现”、visited 标记是否同步维护。"
+    if title == "有效的括号":
+        return "栈空时的异常分支、括号映射关系、遍历结束后栈是否必须清空。"
+    if title == "最长有效括号":
+        return "栈里该存什么、哨兵位为什么必要、连续合法段如何衔接。"
+    if title == "基本计算器" or title == "基本计算器 II":
+        return "多位数读取、正负号处理、乘除优先级或括号现场保存这几个环节是否拆清楚。"
+    if title == "每日温度":
+        return "单调栈维护的是哪种趋势、出栈时如何结算答案、没有更高温度时的默认值。"
+    if title == "移掉K位数字":
+        return "删除次数耗尽后的尾部处理、前导零清理、单调栈弹出条件是否正确。"
+    if title == "有效的括号字符串":
+        return "星号三种角色如何统一管理、贪心上下界何时失效、全程是否可能出现负下界。"
+    if title == "简化路径":
+        return "`.` 和 `..` 的处理优先级、连续斜杠压缩、根目录继续回退时怎么处理。"
+    if title == "柱状图中最大的矩形":
+        return "栈里存下标的原因、每次出栈的宽度计算、遍历结束后的清栈补算。"
+    if title == "最大矩形":
+        return "如何把每一行压成柱状图、高度数组更新顺序、与 84 题的连接是否说清。"
+    if title == "字符串解码":
+        return "数字倍数与括号内容如何配对、嵌套层级怎么回退、多位数字如何连续读取。"
+    if title == "搜索旋转排序数组" or title == "寻找旋转排序数组中的最小值":
+        return "哪一半有序的判定条件、等号边界怎么收、旋转点靠近边界时是否仍成立。"
+    if title == "寻找两个正序数组的中位数":
+        return "二分为什么只在短数组上做、分割线左右元素比较、奇偶总长度的答案回填。"
+    if title == "x 的平方根":
+        return "mid 平方溢出问题、左闭右闭还是左闭右开、返回的是 floor 还是精确根。"
+    if title == "二分查找":
+        return "模板边界、找不到时的返回值、循环退出条件和 mid 偏移写法。"
+    if title == "在排序数组中查找元素的第一个和最后一个位置":
+        return "左右边界是否分两次二分、目标不存在时的兜底、区间收缩有没有越界。"
+    if title == "搜索二维矩阵" or title == "搜索二维矩阵 II" or title == "二维数组中的查找":
+        return "起点为何这样选、行列单调性如何利用、越界退出条件是否明确。"
+    if title == "寻找峰值":
+        return "峰值存在性的单调性依据、mid 与右侧比较后为什么能舍弃一半区间。"
+    if title == "寻找重复数":
+        return "快慢指针映射成环的理由，或值域二分时计数单调性为什么成立。"
+    if "矩阵" in title or title == "对角线遍历" or title == "顺时针打印矩阵":
+        return f"{title} 常被追问边界推进顺序、方向切换条件，以及是否会重复访问同一个格子。"
+    if "二叉树" in title or title.startswith("树的") or "二叉搜索树" in title or "路径总和" in title:
+        return f"{title} 面试里重点通常是递归函数的定义、空节点基准、以及当前节点如何汇总子树信息。"
+    if "岛屿" in title or "课程表" in title or "循环依赖" in title:
+        return f"{title} 常追问访问标记怎么设计、为什么不会重复遍历，以及有环或无环是如何被判出来的。"
+    if title in {"全排列", "全排列 II", "复原IP地址", "括号生成", "子集", "组合总和", "组合总和 II", "单词搜索", "N皇后", "24 点游戏"}:
+        return f"{title} 的面试重点在于递归树怎么定义、哪些分支可以剪掉、以及去重或回溯撤销写在什么位置。"
+    if "股票" in title:
+        return f"{title} 常被追问状态定义、初始化、是否能滚动优化，以及为什么这样的转移刚好覆盖所有交易情况。"
+    if chapter == "动态规划":
+        return f"{title} 这题面试里最容易被追问的是状态定义、初始化、遍历顺序，以及压缩空间后语义是否仍然成立。"
+    if chapter == "堆":
+        return f"{title} 常追问堆顶代表什么、为什么只维护部分元素就够了，以及入堆出堆顺序如何保证复杂度。"
+    if chapter == "设计题":
+        return f"{title} 这题面试官通常先问接口复杂度，再追问底层结构如何配合，以及异常边界时默认返回什么。"
+    return f"{title} 这题面试里常追问{FALLBACK_FOCUS[chapter].rstrip('。')}，以及为什么当前写法能稳定达到题目要求的复杂度。"
+
+
+def infer_tip(problem, chapter):
+    title = problem["title"]
+    if title == "三数之和":
+        return "记住“排序 + 固定一位 + 左右夹逼 + 连续去重”。"
+    if title == "盛最多水的容器":
+        return "容器题只移动短板。"
+    if title == "最接近的三数之和":
+        return "先排序，再盯住“当前差值是否更近”。"
+    if title == "下一个排列":
+        return "先找下降点，再换刚好更大的，再翻转后缀。"
+    if title == "合并两个有序数组":
+        return "倒着填，永远不会覆盖未处理值。"
+    if title == "接雨水":
+        return "谁矮先结算谁。"
+    if title == "缺失的第一个正数":
+        return "值在 1 到 n 内，就尝试回到自己的坑位。"
+    if title == "删除排序数组中的重复项":
+        return "慢指针写答案，快指针找新值。"
+    if title == "颜色分类":
+        return "荷兰国旗三分区。"
+    if title == "移动零":
+        return "把非零稳定压前面，后面统一补零。"
+    if title == "轮转数组":
+        return "整体翻、前半翻、后半翻。"
+    if title == "验证回文串":
+        return "先过滤无关字符，再首尾对撞。"
+    if title == "无重复字符的最长子串":
+        return "窗口里一旦重复，就移动左边界直到恢复唯一。"
+    if title == "最小覆盖子串":
+        return "先扩到满足，再缩到最短。"
+    if title == "滑动窗口最大值":
+        return "队首永远是当前窗口答案。"
+    if title == "最大连续1的个数 III":
+        return "把 0 的数量当预算。"
+    if title == "最长回文子串":
+        return "回文子串优先想中心扩展。"
+    if title == "字符串相加":
+        return "字符串竖式加法。"
+    if title == "翻转字符串里的单词":
+        return "先清空格，再调单词顺序。"
+    if title == "比较版本号":
+        return "按段比较，不按字符串整体比较。"
+    if title == "字符串相乘":
+        return "乘积落点先算位置，再统一处理进位。"
+    if "atoi" in title:
+        return "先过空格和符号，再一路做溢出保护。"
+    if title == "验证IP地址":
+        return "先分 IPv4 / IPv6，再逐段校验。"
+    if title == "去除重复字母":
+        return "能弹就弹，但前提是后面还能遇到它。"
+    if title == "有效的括号":
+        return "括号题先想栈。"
+    if title == "最长有效括号":
+        return "无效位置常常要当哨兵。"
+    if title == "基本计算器" or title == "基本计算器 II":
+        return "先把数字读取和符号结算拆开。"
+    if title == "每日温度":
+        return "单调栈存的是“还没被解答的下标”。"
+    if title == "移掉K位数字":
+        return "高位越小越值钱。"
+    if title == "有效的括号字符串":
+        return "把左括号数量维护成一个区间。"
+    if title == "简化路径":
+        return "路径题看见 `..` 就想到回退栈。"
+    if title == "柱状图中最大的矩形":
+        return "每根柱子都在出栈时结算一次最大面积。"
+    if title == "最大矩形":
+        return "先把二维题压成一排一排柱状图。"
+    if title == "字符串解码":
+        return "数字和括号配对，出栈时再展开。"
+    if title == "寻找两个正序数组的中位数":
+        return "中位数题先找分割线，不要先想合并。"
+    if title == "寻找重复数":
+        return "数组也能判环，因为值会带你跳到下一个索引。"
+    if title == "二叉树的最近公共祖先":
+        return "左右各找到一个，当前就是答案。"
+    if title == "验证二叉搜索树":
+        return "BST 校验别只看父子，要看整棵子树范围。"
+    if title == "二叉搜索树与双向链表":
+        return "中序遍历天然就是双向链表顺序。"
+    if title == "二叉树最大宽度":
+        return "宽度看编号差，不是看节点数。"
+    if title == "树的子结构" or title == "另一个树的子树":
+        return "先枚举起点，再做局部匹配。"
+    if title == "二叉树展开为链表":
+        return "结果顺序必须和先序遍历一致。"
+    if title == "二叉树的序列化与反序列化":
+        return "想还原结构，就必须把空节点也编码进去。"
+    if "股票" in title:
+        return "股票题先列状态，再写转移。"
+    if chapter == "动态规划":
+        return f"{title} 的快记法：先定义状态，再看转移和初始化。"
+    if chapter == "堆":
+        return f"{title} 的记忆点：堆只维护真正需要的那一小部分信息。"
+    if chapter == "设计题":
+        return f"{title} 先把接口复杂度说清楚，再反推结构。"
+    return f"{title} 的记忆点：{FALLBACK_TIP[chapter]}"
 
 
 def javadoc(problem, chapter):
@@ -588,10 +792,9 @@ def javadoc(problem, chapter):
         "/**",
         f" * {problem['id']}. {title}",
         link,
-        f" * 题型标签：{infer_tags(problem, chapter)}",
         f" * 核心思路：{infer_core(problem, chapter)}",
-        f" * 面试关注点：{FALLBACK_FOCUS[chapter]}",
-        f" * Tips：{FALLBACK_TIP[chapter]}",
+        f" * 面试关注点：{infer_focus(problem, chapter)}",
+        f" * Tips：{infer_tip(problem, chapter)}",
         " */",
     ]
 
