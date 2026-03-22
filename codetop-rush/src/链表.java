@@ -1,3 +1,4 @@
+import day02.H;
 import day14.ListNode;
 
 import java.util.PriorityQueue;
@@ -154,8 +155,34 @@ public class 链表 {
      * Tips：这题通常拆成“找分组边界 + 反转区间 + 重新接回”三个步骤来写最稳。
      */
     public ListNode reverseKGroup(ListNode head, int k) {
+        ListNode tail = head;
+        for (int i = 0; i < k; i++) {
+            if (tail == null){
+                return head;
+            }
+            tail = tail.next;
+        }
+
+        ListNode newHead = reverK(head,tail);
+
+        head.next = reverseKGroup(tail,k); // head变成当前链表的尾部
+
+        return newHead;
 
     }
+
+    private ListNode reverK(ListNode head, ListNode tail) {
+        ListNode cur = head;
+        ListNode pre = null;
+        while (cur != tail){
+            ListNode temp = cur.next;
+            cur.next = pre;
+            pre = cur;
+            cur = temp;
+        }
+        return pre;
+    }
+
 
     /**
      * 142. 环形链表 II
