@@ -5,7 +5,6 @@ from collections import OrderedDict, Counter
 ROOT = pathlib.Path(r"D:\Program Files\Git_JavaEE_Code\java-ee_-test_-code\Top_200")
 QPATH = pathlib.Path(r"D:\Program Files\Git_JavaEE_Code\java-ee_-test_-code\codetop-rush\questions.md")
 SRC = ROOT / "src"
-OUTPUT = ROOT / "生成结果.md"
 
 QUESTIONS = []
 for raw in QPATH.read_text(encoding="utf-8").splitlines()[7:208]:
@@ -928,16 +927,7 @@ dup = sorted({x for x, c in Counter(assigned).items() if c > 1})
 if missing or dup:
     raise SystemExit(f"coverage error missing={missing} dup={dup}")
 
-chapter_code = OrderedDict((name, write_chapter(name, items)) for name, items in CHAPTERS.items())
-
-md = ["# 章节划分总览", ""]
-for name, ids in EXISTING.items():
-    md.append("- （已有章节）" + name + "：" + "、".join(f"{qid}. {QMAP[qid]['title']}" for qid in ids))
 for name, items in CHAPTERS.items():
-    md.append("- " + name + "：" + "、".join(f"{item['id']}. {QMAP[item['id']]['title']}" for item in items))
-md.extend(["", "# 覆盖校验", "", f"- 总题数：{len(ALL_IDS)}", f"- 已有章节题数：{sum(len(v) for v in EXISTING.values())}", f"- 新生成章节题数：{sum(len(v) for v in CHAPTERS.values())}", "- 是否全部覆盖：是", "- 是否存在重复：否", "", "# Java 代码骨架", ""])
-for name, code in chapter_code.items():
-    md.extend([f"## {name}", "", "```java", code.rstrip(), "```", ""])
-OUTPUT.write_text("\n".join(md), encoding="utf-8")
+    write_chapter(name, items)
 print(f"generated {len(CHAPTERS)} files")
 
