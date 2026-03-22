@@ -102,6 +102,19 @@ public class 哈希表 {
 
 
     /**
+     * 347. 前 K 个高频元素
+     * 力扣链接：<a href="https://leetcode.cn/problems/top-k-frequent-elements/">347. 前 K 个高频元素</a>
+     * 核心思路：先用哈希表统计每个数字出现的次数，再从“频次”这个维度取前 k 个。面试里常见写法是“哈希表 + 堆”或“哈希表 + 桶”，重点是先把计数层和筛选层拆开。
+     * 面试关注点：频次统计和 TopK 筛选为什么要分两步、最小堆为什么只保留 k 个元素、如果改用桶排序复杂度会怎么变化。
+     * Tips：这题先数频次，再做 TopK，不要一上来就直接排整个数组。
+     */
+    public int[] topKFrequent(int[] nums, int k) {
+        return new int[0];
+    }
+
+
+
+    /**
      * 128. 最长连续序列
      * 力扣链接：<a href="https://leetcode.cn/problems/longest-consecutive-sequence/">128. 最长连续序列</a>
      * 核心思路：这题的关键不是排序，而是先把所有值放进集合，再只从每段连续序列的起点开始向后扩张。这样每个数字最多被扫描一次，整体复杂度才能做到 O(n)。
