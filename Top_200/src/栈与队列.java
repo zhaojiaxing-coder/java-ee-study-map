@@ -41,7 +41,7 @@ public class 栈与队列 {
 
     // 计算与单调栈
 
-    public static class 题227_基本计算器II {
+    public static class 基本计算器II {
         /**
          * 227. 基本计算器 II
          * 力扣链接：<a href="https://leetcode.cn/problems/basic-calculator-ii/">227. 基本计算器 II</a>
@@ -54,7 +54,7 @@ public class 栈与队列 {
         }
     }
 
-    public static class 题224_基本计算器 {
+    public static class 基本计算器 {
         /**
          * 224. 基本计算器
          * 力扣链接：<a href="https://leetcode.cn/problems/basic-calculator/">224. 基本计算器</a>

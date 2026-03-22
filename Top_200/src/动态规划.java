@@ -41,7 +41,7 @@ public class 动态规划 {
         return 0;
     }
 
-    public static class 题53_最大子数组和 {
+    public static class 最大子数组和 {
         /**
          * 53. 最大子数组和
          * 力扣链接：<a href="https://leetcode.cn/problems/maximum-subarray/">53. 最大子数组和</a>
@@ -54,7 +54,7 @@ public class 动态规划 {
         }
     }
 
-    public static class 题100304_连续子数组的最大和 {
+    public static class 连续子数组的最大和 {
         /**
          * 100304. 连续子数组的最大和
          * 力扣链接：<a href="https://leetcode.cn/problems/lian-xu-zi-shu-zu-de-zui-da-he-lcof/">100304. 连续子数组的最大和</a>
@@ -78,7 +78,7 @@ public class 动态规划 {
         return 0;
     }
 
-    public static class 题198_打家劫舍 {
+    public static class 打家劫舍 {
         /**
          * 198. 打家劫舍
          * 力扣链接：<a href="https://leetcode.cn/problems/house-robber/">198. 打家劫舍</a>
@@ -91,7 +91,7 @@ public class 动态规划 {
         }
     }
 
-    public static class 题213_打家劫舍II {
+    public static class 打家劫舍II {
         /**
          * 213. 打家劫舍 II
          * 力扣链接：<a href="https://leetcode.cn/problems/house-robber-ii/">213. 打家劫舍 II</a>
@@ -321,7 +321,7 @@ public class 动态规划 {
         return 0;
     }
 
-    public static class 题10_正则表达式匹配 {
+    public static class 正则表达式匹配 {
         /**
          * 10. 正则表达式匹配
          * 力扣链接：<a href="https://leetcode.cn/problems/regular-expression-matching/">10. 正则表达式匹配</a>
@@ -334,7 +334,7 @@ public class 动态规划 {
         }
     }
 
-    public static class 题44_通配符匹配 {
+    public static class 通配符匹配 {
         /**
          * 44. 通配符匹配
          * 力扣链接：<a href="https://leetcode.cn/problems/wildcard-matching/">44. 通配符匹配</a>

@@ -218,15 +218,15 @@ CHAPTERS.update(OrderedDict([
         {"id": 99990004, "signature": "public void quickSort(int[] nums)"},
     ]),
     ("设计题", [
-        {"id": 155, "type": "design", "members": ["public 题155_最小栈()", "public void push(int val)", "public void pop()", "public int top()", "public int getMin()"]},
-        {"id": 232, "type": "design", "members": ["public 题232_用栈实现队列()", "public void push(int x)", "public int pop()", "public int peek()", "public boolean empty()"]},
-        {"id": 100273, "type": "design", "members": ["public 题100273_用两个栈实现队列()", "public void appendTail(int value)", "public int deleteHead()"]},
-        {"id": 225, "type": "design", "members": ["public 题225_用队列实现栈()", "public void push(int x)", "public int pop()", "public int top()", "public boolean empty()"]},
-        {"id": 208, "type": "design", "members": ["public 题208_实现Trie前缀树()", "public void insert(String word)", "public boolean search(String word)", "public boolean startsWith(String prefix)"]},
-        {"id": 384, "type": "design", "members": ["public 题384_打乱数组(int[] nums)", "public int[] reset()", "public int[] shuffle()"]},
-        {"id": 295, "type": "design", "members": ["public 题295_数据流的中位数()", "public void addNum(int num)", "public double findMedian()"]},
-        {"id": 146, "type": "design", "members": ["public 题146_LRU缓存机制(int capacity)", "public int get(int key)", "public void put(int key, int value)"]},
-        {"id": 460, "type": "design", "members": ["public 题460_LFU缓存(int capacity)", "public int get(int key)", "public void put(int key, int value)"]},
+        {"id": 155, "type": "design", "members": ["public 最小栈()", "public void push(int val)", "public void pop()", "public int top()", "public int getMin()"]},
+        {"id": 232, "type": "design", "members": ["public 用栈实现队列()", "public void push(int x)", "public int pop()", "public int peek()", "public boolean empty()"]},
+        {"id": 100273, "type": "design", "members": ["public 用两个栈实现队列()", "public void appendTail(int value)", "public int deleteHead()"]},
+        {"id": 225, "type": "design", "members": ["public 用队列实现栈()", "public void push(int x)", "public int pop()", "public int top()", "public boolean empty()"]},
+        {"id": 208, "type": "design", "members": ["public 实现Trie前缀树()", "public void insert(String word)", "public boolean search(String word)", "public boolean startsWith(String prefix)"]},
+        {"id": 384, "type": "design", "members": ["public 打乱数组(int[] nums)", "public int[] reset()", "public int[] shuffle()"]},
+        {"id": 295, "type": "design", "members": ["public 数据流的中位数()", "public void addNum(int num)", "public double findMedian()"]},
+        {"id": 146, "type": "design", "members": ["public LRU缓存机制(int capacity)", "public int get(int key)", "public void put(int key, int value)"]},
+        {"id": 460, "type": "design", "members": ["public LFU缓存(int capacity)", "public int get(int key)", "public void put(int key, int value)"]},
         {"id": 903, "type": "design", "members": ["public int rand10()"]},
     ]),
     ("数学与模拟", [
@@ -482,12 +482,15 @@ def sanitize_identifier(text: str) -> str:
     if not text:
         return "题目"
     if text[0].isdigit():
-        text = "题" + text
+        text = "第" + text
     return text
 
 
-def problem_class_name(problem):
-    return sanitize_identifier(f"题{problem['id']}_{problem['title']}")
+def problem_class_name(problem, chapter=None):
+    cname = sanitize_identifier(problem["title"])
+    if chapter and cname == sanitize_identifier(chapter):
+        cname += "题"
+    return cname
 
 
 def signature_key(signature: str):
@@ -1494,7 +1497,7 @@ def write_chapter(name, items):
             lines.append("")
             seen_sections.add(section_label)
         if item.get("type") == "design":
-            cname = problem_class_name(problem)
+            cname = problem_class_name(problem, name)
             lines.extend(["    " + x for x in javadoc(problem, name)])
             lines.append(f"    public static class {cname} {{")
             for member in item["members"]:
@@ -1507,7 +1510,7 @@ def write_chapter(name, items):
             continue
         key = signature_key(item["signature"])
         if dup[key] > 1:
-            cname = problem_class_name(problem)
+            cname = problem_class_name(problem, name)
             lines.append(f"    public static class {cname} {{")
             lines.extend(["        " + x for x in javadoc(problem, name)])
             lines.extend(method_lines(item["signature"], 2))

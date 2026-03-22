@@ -6,7 +6,7 @@ public class 二分查找 {
 
     // 标准二分与边界二分
 
-    public static class 题792_二分查找 {
+    public static class 二分查找题 {
         /**
          * 792. 二分查找
          * 力扣链接：<a href="https://leetcode.cn/problems/binary-search/">792. 二分查找</a>
@@ -65,7 +65,7 @@ public class 二分查找 {
         return 0;
     }
 
-    public static class 题33_搜索旋转排序数组 {
+    public static class 搜索旋转排序数组 {
         /**
          * 33. 搜索旋转排序数组
          * 力扣链接：<a href="https://leetcode.cn/problems/search-in-rotated-sorted-array/">33. 搜索旋转排序数组</a>

@@ -13,8 +13,8 @@ public class 设计题 {
      * 面试关注点：最小值栈是同步压栈还是按需压栈、相同最小值出栈时如何保持正确性。
      * Tips：最小栈一定要额外同步维护最小值。
      */
-    public static class 题155_最小栈 {
-        public 题155_最小栈() {
+    public static class 最小栈 {
+        public 最小栈() {
         }
 
         public void push(int val) {
@@ -39,8 +39,8 @@ public class 设计题 {
      * 面试关注点：什么时候需要把输入栈倒到输出栈、能否每次操作都倒、摊还复杂度为何仍是 O(1)。
      * Tips：输入栈收集，输出栈吐出，别每次都倒。
      */
-    public static class 题232_用栈实现队列 {
-        public 题232_用栈实现队列() {
+    public static class 用栈实现队列 {
+        public 用栈实现队列() {
         }
 
         public void push(int x) {
@@ -66,8 +66,8 @@ public class 设计题 {
      * 面试关注点：什么时候需要把输入栈倒到输出栈、能否每次操作都倒、摊还复杂度为何仍是 O(1)。
      * Tips：输入栈收集，输出栈吐出，别每次都倒。
      */
-    public static class 题100273_用两个栈实现队列 {
-        public 题100273_用两个栈实现队列() {
+    public static class 用两个栈实现队列 {
+        public 用两个栈实现队列() {
         }
 
         public void appendTail(int value) {
@@ -85,8 +85,8 @@ public class 设计题 {
      * 面试关注点：单队列轮转和双队列写法的取舍、最新元素如何被维护到队头。
      * Tips：想模拟栈，就把最新元素轮转到队头。
      */
-    public static class 题225_用队列实现栈 {
-        public 题225_用队列实现栈() {
+    public static class 用队列实现栈 {
+        public 用队列实现栈() {
         }
 
         public void push(int x) {
@@ -114,8 +114,8 @@ public class 设计题 {
      * 面试关注点：节点里要不要存完整单词结束标记、搜索和 startsWith 为什么只差最后一步判定。
      * Tips：Trie 就是把公共前缀共享起来。
      */
-    public static class 题208_实现Trie前缀树 {
-        public 题208_实现Trie前缀树() {
+    public static class 实现Trie前缀树 {
+        public 实现Trie前缀树() {
         }
 
         public void insert(String word) {
@@ -137,8 +137,8 @@ public class 设计题 {
      * 面试关注点：reset 如何保证返回原始顺序、shuffle 为什么必须做到等概率、随机交换区间如何选择。
      * Tips：等概率打乱优先想 Fisher-Yates。
      */
-    public static class 题384_打乱数组 {
-        public 题384_打乱数组(int[] nums) {
+    public static class 打乱数组 {
+        public 打乱数组(int[] nums) {
         }
 
         public int[] reset() {
@@ -159,8 +159,8 @@ public class 设计题 {
      * 面试关注点：两个堆各自维护哪一半数据、插入后先放哪边再平衡、奇偶长度下中位数如何读取。
      * Tips：左大根、右小根，核心是两边数量平衡。
      */
-    public static class 题295_数据流的中位数 {
-        public 题295_数据流的中位数() {
+    public static class 数据流的中位数 {
+        public 数据流的中位数() {
         }
 
         public void addNum(int num) {
@@ -178,8 +178,8 @@ public class 设计题 {
      * 面试关注点：哈希表和双向链表各自承担什么职责、已有 key 更新时是否也要挪到头部、容量满时淘汰尾节点的顺序有没有写反。
      * Tips：哈希表管定位，双向链表管新旧顺序。
      */
-    public static class 题146_LRU缓存机制 {
-        public 题146_LRU缓存机制(int capacity) {
+    public static class LRU缓存机制 {
+        public LRU缓存机制(int capacity) {
         }
 
         public int get(int key) {
@@ -197,8 +197,8 @@ public class 设计题 {
      * 面试关注点：频次提升时节点如何从旧桶摘下并挂到新桶、同频次下如何维持最近最少使用、最小频次指针何时更新。
      * Tips：LFU 难点不在 get/put，而在“频次桶 + 同频时序”这层组织。
      */
-    public static class 题460_LFU缓存 {
-        public 题460_LFU缓存(int capacity) {
+    public static class LFU缓存 {
+        public LFU缓存(int capacity) {
         }
 
         public int get(int key) {
@@ -216,7 +216,7 @@ public class 设计题 {
      * 面试关注点：拒绝采样为什么不会破坏均匀性、丢弃区间怎么选、期望调用次数是否能解释。
      * Tips：Rand10 的关键不是公式，是拒绝采样。
      */
-    public static class 题903_用Rand7实现Rand10 {
+    public static class 用Rand7实现Rand10 {
         public int rand10() {
             return 0;
         }

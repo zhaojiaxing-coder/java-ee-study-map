@@ -6,7 +6,7 @@ public class 股票问题 {
 
     // 状态机基础递进
 
-    public static class 题121_买卖股票的最佳时机 {
+    public static class 买卖股票的最佳时机 {
         /**
          * 121. 买卖股票的最佳时机
          * 力扣链接：<a href="https://leetcode.cn/problems/best-time-to-buy-and-sell-stock/">121. 买卖股票的最佳时机</a>
@@ -19,7 +19,7 @@ public class 股票问题 {
         }
     }
 
-    public static class 题122_买卖股票的最佳时机II {
+    public static class 买卖股票的最佳时机II {
         /**
          * 122. 买卖股票的最佳时机 II
          * 力扣链接：<a href="https://leetcode.cn/problems/best-time-to-buy-and-sell-stock-ii/">122. 买卖股票的最佳时机 II</a>
@@ -32,7 +32,7 @@ public class 股票问题 {
         }
     }
 
-    public static class 题123_买卖股票的最佳时机III {
+    public static class 买卖股票的最佳时机III {
         /**
          * 123. 买卖股票的最佳时机 III
          * 力扣链接：<a href="https://leetcode.cn/problems/best-time-to-buy-and-sell-stock-iii/">123. 买卖股票的最佳时机 III</a>

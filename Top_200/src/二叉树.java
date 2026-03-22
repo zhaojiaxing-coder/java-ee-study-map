@@ -111,7 +111,7 @@ public class 二叉树 {
 
     // 构造与序列化
 
-    public static class 题105_从前序与中序遍历序列构造二叉树 {
+    public static class 从前序与中序遍历序列构造二叉树 {
         /**
          * 105. 从前序与中序遍历序列构造二叉树
          * 力扣链接：<a href="https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-inorder-traversal/">105. 从前序与中序遍历序列构造二叉树</a>
@@ -124,7 +124,7 @@ public class 二叉树 {
         }
     }
 
-    public static class 题106_从中序与后序遍历序列构造二叉树 {
+    public static class 从中序与后序遍历序列构造二叉树 {
         /**
          * 106. 从中序与后序遍历序列构造二叉树
          * 力扣链接：<a href="https://leetcode.cn/problems/construct-binary-tree-from-inorder-and-postorder-traversal/">106. 从中序与后序遍历序列构造二叉树</a>
@@ -144,7 +144,7 @@ public class 二叉树 {
      * 面试关注点：区间边界怎么切、根节点定位后左右子树长度如何确定、结构信息是否会在编码中丢失。
      * Tips：想无损还原结构，空节点占位绝对不能省。
      */
-    public static class 题297_二叉树的序列化与反序列化 {
+    public static class 二叉树的序列化与反序列化 {
         public String serialize(TreeNode root) {
             return null;
         }
