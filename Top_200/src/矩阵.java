@@ -1,5 +1,9 @@
 import java.util.*;
 
+/**
+ * 刷题定位：矩阵模拟、坐标推进和二维搜索。
+ * 本章刷题顺序：基础遍历 -> 构造与旋转 -> 行列有序搜索 -> 记忆化搜索。
+ */
 public class 矩阵 {
 
     /**
@@ -14,6 +18,28 @@ public class 矩阵 {
     }
 
     /**
+     * 100293. 顺时针打印矩阵
+     * 力扣链接：<a href="https://leetcode.cn/problems/shun-shi-zhen-da-yin-ju-zhen-lcof/">100293. 顺时针打印矩阵</a>
+     * 核心思路：顺时针打印矩阵 这题可以从“矩阵”里的常见套路切入。矩阵题先定方向，再定状态：是按层模拟、按行列搜索，还是从每个格子做 DFS。相比一维数组，更容易错的是坐标更新、越界判断和是否重复访问。
+     * 面试关注点：顺时针打印矩阵 常被追问边界推进顺序、方向切换条件，以及是否会重复访问同一个格子。
+     * Tips：顺时针打印矩阵 的记忆点：先画坐标和方向，再写代码。
+     */
+    public int[] spiralArray(int[][] array) {
+        return new int[0];
+    }
+
+    /**
+     * 59. 螺旋矩阵 II
+     * 力扣链接：<a href="https://leetcode.cn/problems/spiral-matrix-ii/">59. 螺旋矩阵 II</a>
+     * 核心思路：螺旋矩阵 II 这题可以从“矩阵”里的常见套路切入。矩阵题先定方向，再定状态：是按层模拟、按行列搜索，还是从每个格子做 DFS。相比一维数组，更容易错的是坐标更新、越界判断和是否重复访问。
+     * 面试关注点：螺旋矩阵 II 常被追问边界推进顺序、方向切换条件，以及是否会重复访问同一个格子。
+     * Tips：螺旋矩阵 II 的记忆点：先画坐标和方向，再写代码。
+     */
+    public int[][] generateMatrix(int n) {
+        return new int[0][0];
+    }
+
+    /**
      * 48. 旋转图像
      * 力扣链接：<a href="https://leetcode.cn/problems/rotate-image/">48. 旋转图像</a>
      * 核心思路：旋转图像 这题可以从“矩阵”里的常见套路切入。矩阵题先定方向，再定状态：是按层模拟、按行列搜索，还是从每个格子做 DFS。相比一维数组，更容易错的是坐标更新、越界判断和是否重复访问。
@@ -21,17 +47,6 @@ public class 矩阵 {
      * Tips：旋转图像 的记忆点：先画坐标和方向，再写代码。
      */
     public void rotate(int[][] matrix) {
-    }
-
-    /**
-     * 240. 搜索二维矩阵 II
-     * 力扣链接：<a href="https://leetcode.cn/problems/search-a-2d-matrix-ii/">240. 搜索二维矩阵 II</a>
-     * 核心思路：搜索二维矩阵 II 这题可以从“矩阵”里的常见套路切入。矩阵题先定方向，再定状态：是按层模拟、按行列搜索，还是从每个格子做 DFS。相比一维数组，更容易错的是坐标更新、越界判断和是否重复访问。
-     * 面试关注点：起点为何这样选、行列单调性如何利用、越界退出条件是否明确。
-     * Tips：搜索二维矩阵 II 的记忆点：先画坐标和方向，再写代码。
-     */
-    public boolean searchMatrix(int[][] matrix, int target) {
-        return false;
     }
 
     /**
@@ -57,14 +72,14 @@ public class 矩阵 {
     }
 
     /**
-     * 59. 螺旋矩阵 II
-     * 力扣链接：<a href="https://leetcode.cn/problems/spiral-matrix-ii/">59. 螺旋矩阵 II</a>
-     * 核心思路：螺旋矩阵 II 这题可以从“矩阵”里的常见套路切入。矩阵题先定方向，再定状态：是按层模拟、按行列搜索，还是从每个格子做 DFS。相比一维数组，更容易错的是坐标更新、越界判断和是否重复访问。
-     * 面试关注点：螺旋矩阵 II 常被追问边界推进顺序、方向切换条件，以及是否会重复访问同一个格子。
-     * Tips：螺旋矩阵 II 的记忆点：先画坐标和方向，再写代码。
+     * 240. 搜索二维矩阵 II
+     * 力扣链接：<a href="https://leetcode.cn/problems/search-a-2d-matrix-ii/">240. 搜索二维矩阵 II</a>
+     * 核心思路：搜索二维矩阵 II 这题可以从“矩阵”里的常见套路切入。矩阵题先定方向，再定状态：是按层模拟、按行列搜索，还是从每个格子做 DFS。相比一维数组，更容易错的是坐标更新、越界判断和是否重复访问。
+     * 面试关注点：起点为何这样选、行列单调性如何利用、越界退出条件是否明确。
+     * Tips：搜索二维矩阵 II 的记忆点：先画坐标和方向，再写代码。
      */
-    public int[][] generateMatrix(int n) {
-        return new int[0][0];
+    public boolean searchMatrix(int[][] matrix, int target) {
+        return false;
     }
 
     /**
@@ -76,16 +91,5 @@ public class 矩阵 {
      */
     public int longestIncreasingPath(int[][] matrix) {
         return 0;
-    }
-
-    /**
-     * 100293. 顺时针打印矩阵
-     * 力扣链接：<a href="https://leetcode.cn/problems/shun-shi-zhen-da-yin-ju-zhen-lcof/">100293. 顺时针打印矩阵</a>
-     * 核心思路：顺时针打印矩阵 这题可以从“矩阵”里的常见套路切入。矩阵题先定方向，再定状态：是按层模拟、按行列搜索，还是从每个格子做 DFS。相比一维数组，更容易错的是坐标更新、越界判断和是否重复访问。
-     * 面试关注点：顺时针打印矩阵 常被追问边界推进顺序、方向切换条件，以及是否会重复访问同一个格子。
-     * Tips：顺时针打印矩阵 的记忆点：先画坐标和方向，再写代码。
-     */
-    public int[] spiralArray(int[][] array) {
-        return new int[0];
     }
 }

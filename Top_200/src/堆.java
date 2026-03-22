@@ -1,3 +1,7 @@
+/**
+ * 刷题定位：TopK、动态最值与堆结构应用。
+ * 本章刷题顺序：单堆 TopK -> 双向筛选 -> 区间调度 -> 手写堆。
+ */
 public class 堆 {
 
     /**
@@ -12,17 +16,6 @@ public class 堆 {
     }
 
     /**
-     * 347. 前 K 个高频元素
-     * 力扣链接：<a href="https://leetcode.cn/problems/top-k-frequent-elements/">347. 前 K 个高频元素</a>
-     * 核心思路：前 K 个高频元素 这题可以从“堆”里的常见套路切入。当题目只关心当前最值、前 k 名或一批动态变化的数据时，堆通常比全量排序更合适。面试里要把堆顶含义、堆规模以及这样做为什么够用说清楚。
-     * 面试关注点：前 K 个高频元素 常追问堆顶代表什么、为什么只维护部分元素就够了，以及入堆出堆顺序如何保证复杂度。
-     * Tips：前 K 个高频元素 的记忆点：堆只维护真正需要的那一小部分信息。
-     */
-    public int[] topKFrequent(int[] nums, int k) {
-        return new int[0];
-    }
-
-    /**
      * 100301. 最小的k个数
      * 力扣链接：<a href="https://leetcode.cn/problems/zui-xiao-de-kge-shu-lcof/">100301. 最小的k个数</a>
      * 核心思路：最小的k个数 这题可以从“堆”里的常见套路切入。当题目只关心当前最值、前 k 名或一批动态变化的数据时，堆通常比全量排序更合适。面试里要把堆顶含义、堆规模以及这样做为什么够用说清楚。
@@ -30,6 +23,17 @@ public class 堆 {
      * Tips：最小的k个数 的记忆点：堆只维护真正需要的那一小部分信息。
      */
     public int[] inventoryManagement(int[] stock, int cnt) {
+        return new int[0];
+    }
+
+    /**
+     * 347. 前 K 个高频元素
+     * 力扣链接：<a href="https://leetcode.cn/problems/top-k-frequent-elements/">347. 前 K 个高频元素</a>
+     * 核心思路：前 K 个高频元素 这题可以从“堆”里的常见套路切入。当题目只关心当前最值、前 k 名或一批动态变化的数据时，堆通常比全量排序更合适。面试里要把堆顶含义、堆规模以及这样做为什么够用说清楚。
+     * 面试关注点：前 K 个高频元素 常追问堆顶代表什么、为什么只维护部分元素就够了，以及入堆出堆顺序如何保证复杂度。
+     * Tips：前 K 个高频元素 的记忆点：堆只维护真正需要的那一小部分信息。
+     */
+    public int[] topKFrequent(int[] nums, int k) {
         return new int[0];
     }
 

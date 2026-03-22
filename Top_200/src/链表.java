@@ -1,39 +1,10 @@
 import java.util.PriorityQueue;
 
 /**
- * @author ZJX
- * @version 1.0
- * @descption
- * @since 2026/3/21 17:43
+ * 刷题定位：链表基础操作、快慢指针、局部反转与多链表合并模板。
+ * 本章刷题顺序：基础拼接与删除 -> 快慢指针 -> 判环 -> 局部反转 -> 重排/分组翻转 -> 多链表综合。
  */
 public class 链表 {
-    /**
-     * 92. 反转链表 II
-     * 力扣链接：<a href="https://leetcode.cn/problems/reverse-linked-list-ii/">92. 反转链表 II</a>
-     * 核心思路：先找到待反转区间前一个节点 pre，再用头插法把区间内节点逐个插到 pre 后面。
-     * Tips：区间反转题优先考虑虚拟头结点 dummy，这样 left = 1 时也不用单独分类。
-     */
-    public ListNode reverseBetween(ListNode head, int left, int right) {
-        if(head == null){
-            return head;
-        }
-        ListNode dummy = new ListNode(-1);
-        dummy.next = head;
-        ListNode pre = dummy;
-        for(int i = 0; i < left-1; i++){
-            pre = pre.next;
-        }
-        ListNode cur = pre.next;
-        for (int i = 0; i < right - left; i++) {
-            ListNode temp = cur.next;
-            cur.next = temp.next;
-            temp.next = pre.next;
-            pre.next = temp;
-        }
-        return dummy.next;
-    }
-
-
     /**
      * 21. 合并两个有序链表
      * 力扣链接：<a href="https://leetcode.cn/problems/merge-two-sorted-lists/">21. 合并两个有序链表</a>
@@ -41,13 +12,13 @@ public class 链表 {
      * Tips：dummy + cur 是链表拼接题的通用模板，能显著减少头结点处理分支。
      */
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
-        if (list1 == null || list2 == null){
+        if (list1 == null || list2 == null) {
             return list1 == null ? list2 : list1;
         }
         ListNode dummy = new ListNode(-1);
         ListNode cur = dummy;
-        while (list1 != null && list2 != null){
-            if (list1.val <= list2.val){
+        while (list1 != null && list2 != null) {
+            if (list1.val <= list2.val) {
                 cur.next = list1;
                 list1 = list1.next;
             } else {
@@ -62,24 +33,28 @@ public class 链表 {
     }
 
 
+
     /**
-     * LCR 140. 训练计划 II
-     * 力扣链接：<a href="https://leetcode.cn/problems/lian-biao-zhong-dao-shu-di-kge-jie-dian-lcof/">LCR 140. 训练计划 II</a>
-     * 核心思路：快指针先走 cnt 步，再和慢指针一起走；快指针到尾时，慢指针正好指向倒数第 cnt 个节点。
-     * Tips：这类“倒数第 k 个”题，本质就是固定双指针间距。
+     * 83. 删除排序链表中的重复元素
+     * 力扣链接：<a href="https://leetcode.cn/problems/remove-duplicates-from-sorted-list/">83. 删除排序链表中的重复元素</a>
+     * 核心思路：排序链表中的重复值一定相邻，遍历时遇到相同值就直接跳过下一个节点。
+     * Tips：先判断当前节点和 next 是否相同，这样可以原地去重，不需要额外空间。
      */
-    public ListNode trainingPlan(ListNode head, int cnt) {
-        ListNode fast = head;
-        ListNode slow = head;
-        for (int i = 0; i < cnt; i++) {
-            fast = fast.next;
+    public ListNode deleteDuplicates(ListNode head) {
+        if (head == null) {
+            return head;
         }
-        while (fast != null){
-            fast = fast.next;
-            slow = slow.next;
+        ListNode cur = head;
+        while (cur != null && cur.next != null) {
+            if (cur.val == cur.next.val) {
+                cur.next = cur.next.next;
+            } else {
+                cur = cur.next;
+            }
         }
-        return slow;
+        return head;
     }
+
 
 
     /**
@@ -96,7 +71,7 @@ public class 链表 {
         for (int i = 0; i <= n; i++) {
             fast = fast.next;
         }
-        while (fast != null){
+        while (fast != null) {
             fast = fast.next;
             slow = slow.next;
         }
@@ -106,26 +81,26 @@ public class 链表 {
     }
 
 
+
     /**
-     * 83. 删除排序链表中的重复元素
-     * 力扣链接：<a href="https://leetcode.cn/problems/remove-duplicates-from-sorted-list/">83. 删除排序链表中的重复元素</a>
-     * 核心思路：排序链表中的重复值一定相邻，遍历时遇到相同值就直接跳过下一个节点。
-     * Tips：先判断当前节点和 next 是否相同，这样可以原地去重，不需要额外空间。
+     * LCR 140. 训练计划 II
+     * 力扣链接：<a href="https://leetcode.cn/problems/lian-biao-zhong-dao-shu-di-kge-jie-dian-lcof/">LCR 140. 训练计划 II</a>
+     * 核心思路：快指针先走 cnt 步，再和慢指针一起走；快指针到尾时，慢指针正好指向倒数第 cnt 个节点。
+     * Tips：这类“倒数第 k 个”题，本质就是固定双指针间距。
      */
-    public ListNode deleteDuplicates(ListNode head) {
-        if (head == null){
-            return head;
+    public ListNode trainingPlan(ListNode head, int cnt) {
+        ListNode fast = head;
+        ListNode slow = head;
+        for (int i = 0; i < cnt; i++) {
+            fast = fast.next;
         }
-        ListNode cur = head;
-        while (cur != null && cur.next != null){
-            if (cur.val == cur.next.val){
-                cur.next = cur.next.next;
-            } else {
-                cur = cur.next;
-            }
+        while (fast != null) {
+            fast = fast.next;
+            slow = slow.next;
         }
-        return head;
+        return slow;
     }
+
 
 
     /**
@@ -135,55 +110,19 @@ public class 链表 {
      * Tips：判环题先写 while (fast != null && fast.next != null)，避免空指针。
      */
     public boolean hasCycle(ListNode head) {
-        if (head == null || head.next == null){
+        if (head == null || head.next == null) {
             return false;
         }
         ListNode fast = head;
         ListNode slow = head;
-        while (fast != null && fast.next != null){
+        while (fast != null && fast.next != null) {
             fast = fast.next.next;
             slow = slow.next;
-            if (slow == fast){
+            if (slow == fast) {
                 return true;
             }
         }
         return false;
-    }
-
-
-    /**
-     * 25. K 个一组翻转链表
-     * 力扣链接：<a href="https://leetcode.cn/problems/reverse-nodes-in-k-group/">25. K 个一组翻转链表</a>
-     * 核心思路：每次先判断剩余节点是否满 k 个，满足时再做局部反转，不足 k 个则原样保留。
-     * Tips：这题通常拆成“找分组边界 + 反转区间 + 重新接回”三个步骤来写最稳。
-     */
-    public ListNode reverseKGroup(ListNode head, int k) {
-        ListNode tail = head;
-        for (int i = 0; i < k; i++) {
-            if (tail == null){
-                return head;
-            }
-            tail = tail.next;
-        }
-
-        ListNode newHead = reverK(head,tail);
-
-        head.next = reverseKGroup(tail,k); // head变成当前链表的尾部
-
-        return newHead;
-
-    }
-
-    private ListNode reverK(ListNode head, ListNode tail) {
-        ListNode cur = head;
-        ListNode pre = null;
-        while (cur != tail){
-            ListNode temp = cur.next;
-            cur.next = pre;
-            pre = cur;
-            cur = temp;
-        }
-        return pre;
     }
 
 
@@ -195,31 +134,60 @@ public class 链表 {
      * Tips：记住结论“头到入环点 = 相遇点到入环点”，这题就会非常顺。
      */
     public ListNode detectCycle(ListNode head) {
-        if (head == null || head.next == null){
+        if (head == null || head.next == null) {
             return head;
         }
         ListNode fast = head;
         ListNode slow = head;
         boolean flag = false;
-        while (fast != null && fast.next != null){
+        while (fast != null && fast.next != null) {
             fast = fast.next.next;
             slow = slow.next;
-            if (fast == slow){
+            if (fast == slow) {
                 flag = true;
                 break;
             }
         }
-        if (!flag){
+        if (!flag) {
             return null;
         }
         slow = head;
-        while (slow != fast){
+        while (slow != fast) {
             fast = fast.next;
             slow = slow.next;
         }
 
         return slow;
     }
+
+
+
+    /**
+     * 92. 反转链表 II
+     * 力扣链接：<a href="https://leetcode.cn/problems/reverse-linked-list-ii/">92. 反转链表 II</a>
+     * 核心思路：先找到待反转区间前一个节点 pre，再用头插法把区间内节点逐个插到 pre 后面。
+     * Tips：区间反转题优先考虑虚拟头结点 dummy，这样 left = 1 时也不用单独分类。
+     */
+    public ListNode reverseBetween(ListNode head, int left, int right) {
+        if (head == null) {
+            return head;
+        }
+        ListNode dummy = new ListNode(-1);
+        dummy.next = head;
+        ListNode pre = dummy;
+        for (int i = 0; i < left - 1; i++) {
+            pre = pre.next;
+        }
+        ListNode cur = pre.next;
+        for (int i = 0; i < right - left; i++) {
+            ListNode temp = cur.next;
+            cur.next = temp.next;
+            temp.next = pre.next;
+            pre.next = temp;
+        }
+        return dummy.next;
+    }
+
 
 
     /**
@@ -229,23 +197,62 @@ public class 链表 {
      * Tips：这里的奇偶指的是节点编号，不是节点值。
      */
     public ListNode oddEvenList(ListNode head) {
-        if (head == null || head.next == null){
+        if (head == null || head.next == null) {
             return head;
         }
         ListNode odd = head;
         ListNode even = head.next;
         ListNode evenHead = head.next;
 
-        while (even != null && even.next != null){
+        while (even != null && even.next != null) {
             odd.next = even.next;
             odd = odd.next;
             even.next = odd.next;
             even = even.next;
         }
-        odd.next = evenHead; // 奇数链尾 → 偶数链头
+        odd.next = evenHead;
 
         return head;
     }
+
+
+
+    /**
+     * 25. K 个一组翻转链表
+     * 力扣链接：<a href="https://leetcode.cn/problems/reverse-nodes-in-k-group/">25. K 个一组翻转链表</a>
+     * 核心思路：每次先判断剩余节点是否满 k 个，满足时再做局部反转，不足 k 个则原样保留。
+     * Tips：这题通常拆成“找分组边界 + 反转区间 + 重新接回”三个步骤来写最稳。
+     */
+    public ListNode reverseKGroup(ListNode head, int k) {
+        ListNode tail = head;
+        for (int i = 0; i < k; i++) {
+            if (tail == null) {
+                return head;
+            }
+            tail = tail.next;
+        }
+
+        ListNode newHead = reverK(head, tail);
+
+        head.next = reverseKGroup(tail, k);
+
+        return newHead;
+    }
+
+
+
+    private ListNode reverK(ListNode head, ListNode tail) {
+        ListNode cur = head;
+        ListNode pre = null;
+        while (cur != tail) {
+            ListNode temp = cur.next;
+            cur.next = pre;
+            pre = cur;
+            cur = temp;
+        }
+        return pre;
+    }
+
 
 
     /**
@@ -255,23 +262,23 @@ public class 链表 {
      * Tips：这题是“找中点 + 反转链表 + 合并链表”三种基础操作的组合题，值得反复练。
      */
     public void reorderList(ListNode head) {
-        // 边界处理：空链表/只有1个节点，无需重排
         if (head == null || head.next == null) {
             return;
         }
         ListNode fast = head;
         ListNode slow = head;
-        while (fast.next != null && fast.next.next != null){
+        while (fast.next != null && fast.next.next != null) {
             fast = fast.next.next;
             slow = slow.next;
         }
         ListNode first = head;
         ListNode second = slow.next;
-        slow.next = null; // 断开前后段（关键）
+        slow.next = null;
 
-         second = reverseList(second);
-         merge(first,second);
+        second = reverseList(second);
+        merge(first, second);
     }
+
 
 
     /**
@@ -282,7 +289,7 @@ public class 链表 {
     private ListNode reverseList(ListNode head) {
         ListNode pre = null;
         ListNode cur = head;
-        while (cur != null){
+        while (cur != null) {
             ListNode temp = cur.next;
             cur.next = pre;
             pre = cur;
@@ -292,6 +299,7 @@ public class 链表 {
     }
 
 
+
     /**
      * 143. 重排链表的辅助方法：交叉拼接前后两段链表。
      * 力扣链接：<a href="https://leetcode.cn/problems/reorder-list/">143. 重排链表</a>
@@ -299,7 +307,7 @@ public class 链表 {
      * Tips：链表重连前先存临时指针，否则很容易把后续节点丢掉。
      */
     private void merge(ListNode l1, ListNode l2) {
-        while (l1 != null && l2 != null){
+        while (l1 != null && l2 != null) {
             ListNode temp1 = l1.next;
             ListNode temp2 = l2.next;
             l1.next = l2;
@@ -310,6 +318,7 @@ public class 链表 {
     }
 
 
+
     /**
      * 23. 合并 K 个升序链表
      * 力扣链接：<a href="https://leetcode.cn/problems/merge-k-sorted-lists/">23. 合并 K 个升序链表</a>
@@ -317,11 +326,12 @@ public class 链表 {
      * Tips：把 k 路合并降成多次两两合并，复杂度能从朴素解法优化到 O(N log k)。
      */
     public ListNode mergeKLists(ListNode[] lists) {
-        if (lists == null || lists.length == 0){
+        if (lists == null || lists.length == 0) {
             return null;
         }
-        return mergeK(lists,0,lists.length-1);
+        return mergeK(lists, 0, lists.length - 1);
     }
+
 
 
     /**
@@ -330,14 +340,15 @@ public class 链表 {
      * 核心思路：不断二分区间，直到区间里只剩一条链表。
      */
     private ListNode mergeK(ListNode[] lists, int left, int right) {
-        if (left == right){
+        if (left == right) {
             return lists[left];
         }
-        int mid = left + (right - left)/2;
-        ListNode l1 = mergeK(lists,left,mid);
-        ListNode l2 = mergeK(lists,mid+1,right);
-       return mergeTwo(l1,l2);
+        int mid = left + (right - left) / 2;
+        ListNode l1 = mergeK(lists, left, mid);
+        ListNode l2 = mergeK(lists, mid + 1, right);
+        return mergeTwo(l1, l2);
     }
+
 
 
     /**
@@ -348,8 +359,8 @@ public class 链表 {
     private ListNode mergeTwo(ListNode l1, ListNode l2) {
         ListNode dummy = new ListNode(-1);
         ListNode cur = dummy;
-        while (l1 != null && l2 != null){
-            if (l1.val <= l2.val){
+        while (l1 != null && l2 != null) {
+            if (l1.val <= l2.val) {
                 cur.next = l1;
                 l1 = l1.next;
             } else {
@@ -363,6 +374,7 @@ public class 链表 {
     }
 
 
+
     /**
      * 23. 合并 K 个升序链表
      * 力扣链接：<a href="https://leetcode.cn/problems/merge-k-sorted-lists/">23. 合并 K 个升序链表</a>
@@ -373,25 +385,22 @@ public class 链表 {
         if (lists == null || lists.length == 0) {
             return null;
         }
-       PriorityQueue<ListNode> pq = new PriorityQueue<>(((a,b )-> a.val- b.val));
-        for (ListNode node : lists){
-            if (node != null){
+        PriorityQueue<ListNode> pq = new PriorityQueue<>(((a, b) -> a.val - b.val));
+        for (ListNode node : lists) {
+            if (node != null) {
                 pq.offer(node);
             }
         }
         ListNode dummy = new ListNode(-1);
         ListNode cur = dummy;
-        while (!pq.isEmpty()){
+        while (!pq.isEmpty()) {
             ListNode node = pq.poll();
             cur.next = node;
             cur = cur.next;
-            if (node.next != null){
+            if (node.next != null) {
                 pq.offer(node.next);
             }
         }
         return dummy.next;
     }
-
-
-
 }

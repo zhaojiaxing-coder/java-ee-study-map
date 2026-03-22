@@ -1,13 +1,17 @@
+/**
+ * 刷题定位：字符串扫描、切分、进位模拟与边界处理。
+ * 本章刷题顺序：基础模拟 -> 进位与比较 -> 输入清洗 -> 边界处理 -> 贪心栈变体。
+ */
 public class 字符串 {
 
     /**
-     * 5. 最长回文子串
-     * 力扣链接：<a href="https://leetcode.cn/problems/longest-palindromic-substring/">5. 最长回文子串</a>
-     * 核心思路：面试里最自然的切入点是枚举回文中心，再向两边扩展。这样既容易解释奇偶长度两种情况，也能把状态转移讲得比纯 DP 更直观。
-     * 面试关注点：奇偶中心要不要分开写、边界越界如何收口、中心扩展和 DP 的取舍。
-     * Tips：回文子串优先想中心扩展。
+     * 14. 最长公共前缀
+     * 力扣链接：<a href="https://leetcode.cn/problems/longest-common-prefix/">14. 最长公共前缀</a>
+     * 核心思路：最长公共前缀 这题可以从“字符串”里的常见套路切入。先判断字符串是按字符流顺序扫描，还是按片段切分比较。把空格、前导零、分隔符这些边界统一后，再用模拟、双指针或栈推进。
+     * 面试关注点：最长公共前缀 这题面试里常追问空串、前导零、连续分隔符以及字符分类规则是否处理严谨，以及为什么当前写法能稳定达到题目要求的复杂度。
+     * Tips：最长公共前缀 的记忆点：字符串题先把输入格式统一处理。
      */
-    public String longestPalindrome(String s) {
+    public String longestCommonPrefix(String[] strs) {
         return null;
     }
 
@@ -23,6 +27,17 @@ public class 字符串 {
     }
 
     /**
+     * 43. 字符串相乘
+     * 力扣链接：<a href="https://leetcode.cn/problems/multiply-strings/">43. 字符串相乘</a>
+     * 核心思路：字符串相乘 这题可以从“字符串”里的常见套路切入。先判断字符串是按字符流顺序扫描，还是按片段切分比较。把空格、前导零、分隔符这些边界统一后，再用模拟、双指针或栈推进。
+     * 面试关注点：每一位乘积落在哪两个下标、进位传播顺序、前导零结果如何清理。
+     * Tips：乘积落点先算位置，再统一处理进位。
+     */
+    public String multiply(String num1, String num2) {
+        return null;
+    }
+
+    /**
      * 151. 翻转字符串里的单词
      * 力扣链接：<a href="https://leetcode.cn/problems/reverse-words-in-a-string/">151. 翻转字符串里的单词</a>
      * 核心思路：重点不是单纯 reverse，而是先统一多余空格，再按单词重组顺序。面试里常见写法是从后往前找单词，或者整体翻转后再局部翻转。
@@ -30,17 +45,6 @@ public class 字符串 {
      * Tips：先清空格，再调单词顺序。
      */
     public String reverseWords(String s) {
-        return null;
-    }
-
-    /**
-     * 14. 最长公共前缀
-     * 力扣链接：<a href="https://leetcode.cn/problems/longest-common-prefix/">14. 最长公共前缀</a>
-     * 核心思路：最长公共前缀 这题可以从“字符串”里的常见套路切入。先判断字符串是按字符流顺序扫描，还是按片段切分比较。把空格、前导零、分隔符这些边界统一后，再用模拟、双指针或栈推进。
-     * 面试关注点：最长公共前缀 这题面试里常追问空串、前导零、连续分隔符以及字符分类规则是否处理严谨，以及为什么当前写法能稳定达到题目要求的复杂度。
-     * Tips：最长公共前缀 的记忆点：字符串题先把输入格式统一处理。
-     */
-    public String longestCommonPrefix(String[] strs) {
         return null;
     }
 
@@ -56,17 +60,6 @@ public class 字符串 {
     }
 
     /**
-     * 43. 字符串相乘
-     * 力扣链接：<a href="https://leetcode.cn/problems/multiply-strings/">43. 字符串相乘</a>
-     * 核心思路：字符串相乘 这题可以从“字符串”里的常见套路切入。先判断字符串是按字符流顺序扫描，还是按片段切分比较。把空格、前导零、分隔符这些边界统一后，再用模拟、双指针或栈推进。
-     * 面试关注点：每一位乘积落在哪两个下标、进位传播顺序、前导零结果如何清理。
-     * Tips：乘积落点先算位置，再统一处理进位。
-     */
-    public String multiply(String num1, String num2) {
-        return null;
-    }
-
-    /**
      * 8. 字符串转换整数 (atoi)
      * 力扣链接：<a href="https://leetcode.cn/problems/string-to-integer-atoi/">8. 字符串转换整数 (atoi)</a>
      * 核心思路：这题真正考的是边界处理：前导空格、正负号、非数字截断和 32 位溢出。先按字符流线性扫描，再在累积阶段做越界保护会更稳。
@@ -75,6 +68,17 @@ public class 字符串 {
      */
     public int myAtoi(String s) {
         return 0;
+    }
+
+    /**
+     * 5. 最长回文子串
+     * 力扣链接：<a href="https://leetcode.cn/problems/longest-palindromic-substring/">5. 最长回文子串</a>
+     * 核心思路：面试里最自然的切入点是枚举回文中心，再向两边扩展。这样既容易解释奇偶长度两种情况，也能把状态转移讲得比纯 DP 更直观。
+     * 面试关注点：奇偶中心要不要分开写、边界越界如何收口、中心扩展和 DP 的取舍。
+     * Tips：回文子串优先想中心扩展。
+     */
+    public String longestPalindrome(String s) {
+        return null;
     }
 
     /**
