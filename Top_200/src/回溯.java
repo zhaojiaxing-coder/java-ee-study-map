@@ -1,0 +1,134 @@
+import java.util.*;
+
+public class 回溯 {
+
+
+    /**
+     * 46. 全排列
+     * 力扣链接：<a href="https://leetcode.cn/problems/permutations/">46. 全排列</a>
+     * 题型标签：回溯、排列
+     * 核心思路：先定义一层递归代表什么选择，再把路径、可选集合和终止条件讲清楚。真正拉开差距的是剪枝和去重：什么时候可以提前停，什么时候必须继续试。
+     * 面试关注点：递归树的层和枝怎么定义、哪些分支能提前剪掉、去重条件写在何处。
+     * Tips：路径、选择、结束条件三件事先说清。
+     */
+    public List<List<Integer>> permute(int[] nums) {
+        return null;
+    }
+
+
+    /**
+     * 93. 复原IP地址
+     * 力扣链接：<a href="https://leetcode.cn/problems/restore-ip-addresses/">93. 复原IP地址</a>
+     * 题型标签：回溯、搜索
+     * 核心思路：先定义一层递归代表什么选择，再把路径、可选集合和终止条件讲清楚。真正拉开差距的是剪枝和去重：什么时候可以提前停，什么时候必须继续试。
+     * 面试关注点：递归树的层和枝怎么定义、哪些分支能提前剪掉、去重条件写在何处。
+     * Tips：路径、选择、结束条件三件事先说清。
+     */
+    public List<String> restoreIpAddresses(String s) {
+        return null;
+    }
+
+
+    /**
+     * 22. 括号生成
+     * 力扣链接：<a href="https://leetcode.cn/problems/generate-parentheses/">22. 括号生成</a>
+     * 题型标签：栈、模拟
+     * 核心思路：先定义一层递归代表什么选择，再把路径、可选集合和终止条件讲清楚。真正拉开差距的是剪枝和去重：什么时候可以提前停，什么时候必须继续试。
+     * 面试关注点：递归树的层和枝怎么定义、哪些分支能提前剪掉、去重条件写在何处。
+     * Tips：路径、选择、结束条件三件事先说清。
+     */
+    public List<String> generateParenthesis(int n) {
+        return null;
+    }
+
+
+    /**
+     * 78. 子集
+     * 力扣链接：<a href="https://leetcode.cn/problems/subsets/">78. 子集</a>
+     * 题型标签：回溯、搜索
+     * 核心思路：先定义一层递归代表什么选择，再把路径、可选集合和终止条件讲清楚。真正拉开差距的是剪枝和去重：什么时候可以提前停，什么时候必须继续试。
+     * 面试关注点：递归树的层和枝怎么定义、哪些分支能提前剪掉、去重条件写在何处。
+     * Tips：路径、选择、结束条件三件事先说清。
+     */
+    public List<List<Integer>> subsets(int[] nums) {
+        return null;
+    }
+
+
+    /**
+     * 39. 组合总和
+     * 力扣链接：<a href="https://leetcode.cn/problems/combination-sum/">39. 组合总和</a>
+     * 题型标签：回溯、搜索
+     * 核心思路：先定义一层递归代表什么选择，再把路径、可选集合和终止条件讲清楚。真正拉开差距的是剪枝和去重：什么时候可以提前停，什么时候必须继续试。
+     * 面试关注点：递归树的层和枝怎么定义、哪些分支能提前剪掉、去重条件写在何处。
+     * Tips：路径、选择、结束条件三件事先说清。
+     */
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        return null;
+    }
+
+
+    /**
+     * 79. 单词搜索
+     * 力扣链接：<a href="https://leetcode.cn/problems/word-search/">79. 单词搜索</a>
+     * 题型标签：回溯、搜索
+     * 核心思路：先定义一层递归代表什么选择，再把路径、可选集合和终止条件讲清楚。真正拉开差距的是剪枝和去重：什么时候可以提前停，什么时候必须继续试。
+     * 面试关注点：递归树的层和枝怎么定义、哪些分支能提前剪掉、去重条件写在何处。
+     * Tips：路径、选择、结束条件三件事先说清。
+     */
+    public boolean exist(char[][] board, String word) {
+        return false;
+    }
+
+
+    /**
+     * 47. 全排列 II
+     * 力扣链接：<a href="https://leetcode.cn/problems/permutations-ii/">47. 全排列 II</a>
+     * 题型标签：回溯、排列
+     * 核心思路：先定义一层递归代表什么选择，再把路径、可选集合和终止条件讲清楚。真正拉开差距的是剪枝和去重：什么时候可以提前停，什么时候必须继续试。
+     * 面试关注点：递归树的层和枝怎么定义、哪些分支能提前剪掉、去重条件写在何处。
+     * Tips：路径、选择、结束条件三件事先说清。
+     */
+    public List<List<Integer>> permuteUnique(int[] nums) {
+        return null;
+    }
+
+
+    /**
+     * 40. 组合总和 II
+     * 力扣链接：<a href="https://leetcode.cn/problems/combination-sum-ii/">40. 组合总和 II</a>
+     * 题型标签：回溯、搜索
+     * 核心思路：先定义一层递归代表什么选择，再把路径、可选集合和终止条件讲清楚。真正拉开差距的是剪枝和去重：什么时候可以提前停，什么时候必须继续试。
+     * 面试关注点：递归树的层和枝怎么定义、哪些分支能提前剪掉、去重条件写在何处。
+     * Tips：路径、选择、结束条件三件事先说清。
+     */
+    public List<List<Integer>> combinationSum2(int[] candidates, int target) {
+        return null;
+    }
+
+
+    /**
+     * 51. N皇后
+     * 力扣链接：<a href="https://leetcode.cn/problems/n-queens/">51. N皇后</a>
+     * 题型标签：回溯、搜索
+     * 核心思路：先定义一层递归代表什么选择，再把路径、可选集合和终止条件讲清楚。真正拉开差距的是剪枝和去重：什么时候可以提前停，什么时候必须继续试。
+     * 面试关注点：递归树的层和枝怎么定义、哪些分支能提前剪掉、去重条件写在何处。
+     * Tips：路径、选择、结束条件三件事先说清。
+     */
+    public List<List<String>> solveNQueens(int n) {
+        return null;
+    }
+
+
+    /**
+     * 679. 24 点游戏
+     * 力扣链接：<a href="https://leetcode.cn/problems/24-game/">679. 24 点游戏</a>
+     * 题型标签：回溯、搜索
+     * 核心思路：先定义一层递归代表什么选择，再把路径、可选集合和终止条件讲清楚。真正拉开差距的是剪枝和去重：什么时候可以提前停，什么时候必须继续试。
+     * 面试关注点：递归树的层和枝怎么定义、哪些分支能提前剪掉、去重条件写在何处。
+     * Tips：路径、选择、结束条件三件事先说清。
+     */
+    public boolean judgePoint24(int[] cards) {
+        return false;
+    }
+}

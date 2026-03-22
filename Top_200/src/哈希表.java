@@ -76,11 +76,11 @@ public class 哈希表 {
 
     public int subarraySum(int[] nums, int k) {
         HashMap<Integer,Integer> map = new HashMap<>();
-
+        return 0;
     }
 
     public int longestConsecutive(int[] nums) {
-
+        return 0;
     }
 
 
