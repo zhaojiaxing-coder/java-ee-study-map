@@ -1,4 +1,4 @@
-import java.util.*;
+import java.util.List;
 
 /**
  * 刷题定位：数组原地操作、相向双指针与排序后夹逼的高频模板。
@@ -17,7 +17,39 @@ public class 数组与双指针 {
      * Tips：先过滤无关字符，再首尾对撞。
      */
     public boolean isPalindrome(String s) {
-        return false;
+        // 边界条件：空字符串/全无效字符都是回文串
+        if (s == null || s.length() == 0) {
+            return true;
+        }
+
+        int n = s.length();
+        int left = 0;
+        int right = n - 1;
+        while (right > left) {
+            // 左指针跳过非字母数字字符
+            while (left < right && !Character.isLetterOrDigit(s.charAt(left))) {
+                left++;
+            }
+            // 右指针跳过非字母数字字符
+            while (left < right && !Character.isLetterOrDigit(s.charAt(right))) {
+                right--;
+            }
+
+            // 此时left/right指向有效字符，或left >= right（循环终止）
+            if (left < right) {
+                // 统一转小写后比较
+                char leftChar = Character.toLowerCase(s.charAt(left));
+                char rightChar = Character.toLowerCase(s.charAt(right));
+                if (leftChar != rightChar) {
+                    return false; // 有一对不相等，直接返回false
+                }
+                // 指针继续移动
+                left++;
+                right--;
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -29,7 +61,21 @@ public class 数组与双指针 {
      * Tips：倒着填，永远不会覆盖未处理值。
      */
     public void merge(int[] nums1, int m, int[] nums2, int n) {
+        int index1 = m - 1;
+        int index2 = n - 1;
+        int index = m + n - 1;
+        while (index1 >= 0 && index2 >= 0) {
+            if (nums1[index1] > nums2[index2]) {
+                nums1[index--] = nums1[index1--];
+            } else {
+                nums1[index--] = nums2[index2--];
+            }
+        }
+        while (index2 >= 0) {
+            nums1[index--] = nums2[index2--];
+        }
     }
+
 
     /**
      * 26. 删除排序数组中的重复项
@@ -40,7 +86,14 @@ public class 数组与双指针 {
      * Tips：慢指针写答案，快指针找新值。
      */
     public int removeDuplicates(int[] nums) {
-        return 0;
+        int slow = 1;
+        for (int i = 1; i < nums.length; i++) {
+            if (nums[i] != nums[i - 1]) {
+                nums[slow] = nums[i];
+                slow++;
+            }
+        }
+        return slow;
     }
 
     /**
@@ -52,6 +105,15 @@ public class 数组与双指针 {
      * Tips：把非零稳定压前面，后面统一补零。
      */
     public void moveZeroes(int[] nums) {
+        int j = 0;
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] != 0) {
+                int temp = nums[j];
+                nums[j] = nums[i];
+                nums[i] = temp;
+                j++;
+            }
+        }
     }
 
     /**
@@ -62,8 +124,25 @@ public class 数组与双指针 {
      * 面试关注点：奇偶判定条件怎么写最稳、左右指针各自何时停下、交换后是否需要继续移动，以及题目是否要求稳定顺序。
      * Tips：奇偶划分类题，先写“左找偶、右找奇、然后交换”。
      */
-    public int[] exchange(int[] nums) {
-        return new int[0];
+    public int[] trainingPlan(int[] nums) {
+        int left = 0;
+        int right = nums.length - 1;
+        while (right > left) {
+            while (right > left && nums[left] % 2 == 1) {
+                left++;
+            }
+            while (right > left && nums[right] % 2 == 0) {
+                right--;
+            }
+            swapLR(nums, left, right);
+        }
+        return nums;
+    }
+
+    private void swapLR(int[] nums, int left, int right) {
+        int temp = nums[left];
+        nums[left] = nums[right];
+        nums[right] = temp;
     }
 
     /**
@@ -75,6 +154,7 @@ public class 数组与双指针 {
      * Tips：荷兰国旗三分区。
      */
     public void sortColors(int[] nums) {
+//       todo : 放弃
     }
 
     // 相向夹逼与排序枚举
@@ -88,7 +168,18 @@ public class 数组与双指针 {
      * Tips：容器题只移动短板。
      */
     public int maxArea(int[] height) {
-        return 0;
+        int left = 0, right = height.length - 1;
+        int ret = 0;
+        while (right > left) {
+            int area = (right - left + 1) * Math.min(height[left], height[right]);
+            ret = Math.max(ret, area);
+            if (height[left] > height[right]) {
+                right--;
+            } else {
+                left++;
+            }
+        }
+        return ret;
     }
 
     /**
