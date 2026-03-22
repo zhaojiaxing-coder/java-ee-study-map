@@ -179,7 +179,27 @@ public class 哈希表 {
      * Tips：子数组和等于 k，先写公式：pre[j] - pre[i] = k。
      */
     public int subarraySum(int[] nums, int k) {
+        // 哈希表：key=前缀和，value=该前缀和出现的次数
         HashMap<Integer, Integer> map = new HashMap<>();
-        return 0;
+        // 初始化：前缀和0出现1次（对应preSum[0]=0）
+        map.put(0, 1);
+
+        int count = 0; // 记录满足条件的子数组数量
+        int preSum = 0; // 当前前缀和（无需数组，用变量滚动计算，节省空间）
+
+        for (int num : nums) {
+            // 1. 计算当前前缀和（滚动更新，等价于preSum[i]）
+            preSum += num;
+
+            // 2. 核心：找之前出现过的「preSum - k」的次数，累加到count
+            if (map.containsKey(preSum - k)) {
+                count += map.get(preSum - k);
+            }
+
+            // 3. 将当前前缀和存入哈希表（次数+1）
+            map.put(preSum, map.getOrDefault(preSum, 0) + 1);
+        }
+
+        return count;
     }
 }
