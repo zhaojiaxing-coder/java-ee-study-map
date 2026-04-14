@@ -1,0 +1,5 @@
+# Ignore everything in this directory tree.
+*
+
+# Keep this file so the ignore rule can be committed.
+!.gitignore
