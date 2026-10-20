@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <sub><code>577</code> 个 Java 文件 · <code>1978</code> 个文件 · <code>21</code> 个 Maven 模块 · <code>60+</code> 个独立练习目录</sub>
+  <sub><code>577</code> 个 Java 文件 · <code>1977</code> 个文件 · <code>21</code> 个 Maven 模块 · <code>60+</code> 个独立练习目录</sub>
 </p>
 
 ---
