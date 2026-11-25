@@ -1,22 +1,38 @@
 # Java EE Study Map
 
 <p align="center">
-  <b>不是一个项目，而是一张从数据结构到 Spring Boot 的 Java 学习地图。</b><br/>
-  <sub>60+ 个独立练习工程 · 数据结构 / 算法 / Java 基础 / 并发 / OS / 网络 / 数据库 / Servlet / Spring</sub>
+  <b>按主题组织的 Java 学习代码库。</b><br/>
+  <sub>Java 学习地图 · 数据结构/算法 → Java 进阶/并发 → 操作系统/网络/数据库 → Servlet/Spring → 完整项目</sub>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Java-8%20%7C%2017-orange?style=flat-square&logo=openjdk&logoColor=white" alt="Java 8 / 17">
+  <a href="https://gitee.com/have-a-cup-of-java11/java-ee_-test_-code"><img src="https://gitee.com/have-a-cup-of-java11/java-ee_-test_-code/badge/star.svg?theme=dark" alt="Gitee Star"></a>
+  <a href="https://gitee.com/have-a-cup-of-java11/java-ee_-test_-code"><img src="https://gitee.com/have-a-cup-of-java11/java-ee_-test_-code/badge/fork.svg?theme=dark" alt="Gitee Fork"></a>
+  <br/>
+  <img src="https://img.shields.io/badge/Java-8%20/%2017-2F74C0?style=flat-square&logo=openjdk&logoColor=white" alt="Java">
   <img src="https://img.shields.io/badge/Maven-3.8+-C71A36?style=flat-square&logo=apachemaven&logoColor=white" alt="Maven">
-  <img src="https://img.shields.io/badge/Spring%20Boot-2.x%20%7C%203.x-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot">
+  <img src="https://img.shields.io/badge/Spring%20Boot-2.x%20/%203.x-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring%20Boot">
   <img src="https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL">
   <img src="https://img.shields.io/badge/Servlet-3.1-000000?style=flat-square" alt="Servlet">
-  <img src="https://img.shields.io/badge/JDBC-MyBatis-000000?style=flat-square" alt="JDBC / MyBatis">
+  <img src="https://img.shields.io/badge/MyBatis--1A9C83?style=flat-square" alt="MyBatis">
 </p>
 
 <p align="center">
-  <sub><code>577</code> 个 Java 文件 · <code>1977</code> 个文件 · <code>21</code> 个 Maven 模块 · <code>60+</code> 个独立练习目录</sub>
+  <sub><code>577 个 Java 文件</code> · <code>1977 个文件</code> · <code>21 个 Maven 模块</code> · <code>60+ 个独立练习目录</code></sub>
 </p>
+
+---
+
+## 流程
+
+```mermaid
+flowchart LR
+  A["语言与数据结构<br/>ArrayList · BinaryTree · Sort"] --> B["算法<br/>Top_200 · 滑动窗口 · 动态规划"]
+  B --> C["Java 进阶<br/>Thread · IO · 网络 · 反射"]
+  C --> D["计算机基础<br/>HD_OS · hd-internet · hd-database"]
+  D --> E["Web 与框架<br/>Servlet → Spring MVC → Spring Boot → MyBatis"]
+  E --> F["完整项目<br/>spring-blog · spring-book · Blog_System"]
+```
 
 ---
 
