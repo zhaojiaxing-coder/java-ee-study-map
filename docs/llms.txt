@@ -1,0 +1,31 @@
+# Java EE Study Map
+
+> 按主题组织的 Java 学习代码库：数据结构与算法、Java 进阶、计算机基础、Servlet/Spring、完整项目。577 个 Java 文件、21 个 Maven 模块、60 个独立练习目录，不构成统一构建，按目录进入。
+
+## 核心概念
+
+- **目录即主题**：一个目录通常是一个独立练习（算法题、数据结构实现、课程实验或 Spring Boot 小项目）。
+- **两种工程形态**：含 `pom.xml` 的 Maven 模块（21 个）与只有 `src/` 的 IDEA 工程。
+- **完整项目**：`spring-blog`（Spring Boot 3 + MyBatis-Plus + JWT 博客系统）、`spring-book`（图书借阅管理）。
+- **计算机基础实验**：`hd-os`（银行家算法、进程调度）、`hd-internet`（Socket/HTTP 服务器）、`hd-database`（简易 DBMS）。
+
+## 推荐路径
+
+1. 数据结构与算法：`ArrayList`、`LinkedList`、`Stack`、`Queue`、`BinaryTree`、`Sort`、`Top_200`
+2. Java 进阶：`Thread`、`offer-tread`、`File_IO`、`NetWork_Programming`、`myreflect`
+3. 计算机基础：`hd-os`、`hd-internet`、`hd-database`、`HD_DS`
+4. Web 与框架：`Hello_Servlet` → `SpringMVC_Demo` → `SpringBoot-Demo` → `Mybaits_Demo2`
+5. 完整项目：`spring-blog`、`spring-book`、`Blog_System`
+
+## 运行
+
+- Maven 模块：`cd <目录> && mvn spring-boot:run` 或 `mvn clean package`
+- IDEA 工程：直接打开目录，运行 `src` 下的 `main`
+- 需要 MySQL 的模块：`spring-blog`、`spring-book`、`Blog_System`、`hd-database`；密码默认 `${DB_PASSWORD:123456}`
+
+## 文档
+
+- README：学习地图与模块索引
+- CONTRIBUTING：提交约定
+- SECURITY：安全边界与报告渠道
+- CHANGELOG：变更记录

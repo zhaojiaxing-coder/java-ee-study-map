@@ -1,5 +1,16 @@
 out/
 target/
+build/
 *.class
+*.jar
+!jdbc/lib/*.jar
 logs/
+*.log
 .idea/
+*.iml
+.vscode/
+.DS_Store
+node_modules/
+.env
+.env.*
+!.env.example

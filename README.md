@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <a href="https://gitee.com/have-a-cup-of-java11/java-ee_-test_-code"><img src="https://gitee.com/have-a-cup-of-java11/java-ee_-test_-code/badge/star.svg?theme=dark" alt="Gitee Star"></a>
-  <a href="https://gitee.com/have-a-cup-of-java11/java-ee_-test_-code"><img src="https://gitee.com/have-a-cup-of-java11/java-ee_-test_-code/badge/fork.svg?theme=dark" alt="Gitee Fork"></a>
+  <a href="https://github.com/zhaojiaxing-coder/java-ee-study-map"><img src="https://img.shields.io/github/stars/zhaojiaxing-coder/java-ee-study-map?style=flat-square&logo=github&label=Stars" alt="GitHub Stars"></a>
+  <a href="https://github.com/zhaojiaxing-coder/java-ee-study-map"><img src="https://img.shields.io/github/forks/zhaojiaxing-coder/java-ee-study-map?style=flat-square&logo=github&label=Forks" alt="GitHub Forks"></a>
   <br/>
   <img src="https://img.shields.io/badge/Java-8%20/%2017-2F74C0?style=flat-square&logo=openjdk&logoColor=white" alt="Java">
   <img src="https://img.shields.io/badge/Maven-3.8+-C71A36?style=flat-square&logo=apachemaven&logoColor=white" alt="Maven">
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <sub><code>577 个 Java 文件</code> · <code>1977 个文件</code> · <code>21 个 Maven 模块</code> · <code>60+ 个独立练习目录</code></sub>
+  <sub><code>577 个 Java 文件</code> · <code>1701 个文件</code> · <code>21 个 Maven 模块</code> · <code>60 个独立练习目录</code></sub>
 </p>
 
 ---
@@ -37,6 +37,8 @@ flowchart LR
 ---
 
 ## 这个仓库是什么
+
+**Java EE Study Map 是一份按主题组织的 Java 学习代码库**：从手写数据结构与算法，到 Java 并发、IO、网络，再到操作系统/数据库课程实验，最后到 Servlet、Spring MVC、Spring Boot、MyBatis 与两个完整业务项目。每个目录是一个独立练习，不构成统一构建，按需进入即可。
 
 这不是一个可以直接启动的单体应用，而是一个按主题沉淀的 **Java 学习代码库**。每个目录基本对应一个独立练习：有的是一道算法题，有的是一组数据结构实现，有的是课程实验，有的是一个能跑起来的 Spring Boot 小项目。
 
@@ -104,12 +106,14 @@ flowchart LR
 | `HD_Project` | Java 课程综合练习：继承、多态、接口、宠物商店等 |
 | `untitled` / `untitled1` / `untitled2` | IDE 默认名目录：面向对象、多态、动物模拟等零散练习 |
 | `J138` / `P1` / `Preactice` / `Test2` / `test` | 课程与课堂练习 |
+| `EE_TestDemo` | Java EE 课程示例与课堂练习 |
+| `jdbc` | JDBC 连接、增删改查与 MySQL 驱动练习 |
 
 ### 计算机基础
 
 | 目录 | 内容 |
 |---|---|
-| `HD_OS` | 内存管理、内存文件系统、银行家算法、进程调度、PCB |
+| `hd-os` | 内存管理、内存文件系统、银行家算法、进程调度、PCB |
 | `hd-internet` | Socket 客户端 / 服务端、CRC 校验、HTTP 服务器、请求处理 |
 | `hd-database` | 简易 DBMS：表、列、SQL 解析、DBManager |
 | `HD_DS` | 数据结构课程实验（链表、树、图等） |
@@ -164,6 +168,19 @@ mvn clean package && java -jar target/*.jar
 - **不追求统一构建**：不同目录的 JDK、Spring Boot、Maven 版本可能不同，这是学习过程留下的真实状态，不是多模块工程。
 - **部分目录是占位**：`code-rush`、`top200`、`demo2`、`Baidu` 等只有索引或配置文件，内容在其他目录或外部仓库。
 - **完整项目优先看两个**：如果想看工程化写法，直接从 `spring-blog` 和 `spring-book` 开始，不必逐个翻练习目录。
+- **数据库密码**：示例模块的 `application.yml` 使用 `${DB_PASSWORD:123456}`，默认值是本地开发占位，部署时请用环境变量覆盖。
+
+## 文档
+
+- [文档索引](docs/README.md)
+- [贡献指南](CONTRIBUTING.md)
+- [安全策略](SECURITY.md)
+- [变更记录](CHANGELOG.md)
+- [给生成式引擎的摘要](docs/llms.txt)
+
+## License
+
+[MIT](LICENSE)
 
 ---
 
