@@ -1,0 +1,27 @@
+name: Bug 报告
+description: 报告某个练习目录或示例模块的问题
+labels: ["bug"]
+body:
+  - type: input
+    id: directory
+    attributes:
+      label: 目录
+      description: 出问题的目录，例如 spring-blog / ArrayList
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 实际行为与预期行为
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 命令、JDK 版本、数据库版本等
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志或截图
