@@ -172,11 +172,17 @@ mvn clean package && java -jar target/*.jar
 
 ## 文档
 
+- [目录索引](docs/INDEX.md)：由 `scripts/generate_index.py` 扫描顶层目录生成
 - [文档索引](docs/README.md)
 - [贡献指南](CONTRIBUTING.md)
 - [安全策略](SECURITY.md)
 - [变更记录](CHANGELOG.md)
 - [给生成式引擎的摘要](docs/llms.txt)
+
+## 补充工具
+
+- `Sort/src/SortBenchmark.java`：同一组随机数据对比插入、归并、快速与计数排序，直接运行 `main`。
+- `scripts/generate_index.py`：新增或移动目录后重新生成 `docs/INDEX.md`。
 
 ## License
 
